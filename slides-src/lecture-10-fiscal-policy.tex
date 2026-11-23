@@ -1,0 +1,408 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Policy Evaluation Lab -- Lecture 10: Fiscal policy, deficits and debt
+%  Monday 23 November 2026, week 8.
+%  Source: Blanchard, Macroeconomics, 7th ed. (Global Edition, 2017),
+%  chapter 22 ("Fiscal Policy: A Summing Up", sections 22-1 to 22-4 and
+%  summary) and section 16-3 ("Deficit Reduction, Expectations, and Output",
+%  with the Focus box on Ireland and the 2010-11 multiplier debate).
+%  Every fact and number on the slides is from these pages, except the link
+%  to Lecture 9 (net expenditure excludes cyclical unemployment benefits:
+%  Reg. 2024/1263, Art. 2(2)). Wording, worked examples and diagrams ours.
+%  Not used: the Global Edition boxes on public spending, Japan and the EU
+%  rules (third-party material of uncertain accuracy); the Irish debt figure
+%  for 1986 printed as "11.6% of GDP" in the box (evident misprint).
+%  Numbers checked:
+%   - deficit = rB(-1) + G - T; B = (1+r)B(-1) + (G - T)            (22.1-22.3)
+%   - tax cut of 1: repay in year 2 -> +(1+r); in year t -> +(1+r)^(t-1);
+%     stabilise from year 2 -> primary surplus r forever
+%   - debt ratio: change = (r - g) b(-1) + primary deficit / Y        (22.5)
+%   - WWII table (Abbas et al. 2011, via Blanchard): UK 1946-1975 270->47,
+%     primary balance 2.1, growth 2.6, real rate -1.5, inflation 5.5;
+%     Australia 1946-1963 92->29, 1.1, 4.6, -2.3, 5.7; UK primary surpluses
+%     2.1 x 30 = 63 points of a 223-point fall
+%   - 1% fall in output -> deficit up about 0.5% of GDP
+%   - debt 100%, r 3%, g 2%: primary surplus 1% stabilises; r 8%: 6%
+%   - Italy 2012: 2-year yield below 3% in March (German ~1% + 2% spread);
+%     spread 500 bp end of July; Spain 660 bp; Draghi 26 July 2012; debt
+%     above 130% of GDP
+%   - Greece 2012 haircut roughly 50%; hyperinflation > 30% per month
+%   - Ireland: 1981 deficit 13% of GDP, debt 77%; unemployment 9.5% (1981)
+%     to 15% (1984); debt 97% in 1984; second programme Feb 1987, spending
+%     cuts and base-broadening; 1987-89 average growth above 5%; saving
+%     rate 15.7% (1986) to 12.6% (1989); other factors (FDI, productivity)
+%   - Trichet, September 2010 quote; forecast errors vs consolidation 2010-11
+%   - austerity from 2011 "excessive, particularly because it was mainly
+%     implemented by raising taxes"
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\input{preamble-pel}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title[Policy Evaluation Lab]{Policy Evaluation Lab}
+\subtitle[Lecture 10]{Lecture 10: Fiscal policy, deficits and debt}
+\date[\pelYear]{November, 2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Where we are}
+\small
+\bi
+  \item Lecture 8: the multiplier, $Y = \frac{1}{1-c_1}[\,c_0 + \bar I + G - c_1 T\,]$: in the short run, more $G$ or less $T$ raises output
+  \item Lecture 9: the EU rules limit how far a government can do that
+  \item Lab 5: an energy shock, and how much the government should spend
+\ei
+\vspace{0.1cm}
+\textbf{Today}: what fiscal policy costs, and what it really achieves
+\be
+  \item The government budget constraint: deficits, debt, taxes
+  \item Three debates: Ricardian equivalence, deficits over the cycle, wars
+  \item The dangers of high debt
+  \item Can cutting the deficit raise output? The fiscal multiplier debate
+\ee
+\pelTableNote{Source for the whole lecture: Blanchard, \textit{Macroeconomics}, 7th ed., chapter 22 and section 16-3.}
+\end{frame}
+
+\begin{frame}{What we know so far about fiscal policy}
+\footnotesize
+\bi
+  \item \textbf{Short run}: a fiscal expansion (more $G$, lower $T$) raises output; a contraction lowers it. A rate cut by the central bank can partly offset a contraction
+  \item \textbf{At the zero lower bound}: rates cannot be cut, so fiscal policy has a larger role
+  \item \textbf{Medium run}: a fiscal consolidation does not change output, only its composition (less public, more private spending)
+  \item \textbf{Long run}: larger deficits mean lower national saving, less capital, and lower output
+  \item \textbf{Expectations}: the effect of fiscal policy depends on what people expect about future policy
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+\centering What we have left out so far: the link between \textbf{deficits}, \textbf{debt} and \textbf{future taxes}
+\end{block}
+\pelTableNote{Blanchard, section 22-1.}
+\end{frame}
+
+%=============================================================================
+\section{Deficits and debt}
+%=============================================================================
+
+\begin{frame}{Deficit and debt: a flow and a stock}
+\small
+\bi
+  \item \textbf{Debt} $B$: what the government owes, the result of past deficits. A \textbf{stock}
+  \item \textbf{Deficit}: how much it borrows during the year. A \textbf{flow}
+\ei
+\[
+\text{deficit}_t = \underbrace{r B_{t-1}}_{\text{interest}} + \underbrace{G_t - T_t}_{\text{primary deficit}}
+\]
+\bi
+  \item $G$: spending on goods and services; $T$: taxes \textbf{minus transfers}; $r$: real interest rate
+  \item $T_t - G_t$ is the \textbf{primary surplus}
+\ei
+The debt grows by the deficit:
+\[
+B_t = (1+r)\,B_{t-1} + (G_t - T_t)
+\]
+\pelTableNote{Blanchard, equations 22.1--22.3. All variables in real terms.}
+\end{frame}
+
+\begin{frame}{A tax cut today is a tax increase tomorrow}
+\small
+The government cuts taxes by 1 this year (year 1), with spending unchanged. With $r = 3\%$:
+\vspace{0.1cm}
+
+\centering\footnotesize
+\begin{tabular}{L{4.6cm}L{3.6cm}L{3.6cm}}
+\toprule
+\textbf{Plan} & \textbf{Taxes later} & \textbf{With $r=3\%$} \\
+\midrule
+Repay the debt in year 2 & $+(1+r)$ in year 2 & $+1.03$ \\
+Repay the debt in year 5 & $+(1+r)^4$ in year 5 & $+1.13$ \\
+Only stabilise the debt from year 2 & $+r$ every year, forever & $+0.03$ a year \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\raggedright\small
+\bi
+  \item With spending unchanged, a tax cut must eventually be offset by higher taxes
+  \item The longer the wait, or the higher the interest rate, the larger the later increase
+  \item To stabilise the debt, the government must run a primary surplus equal to the interest on it
+\ei
+\pelTableNote{Blanchard, section 22-2 and Figure 22-1. The 3\% is our example.}
+\end{frame}
+
+\begin{frame}{What matters is debt relative to GDP}
+\footnotesize
+\[
+\underbrace{\frac{B_t}{Y_t} - \frac{B_{t-1}}{Y_{t-1}}}_{\text{change in the debt ratio}} \;=\; (r - g)\,\frac{B_{t-1}}{Y_{t-1}} \;+\; \frac{G_t - T_t}{Y_t}
+\]
+\vspace{0.1cm}
+
+The debt ratio rises faster:
+\bi
+  \item the \textbf{higher the real interest rate} $r$
+  \item the \textbf{lower the growth rate} $g$
+  \item the \textbf{higher the initial debt ratio}
+  \item the \textbf{larger the primary deficit}
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+If $r < g$, the ratio can fall even with a zero primary balance. If $r > g$, the government needs a primary surplus just to keep it constant
+\end{block}
+\pelTableNote{Blanchard, equation 22.5 (using $(1+r)/(1+g) \approx 1 + r - g$).}
+\end{frame}
+
+\begin{frame}{How countries cut their debt after World War II}
+\small
+\centering\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & \textbf{Period} & \textbf{Debt ratio} & \textbf{Primary} & \textbf{Growth} & \textbf{Real interest} \\
+ & & \textbf{start--end} & \textbf{balance} & \textbf{rate} & \textbf{rate} \\
+\midrule
+United Kingdom & 1946--1975 & 270 -- 47 & 2.1 & 2.6 & $-1.5$ \\
+Australia & 1946--1963 & 92 -- 29 & 1.1 & 4.6 & $-2.3$ \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\raggedright\small
+\bi
+  \item UK: primary surpluses add up to about $2.1 \times 30 = 63$ points of GDP, less than a third of the 223-point fall
+  \item The rest came from \textbf{growth} and \textbf{negative real interest rates}: in Australia, $r - g$ was about $-6.9\%$ a year
+  \item Real rates were negative because inflation was relatively high and nominal rates low: bondholders were paid a \textbf{negative real return} for years
+\ei
+\pelTableNote{Debt ratio and primary balance in \% of GDP; growth and real interest rate in \%, period averages. Blanchard, Focus box in section 22-2, from Abbas et al. (2011), IMF Economic Review.}
+\end{frame}
+
+%=============================================================================
+\section{Three debates}
+%=============================================================================
+
+\begin{frame}{Debate 1: do deficits matter at all? Ricardian equivalence}
+\footnotesize
+\textbf{The argument} (Ricardo; Barro in the 1970s)
+\bi
+  \item The government cuts taxes by 1 and will raise them by $(1+r)$ next year
+  \item In present value nothing changes: rational consumers \textbf{save the whole tax cut}
+  \item Private saving rises as much as public saving falls: no effect on demand, output or capital
+\ei
+\vspace{0.1cm}
+\textbf{Why it fails in practice}
+\bi
+  \item Tax cuts rarely come with an announced tax increase; future taxes look distant and uncertain
+  \item Many consumers do not look that far ahead, or expect not to be around when taxes rise
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+Blanchard's conclusion: take it seriously, but not so seriously as to think deficits are irrelevant. Short run: larger deficits raise demand and output. Long run: higher debt lowers capital and output
+\end{block}
+\end{frame}
+
+\begin{frame}{Debate 2: deficits over the business cycle}
+\small
+\bi
+  \item Deficits in recessions are fine, \textbf{if} they are offset by surpluses in booms, so that debt does not keep rising
+  \item \textbf{Automatic stabilisers}: taxes follow output, spending does not. Rule of thumb: output 1\% lower $\Rightarrow$ deficit about \textbf{0.5\% of GDP} higher
+  \item \textbf{Cyclically adjusted deficit}: the deficit we would have, with current tax and spending rules, if output were at potential
+\ei
+\vspace{0.1cm}
+\textbf{The catch}: it depends on an estimate of potential output
+\bi
+  \item Europe in the 1980s: governments assumed unemployment would fall back to its 1970s level, so adjusted deficits looked fine
+  \item But the natural rate itself had risen: the deficits did not close, and debt ratios rose in most countries
+\ei
+\pelTableNote{Blanchard, section 22-3. Compare Lecture 9: the EU's net expenditure indicator excludes the cyclical part of unemployment benefits for the same reason.}
+\end{frame}
+
+\begin{frame}{Debate 3: should wars be paid for with debt?}
+\footnotesize
+Blanchard: yes, for two reasons, even though output is not depressed during a war
+\vspace{0.1cm}
+\be
+  \item \textbf{Sharing the burden}: with debt, investment falls more and consumption less during the war; less capital after the war means part of the cost falls on later generations, who pay the taxes to repay the debt
+  \item \textbf{Tax smoothing}: financing a temporary spike in spending with very high tax rates causes large distortions (less work, more evasion). Better to keep tax rates stable: large deficits when spending is exceptionally high, small surpluses the rest of the time
+\ee
+\vspace{0.1cm}
+The same logic applies to other exceptional spending, from reconstruction after an earthquake to German reunification
+\vspace{0.1cm}
+\begin{block}{For discussion}
+Thursday's national escape clause allows extra defence spending financed by deficits. Does Blanchard's argument apply to it?
+\end{block}
+\pelTableNote{Blanchard, section 22-3, ``Wars and Deficits''.}
+\end{frame}
+
+%=============================================================================
+\section{The dangers of high debt}
+%=============================================================================
+
+\begin{frame}{Vicious cycles}
+\small
+A country with debt at \textbf{100\% of GDP}, $r = 3\%$, $g = 2\%$:
+\bi
+  \item a primary surplus of \textbf{1\% of GDP} keeps the debt ratio constant: $(3\% - 2\%) \times 100\% - 1\% = 0$
+\ei
+Now investors fear a default and ask for $r = 8\%$:
+\bi
+  \item the surplus needed jumps to \textbf{6\% of GDP}
+  \item the cuts or tax rises are politically costly: more uncertainty, higher rates
+  \item the sharp contraction lowers growth: $r - g$ rises further
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+Higher rates and higher debt feed on each other. A fear that was unfounded can become \textbf{self-fulfilling}, like a bank run
+\end{block}
+\pelTableNote{Blanchard, section 22-4, worked example.}
+\end{frame}
+
+\begin{frame}{Italy, 2012: from a good to a bad equilibrium, and back}
+\footnotesize
+\bi
+  \item March 2012: Italian two-year rate below 3\% (German rate about 1\% plus a 2\% spread). With debt above 130\% of GDP, sustainable: Italy ran primary surpluses large enough to keep debt stable
+  \item Investors asked: what if rates doubled to 6\%? Italy could not raise its surplus enough, so default, and perhaps exit from the euro, became thinkable
+  \item The fear moved Italy to the \textbf{bad equilibrium}: by the end of July the spread over German bonds reached \textbf{500 basis points} (Spain 660)
+  \item 26 July 2012: Draghi, ``whatever it takes''. Investors believed the promise and Italy moved back to the \textbf{good equilibrium}
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+The link with Lecture 9: the ECB's promise was enough to lower rates, without having to buy
+\end{block}
+\pelTableNote{Blanchard, section 22-4 and Figure 22-2.}
+\end{frame}
+
+\begin{frame}{If the spiral is not stopped}
+\small
+\textbf{Default}
+\bi
+  \item Often partial: creditors take a \textbf{haircut} (30\% means they get back 70\%). Also called restructuring, rescheduling, ``private sector involvement''
+  \item Greece, 2012: private creditors accepted a haircut of roughly 50\%
+  \item Costly: losses for pension funds and banks, lost reputation abroad
+\ei
+\vspace{0.1cm}
+\textbf{Money finance}
+\bi
+  \item The central bank is forced to buy government bonds with new money: \textbf{debt monetisation}, or \textbf{fiscal dominance}
+  \item The revenue from creating money is \textbf{seignorage}
+  \item As money growth and inflation rise, people hold less money: the government must print even faster. It ends in \textbf{hyperinflation} (more than 30\% a month)
+\ei
+\pelTableNote{Blanchard, section 22-4. In the EU, Art. 123 TFEU forbids the ECB to finance governments directly.}
+\end{frame}
+
+%=============================================================================
+\section{Can austerity raise output?}
+%=============================================================================
+
+\begin{frame}{The standard answer, and the expectations argument}
+\footnotesize
+\textbf{Standard answer} (Lectures 8 and 9): cut $G$, the IS shifts left, output falls, unless monetary policy offsets it
+\vspace{0.1cm}
+
+\textbf{The argument for ``expansionary'' consolidation}: a credible plan changes expectations
+\bi
+  \item Lower $G$ today: IS shifts \textbf{left}
+  \item People expect higher future output (more saving, more capital): IS shifts \textbf{right}
+  \item People expect lower future interest rates: IS shifts \textbf{right}
+\ei
+\vspace{0.1cm}
+The net effect can go either way. It is more likely to be positive when:
+\bi
+  \item \textbf{timing and credibility}: small cuts now, larger credible cuts later
+  \item \textbf{composition}: cutting wasteful spending, allowing lower taxes later
+  \item \textbf{initial situation}: the government seemed to have lost control of its budget
+  \item \textbf{monetary policy} can cut rates at the same time
+\ei
+\pelTableNote{Blanchard, section 16-3 and Figure 16-5.}
+\end{frame}
+
+\begin{frame}{Ireland in the 1980s: two programmes}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{1982: mostly tax increases}
+\bi
+  \item Starting point (1981): deficit 13\% of GDP, debt 77\%
+  \item Low growth, a recession in 1983; unemployment from 9.5\% (1981) to 15\% (1984)
+  \item The deficit fell by only 3.5 points; debt rose to 97\% of GDP in 1984
+  \item The household saving rate rose: people were pessimistic
+\ei
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{1987: mostly spending cuts and a broader tax base}
+\bi
+  \item 1987--1989: average growth above 5\%, the deficit fell by nearly 9 points of GDP
+  \item The household saving rate fell from 15.7\% (1986) to 12.6\% (1989): people were optimistic
+\ei
+\end{column}
+\end{columns}
+\vspace{0.15cm}
+\begin{block}{But}
+Ireland was changing in many other ways: productivity rising faster than wages, foreign firms arriving for tax breaks and a skilled workforce. The fiscal programme cannot take all the credit
+\end{block}
+\pelTableNote{Blanchard, Focus box in section 16-3, from OECD data; Giavazzi and Pagano (1990). An IMF review of many episodes (World Economic Outlook, October 2010) gives a mostly negative answer.}
+\end{frame}
+
+\begin{frame}{The euro area, 2010--2011: the fiscal multiplier debate}
+\footnotesize
+\textbf{Strong consolidation now}: most euro area policymakers. The ECB President in September 2010:
+\begin{block}{}
+\footnotesize ``Positive effects on confidence can compensate for the reduction in demand stemming from fiscal consolidation, when fiscal adjustment strategies are perceived as credible, ambitious and focused on the expenditure side.'' \hfill Jean-Claude Trichet
+\end{block}
+\textbf{Slow and steady}: the sceptics. Confidence effects would be weak in a depressed economy, and with rates at zero monetary policy could not help
+\vspace{0.1cm}
+
+\textbf{What happened}
+\bi
+  \item Growth in 2010--2011 was much lower than forecast in most euro countries
+  \item The forecast errors were larger where consolidation was larger
+  \item So the multipliers were \textbf{positive and larger} than the forecasters had assumed
+\ei
+\pelTableNote{Blanchard, section 16-3 and Figure 16-6. The underlying study: Blanchard and Leigh (2013), on the reading list.}
+\end{frame}
+
+\begin{frame}{Blanchard's verdict}
+\small
+\bi
+  \item The strong consolidation in Europe from 2011 (``fiscal austerity'') is now widely seen as \textbf{excessive}, particularly because it was mainly done by \textbf{raising taxes}
+  \item The large consensus today:
+  \bi
+    \item debt should be \textbf{stabilised}
+    \item substantial consolidation should wait until interest rates are positive again, so that monetary policy can offset it
+  \ei
+  \item ``The path for fiscal policy in Europe is a narrow one'': too much consolidation can trigger a recession, too little can lead to explosive debt
+  \item In any case, bringing debt down takes a long time
+\ei
+\pelTableNote{Blanchard, section 22-4.}
+\end{frame}
+
+\begin{frame}{What this means for evaluation}
+\footnotesize
+\bi
+  \item The multiplier of Lecture 8 is not a constant of nature: it depends on monetary policy, expectations, the composition of the measure, the state of public finances
+  \item So its size must be \textbf{estimated}, and the 2010--2011 episode shows what happens when it is wrong
+  \item Blanchard's evidence is a comparison across countries: those that consolidated more against those that consolidated less, using forecast errors. The same question as in Part I: what is the right comparison?
+\ei
+\vspace{0.1cm}
+\begin{block}{Readings for this week}
+Ramey (2019) on what fiscal research has learned; Chodorow-Reich (2019) on multipliers estimated from differences across regions; Blanchard and Leigh (2013) on forecast errors
+\end{block}
+\end{frame}
+
+\begin{frame}{To remember}
+\small
+\bi
+  \item Debt grows with the deficit; the deficit is interest plus the primary deficit
+  \item A tax cut today, with spending unchanged, means higher taxes later
+  \item The debt ratio depends on $r - g$, the initial debt and the primary balance
+  \item Ricardian equivalence fails in practice: deficits raise demand in the short run, lower capital in the long run
+  \item Deficits in recessions and wars can be justified; they should be offset in good times
+  \item High debt can turn into a self-fulfilling crisis: default or money finance
+  \item Whether cutting the deficit lowers output depends on credibility, composition, the initial situation and monetary policy. In Europe in 2010--2011 it did
+\ei
+\vspace{0.1cm}
+\textbf{Reading}: Blanchard, \textit{Macroeconomics}, 7th ed., chapter 22 and section 16-3
+\end{frame}
+
+\pelQuestions
+
+\end{document}

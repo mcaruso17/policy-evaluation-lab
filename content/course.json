@@ -146,8 +146,13 @@
       "week": 8,
       "dates": "23–27 Nov",
       "topic": "Part II: fiscal policy and ex ante evaluation",
-      "summary": "What fiscal policy does to firms and growth: multipliers, public investment, taxes and incentives. Ex ante evaluation: regulatory impact assessment, cost-benefit analysis and model-based impact estimates by governments and independent institutions. Spending reviews: where evidence enters the budget. <strong>Friday</strong>: discussion and data lab.",
-      "items": []
+      "summary": "<strong>Monday</strong>: fiscal policy, deficits and debt (Blanchard, chapter 22 and section 16-3): the government budget constraint, the debt ratio and r minus g, Ricardian equivalence, deficits over the cycle and in wars, the dangers of high debt, and the fiscal multiplier debate of 2010-2011. Ex ante evaluation: regulatory impact assessment, cost-benefit analysis and model-based impact estimates by governments and independent institutions. Spending reviews: where evidence enters the budget. <strong>Friday</strong>: discussion and data lab.",
+      "items": [
+        { "type": "slides", "label": "Lecture 10: Fiscal policy, deficits and debt", "file": "slides/pel-10-fiscal-policy.pdf" },
+        { "type": "reading", "label": "Ramey: Ten years after the financial crisis, what have we learned from the renaissance in fiscal research? (NBER WP 25531; JEP 2019)", "url": "https://www.nber.org/system/files/working_papers/w25531/w25531.pdf" },
+        { "type": "reading", "label": "Chodorow-Reich: Geographic cross-sectional fiscal spending multipliers, what have we learned? (NBER WP 23577; AEJ: Policy 2019)", "url": "https://www.nber.org/system/files/working_papers/w23577/w23577.pdf" },
+        { "type": "reading", "label": "Blanchard and Leigh: Growth forecast errors and fiscal multipliers (IMF WP 13/1, 2013)", "url": "https://www.imf.org/external/pubs/ft/wp/2013/wp1301.pdf" }
+      ]
     },
     {
       "week": 9,

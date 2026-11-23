@@ -37,6 +37,10 @@ written outside Overleaf are kept here. They use the course preamble
   in `figures/lecture-09/CREDITS.md` (copy `figures/lecture-09/` next to the
   preamble to compile).
   Student slides: `pdflatex lecture-09-eu-governance-ecb.tex`.
+- `lecture-10-fiscal-policy.tex`: Lecture 10 (Monday 23 November 2026),
+  fiscal policy, deficits and debt. Built only from Blanchard, *Macroeconomics*,
+  7th ed., chapter 22 and section 16-3 (pages and numbers listed in the file
+  header); own wording and worked examples.
 - `lab-05-oil-shock.tex`: Lab 5 (Friday 20 November 2026), group case study in
   the format of Labs 2-4 (case text, Table 1, exam-style questions), with the
   review section at the end. Country A and all numbers are invented (stated on
