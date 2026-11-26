@@ -180,19 +180,19 @@
   ],
 
   "exam": {
-    "intro": "A report on a policy intervention of your choice, presented in the last week of the course, followed by an oral exam.",
+    "intro": "The exam is oral and has two parts: a question on the concepts and methods of the course, and a case study. If you present a report in December, you skip the case study and answer only the first part. If the number of students does not allow us to complete the orals on time, the exam will be written instead.",
     "parts": [
       {
-        "title": "Report",
-        "description": "On a policy intervention of your choice: either an empirical analysis in R with real-world data, or an argument based on explanation and evidence. The policy can be one you assess as successful or unsuccessful; either way, you have to argue your thesis properly, using solid evidence."
+        "title": "Oral exam: concepts and methods",
+        "description": "Questions on the concepts and methods seen in the course: causality and counterfactual evaluation, experiments and quasi-experimental designs (Part I); macroeconomic policy, fiscal and monetary policy, the EU rules and the ECB (Part II). Everyone takes this part."
       },
       {
-        "title": "Presentation",
-        "description": "You present your report in the extra sessions at the end of the course; dates will be announced."
+        "title": "Oral exam: a case study",
+        "description": "A policy case like those discussed in the labs: you read the case and the data, explain what you would expect, which policies or indicators make sense, and how you would evaluate the policy. <strong>You skip this part if you present a report in December.</strong>"
       },
       {
-        "title": "Oral exam",
-        "description": "Written instead, if the number of students does not allow us to complete the orals on time."
+        "title": "Report (optional, December)",
+        "description": "An evaluation of a policy of your choice, prepared in a group of <strong>1 to 4 people</strong> and presented in December, in the extra sessions at the end of the course (dates will be announced). It can be an empirical analysis in R with real-world data, or an argument based on explanation and evidence; the policy can be one you assess as successful or unsuccessful, but you must argue your thesis with solid evidence. It replaces the case study part of the oral exam."
       }
     ],
     "sessions": [],
