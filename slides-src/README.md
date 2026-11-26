@@ -41,6 +41,10 @@ written outside Overleaf are kept here. They use the course preamble
   fiscal policy, deficits and debt. Built only from Blanchard, *Macroeconomics*,
   7th ed., chapter 22 and section 16-3 (pages and numbers listed in the file
   header); own wording and worked examples.
+- `lecture-11-policy-restraints.tex`: Lecture 11 (Thursday 26 November 2026),
+  should policy makers be restrained? Built only from Blanchard,
+  *Macroeconomics*, 7th ed., chapter 21 (numbers listed in the file header);
+  links to Lecture 9 use facts checked there.
 - `lab-05-oil-shock.tex`: Lab 5 (Friday 20 November 2026), group case study in
   the format of Labs 2-4 (case text, Table 1, exam-style questions), with the
   review section at the end. Country A and all numbers are invented (stated on

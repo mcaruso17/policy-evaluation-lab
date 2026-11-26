@@ -1,0 +1,347 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Policy Evaluation Lab -- Lecture 11: Should policy makers be restrained?
+%  Thursday 26 November 2026, week 8.
+%  Source: Blanchard, Macroeconomics, 7th ed. (Global Edition, 2017),
+%  chapter 21 (sections 21-1 to 21-3, Focus boxes "Was Alan Blinder Wrong in
+%  Speaking the Truth?" and "Euro Area Fiscal Rules: A Short History",
+%  summary). Wording, layout and worked tables ours; numbers from the book.
+%  Links to earlier lectures use facts already checked there (Lecture 9:
+%  2024 EU rules, net expenditure; EFB quote of September 2026).
+%  Numbers checked:
+%   - 10 models (IMF-coordinated study), 100 bp cut in the US policy rate:
+%     output after 1 year avg 0.8% (range 0.1-2.1); after 2 years avg 1.0%
+%     (range 0.2-2.0); 3 central bank, 4 international organisation, 3
+%     academic/commercial models
+%   - worked example: u = 7%, u_n = 5%, Okun 0.4 -> need 5% more growth ->
+%     cut of 6.25% with the average model; outcome u between 1.76% and 6.75%;
+%     cut of 3% -> u between 4.5% and 6.9%; Brainard (1967)
+%   - Phillips curve pi = pi^e - alpha(u - u_n), alpha about 0.5 in the US:
+%     1% inflation buys u 2 points below u_n; Kydland and Prescott (1977),
+%     Nobel 2004
+%   - Grilli, Masciandaro and Tabellini (1991): 18 OECD countries,
+%     1960-1990; Blanchard's warning: correlation, not necessarily causality
+%   - Blinder, summer 1994, vice-chairman of the Fed; unemployment 6.1%
+%   - US debt ratio 130% (1946) to 33% (1979); 33% (1980) to 63% (2007)
+%   - Table 21-1 (1948-2012): avg growth by year of administration 2.9,
+%     3.1, 3.6, 3.7; Democratic 3.9, Republican 2.8; second year 5.4 vs 0.7
+%   - Budget Enforcement Act 1990 (extended 1993, 1997): caps on
+%     discretionary spending, PAYGO; deficits gone by 1998; PAYGO expired 2002
+%   - Euro area box: Maastricht 1991, 3% and 60%; SGP 1997, sanctions 0.2 to
+%     0.5% of GDP; Portugal 2001 (4.4%); France and Germany 2002; procedure
+%     suspended; Prodi, October 2002, "stupid"; revised SGP 2005; 2010 deficit
+%     close to 6%, 23 of 27 EU countries above 3%; Fiscal Compact 2012
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\input{preamble-pel}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title[Policy Evaluation Lab]{Policy Evaluation Lab}
+\subtitle[Lecture 11]{Lecture 11: Should policy makers be restrained?}
+\date[\pelYear]{November, 2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{The question}
+\small
+Throughout the course: the right mix of fiscal and monetary policy can fight a recession, cool an overheating economy, protect households from a shock. Yet there are constant calls to \textbf{tie policy makers' hands}:
+\bi
+  \item balanced-budget amendments to the constitution (United States)
+  \item the 3\% deficit limit of the Stability and Growth Pact, and today's EU rules (Lecture 9)
+  \item central banks with a single goal: price stability
+\ei
+\vspace{0.1cm}
+\textbf{Two lines of argument}
+\be
+  \item Policy makers mean well, but end up doing more harm than good: \textbf{uncertainty} and \textbf{expectations}
+  \item Policy makers do what is best for \textbf{themselves}, not for the country: \textbf{politics}
+\ee
+\pelTableNote{Source for the whole lecture: Blanchard, \textit{Macroeconomics}, 7th ed., chapter 21.}
+\end{frame}
+
+%=============================================================================
+\section{Uncertainty}
+%=============================================================================
+
+\begin{frame}{How much do macroeconomists actually know?}
+\small
+``Macroeconomists are like doctors treating cancer. They know a lot, but there is a lot they don't know.''
+\vspace{0.1cm}
+
+A central bank thinking of cutting rates to reduce unemployment must ask:
+\bi
+  \item Is unemployment above the natural rate, or has the natural rate itself risen?
+  \item Will the cut push unemployment below the natural rate and raise inflation?
+  \item What will it do to long-term rates, stock prices, the exchange rate?
+  \item How long before investment and consumption respond? Will the effect arrive too late, when the economy has already recovered?
+\ei
+\vspace{0.1cm}
+To answer, policy makers use \textbf{macroeconometric models}. But different models give different answers
+\pelTableNote{Blanchard, section 21-1.}
+\end{frame}
+
+\begin{frame}{Ten models, ten answers}
+\small
+An IMF-coordinated study asked the builders of 10 major models the same question: what happens to US output after the policy rate is cut by 1 percentage point?
+\vspace{0.15cm}
+
+\centering\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Effect on output} & \textbf{Average of the 10 models} & \textbf{Range} \\
+\midrule
+After one year & $+0.8\%$ & $+0.1\%$ to $+2.1\%$ \\
+After two years & $+1.0\%$ & $+0.2\%$ to $+2.0\%$ \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\raggedright\small
+\bi
+  \item Models from central banks (3), international organisations such as the IMF and the OECD (4), academic institutions and commercial firms (3)
+  \item Roughly the same structure, a more detailed IS-LM-PC: yet the largest answer is about \textbf{20 times} the smallest
+\ei
+\pelTableNote{Blanchard, Figure 21-2.}
+\end{frame}
+
+\begin{frame}{Should uncertainty make policy makers do less?}
+\footnotesize
+Unemployment is 7\%, the natural rate 5\%. By Okun's law, 1\% more growth for a year lowers unemployment by 0.4 points. To get back to 5\% in a year: $2 / 0.4 = $ \textbf{5\% more growth}
+\vspace{0.1cm}
+
+\centering
+\begin{tabular}{L{4.4cm}L{3.6cm}L{4.0cm}}
+\toprule
+\textbf{Rate cut} & \textbf{Extra output} & \textbf{Unemployment a year later} \\
+\midrule
+6.25 points (the average model: $5 / 0.8$) & 0.6\% to 13.1\% & anywhere from \textbf{1.8\%} to \textbf{6.8\%} \\
+3 points & & from \textbf{4.5\%} to \textbf{6.9\%} \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\raggedright\footnotesize
+\bi
+  \item The full cut could leave unemployment more than 3 points \textbf{below} the natural rate: huge inflationary pressure. The smaller cut is much safer
+\ei
+\begin{block}{}
+When the effects of policy are uncertain, more active policy means more uncertainty: \textbf{do less} (Brainard, 1967)
+\end{block}
+\pelTableNote{Blanchard, section 21-1, worked example (rounded).}
+\end{frame}
+
+\begin{frame}{Uncertainty: self-restraint, not restraints}
+\small
+\bi
+  \item Policies should aim to avoid long recessions, slow down booms and avoid inflation; the more extreme the situation, the more active they should be (2008--2009 is the example)
+  \item In normal times, they should stop short of \textbf{fine tuning}
+  \item An old debate: Friedman (long and variable lags, activism does more harm than good) against Modigliani (models good enough to fine-tune). Today most economists accept the uncertainty and its implication
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+But this is an argument for \textbf{self-restraint by} policy makers, not for \textbf{restraints on} them: a benevolent policy maker who understands uncertainty will be cautious on their own
+\end{block}
+\end{frame}
+
+%=============================================================================
+\section{Expectations and credibility}
+%=============================================================================
+
+\begin{frame}{Policy is a game, not a machine}
+\small
+\bi
+  \item For a long time, macro policy was designed like the control of a rocket (optimal control, a method developed to guide rockets)
+  \item But the economy is made of people and firms who \textbf{anticipate} what policy makers will do: policy is a \textbf{game}
+\ei
+\vspace{0.1cm}
+\textbf{An example from outside economics: hostage takers}
+\bi
+  \item Most governments announce that they will never negotiate
+  \item Once a hostage is taken, negotiating looks better than the alternative
+  \item But if hostage takers know the government will negotiate in the end, the announcement is irrelevant and hostage takings happen
+  \item Best policy: \textbf{commit} not to negotiate. Giving up an option deters hostage taking in the first place
+\ei
+\pelTableNote{Blanchard, section 21-2. The example is from Kydland and Prescott (1977), ``Rules rather than discretion''; Nobel Prize 2004.}
+\end{frame}
+
+\begin{frame}{Time inconsistency: inflation and unemployment}
+\small
+Phillips curve: $\;\pi = \pi^e - \alpha\,(u - u_n)$, with $\alpha \approx 0.5$ in the US
+\be
+  \item The central bank announces zero inflation; wage setters believe it: $\pi^e = 0$
+  \item Now the temptation: accept just 1\% inflation and get unemployment \textbf{2 points below} the natural rate
+  \item Wage setters see it and start expecting 1\%. To keep unemployment low the bank must now accept 2\%, then more\ldots
+  \item The end: \textbf{the same unemployment} as if it had kept its word, but \textbf{much higher inflation}
+\ee
+\vspace{0.1cm}
+\begin{block}{}
+The US in the 1970s: attempts to keep unemployment below the natural rate, ever higher expected and actual inflation. Trying to do better ends up worse
+\end{block}
+\pelTableNote{Blanchard, section 21-2, equations 21.1--21.2.}
+\end{frame}
+
+\begin{frame}{How to make a commitment credible}
+\small
+\textbf{A rigid rule} (for example, constant money growth forever, or a hard currency peg)
+\bi
+  \item Solves time inconsistency, but ``throws the baby out with the bath water'': no more rate cuts in a deep recession
+\ei
+\vspace{0.1cm}
+\textbf{Better institutions}
+\be
+  \item An \textbf{independent} central bank: decisions free from the influence of elected politicians, hard to fire the governor
+  \item \textbf{Long terms} in office: a long horizon, incentives to build credibility
+  \item A \textbf{``conservative'' central banker}: someone who dislikes inflation more than the government does
+\ee
+\vspace{0.1cm}
+These are the steps many countries took in recent decades. The ECB of Lecture 9 is an example: one primary objective, and independence
+\pelTableNote{Blanchard, section 21-2, ``Establishing Credibility''.}
+\end{frame}
+
+\begin{frame}{Does central bank independence work?}
+\small
+\bi
+  \item 18 OECD countries, 1960--1990: the more independent the central bank (an index built from its legal charter), the \textbf{lower} average inflation
+\ei
+\vspace{0.1cm}
+\begin{block}{Blanchard's own warning}
+This is a \textbf{correlation}, not necessarily causality. Countries that dislike inflation may both give more independence to their central bank \textbf{and} have lower inflation
+\end{block}
+\vspace{0.1cm}
+For this course: what comparison would identify the \textbf{effect} of independence? (Hint: Part I, a reform that changes independence at a known date)
+\pelTableNote{Blanchard, Figure 21-3, from Grilli, Masciandaro and Tabellini (1991), \textit{Economic Policy}.}
+\end{frame}
+
+\begin{frame}{Look and sound conservative}
+\small
+\bi
+  \item Summer 1994: Alan Blinder, a Princeton economist, becomes vice-chairman of the Fed
+  \item At a conference he says the Fed has the responsibility and the ability to help the economy when unemployment is high: true, and in the Fed's mandate
+  \item Reaction: bond prices fall, critical editorials. With unemployment at 6.1\%, close to the natural rate, markets read him as \textbf{not conservative}: they expected more inflation, and rates rose
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+Moral: whatever their views, central bankers should look and sound conservative. Words are policy (think of ``whatever it takes'', Lecture 9)
+\end{block}
+\pelTableNote{Blanchard, Focus box ``Was Alan Blinder Wrong in Speaking the Truth?''.}
+\end{frame}
+
+%=============================================================================
+\section{Politics}
+%=============================================================================
+
+\begin{frame}{Politicians and short-sighted voters}
+\footnotesize
+The second line of argument: politicians do what is best for themselves
+\bi
+  \item \textbf{Deficits}: tax cuts please voters today, the bill comes later. With short-sighted voters, systematic deficits
+  \item \textbf{Political business cycle}: boost demand before elections, pay for it after
+\ei
+\vspace{0.1cm}
+\textbf{The evidence (United States)}
+\bi
+  \item The big rises in debt came from World War I, the Great Depression, World War II, each followed by a steady fall: from 130\% of GDP in 1946 to 33\% in 1979
+  \item But from 1980 to 2007, with no war or major shock, debt rose from 33\% to 63\% of GDP, largely after two rounds of tax cuts
+  \item Growth by year of an administration, 1948--2012: 2.9\% in the first year, 3.7\% in the last. Higher before elections, but the difference is small: little evidence of successful manipulation
+\ei
+\pelTableNote{Blanchard, section 21-3, Figure 21-4 and Table 21-1.}
+\end{frame}
+
+\begin{frame}{Games between policy makers}
+\footnotesize
+\textbf{``Starve the beast''}
+\bi
+  \item A party that wants less spending, but cannot get cuts through parliament, cuts taxes instead. The growing debt later forces spending cuts
+\ei
+\vspace{0.1cm}
+\textbf{Wars of attrition}
+\bi
+  \item Everyone agrees the deficit must fall, but one side wants higher taxes, the other lower spending
+  \item Each waits for the other to give in first: deficit reduction comes \textbf{long after it should}
+  \item United States: agreement by the mid-1980s that deficits had to fall; achieved only in the late 1990s
+\ei
+\vspace{0.1cm}
+Blanchard: these games, more than voters' short-sightedness, explain the rise in US debt since the early 1980s
+\pelTableNote{Blanchard, section 21-3.}
+\end{frame}
+
+%=============================================================================
+\section{Fiscal rules}
+%=============================================================================
+
+\begin{frame}{Which fiscal rules?}
+\small
+\bi
+  \item \textbf{Balance the budget every year} (a constitutional amendment): ends deficits, but also fiscal policy as a stabilisation tool. ``Just too high a price to pay''
+  \item \textbf{Limits on the deficit or the debt ratio}: more flexible, but may still be too rigid when a bad shock hits
+  \item \textbf{Smarter rules} that allow for the state of the economy: harder to design and above all to enforce. A higher deficit when unemployment is above the natural rate needs an unambiguous estimate of the natural rate: ``a nearly impossible task''
+\ei
+\pelTableNote{Blanchard, section 21-3, ``Politics and Fiscal Restraints''.}
+\end{frame}
+
+\begin{frame}{A rule that worked for a while: the US Budget Enforcement Act}
+\small
+\textbf{1990, extended in 1993 and 1997}
+\bi
+  \item \textbf{Caps} on discretionary spending, and \textbf{PAYGO}: a new transfer programme must be paid for with new revenue or cuts elsewhere
+  \item Rules on \textbf{spending}, not the deficit: in a recession the deficit could rise without forcing cuts
+  \item Deficits were gone by 1998. Then, with surpluses, Congress broke its own caps; PAYGO expired in 2002
+\ei
+\pelTableNote{Blanchard, section 21-3. Compare Lecture 9: the 2024 EU rules also cap spending (net expenditure), not the deficit.}
+\end{frame}
+
+\begin{frame}{The euro area: a short history of its fiscal rules}
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{L{2.0cm}L{10.6cm}}
+\toprule
+1991 & Maastricht: deficit below 3\%, debt below 60\% of GDP to join the euro \\
+1997 & Stability and Growth Pact: sanctions of 0.2 to 0.5\% of GDP for excessive deficits \\
+1995--2000 & Deficits fall sharply: the carrot of joining the euro works (helped by lower interest rates and growth) \\
+2001--2003 & Portugal breaks the limit (2001), then France and Germany (2002). The procedure against them is \textbf{suspended}. Prodi (October 2002): ``I know very well that the Stability Pact is stupid, like all decisions that are rigid'' \\
+2005 & Revised, more flexible Pact; fines replaced by warnings and peer pressure \\
+2010 & Deficit close to 6\% of GDP; 23 of 27 EU countries above 3\% \\
+2012 & Fiscal Compact: balanced-budget rules in national law. Later, wide agreement that the rules are ``too complex and too confusing'' \\
+2024 & \textbf{The reform we saw in Lecture 9}: a single indicator, national plans, escape clauses \\
+\bottomrule
+\end{tabular}
+\pelTableNote{1991--2012: Blanchard, Focus box ``Euro Area Fiscal Rules: A Short History''. 2024: Regulation (EU) 2024/1263.}
+\end{frame}
+
+\begin{frame}{Blanchard's conclusion}
+\footnotesize
+\bi
+  \item Uncertainty argues for \textbf{caution}, not for tying hands
+  \item Time inconsistency and political games argue for \textbf{restraints}, but rigid rules (fixed money growth, annual balanced budget) are a rough solution with large costs
+  \item Better solutions are \textbf{better institutions}: independent central banks, better budget processes
+  \item But designing and enforcing them ``has proven difficult in practice'', in the US and in the EU
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+\centering ``Although rules can help, they cannot fully substitute for a lack of resolve from policy makers''
+\end{block}
+\vspace{0.05cm}
+Compare the European Fiscal Board, September 2026: ``a framework that bends with each new shock risks losing its ultimate purpose'' (Lecture 9)
+\pelTableNote{Blanchard, section 21-3 and summary.}
+\end{frame}
+
+\begin{frame}{To remember}
+\small
+\bi
+  \item The effects of policy are uncertain: ten models, answers from 0.1\% to 2.1\%. Uncertainty calls for less active policy, not for no policy
+  \item Policy is a game: people anticipate what policy makers will do
+  \item Time inconsistency: the temptation to deviate from an announcement makes it non-credible. Committing, giving up options, can lead to better outcomes
+  \item Credibility comes from institutions: independence, long terms, conservative central bankers
+  \item Politics can bias policy towards deficits and delays (wars of attrition)
+  \item Fiscal rules help, but rigid ones are costly and flexible ones are hard to enforce
+\ei
+\vspace{0.1cm}
+\textbf{Reading}: Blanchard, \textit{Macroeconomics}, 7th ed., chapter 21. Further: Kydland and Prescott, Nobel background note (2004); Alesina and Passalacqua (2016)
+\end{frame}
+
+\pelQuestions
+
+\end{document}
