@@ -43,7 +43,8 @@ written outside Overleaf are kept here. They use the course preamble
   header); own wording and worked examples.
 - `lecture-11-policy-restraints.tex`: Lecture 11 (Thursday 26 November 2026),
   should policy makers be restrained? Built only from Blanchard,
-  *Macroeconomics*, 7th ed., chapter 21 (numbers listed in the file header);
+  *Macroeconomics*, 7th ed., chapter 21 and section 23-2, with graphs redrawn
+  in TikZ (numbers and caveats listed in the file header);
   links to Lecture 9 use facts checked there.
 - `lab-05-oil-shock.tex`: Lab 5 (Friday 20 November 2026), group case study in
   the format of Labs 2-4 (case text, Table 1, exam-style questions), with the

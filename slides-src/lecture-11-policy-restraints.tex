@@ -7,6 +7,16 @@
 %  summary). Wording, layout and worked tables ours; numbers from the book.
 %  Links to earlier lectures use facts already checked there (Lecture 9:
 %  2024 EU rules, net expenditure; EFB quote of September 2026).
+%  Also section 23-2 (money targeting, inflation targeting, divine
+%  coincidence, single vs dual mandate, flexible inflation targeting, Taylor
+%  rule with a > 1) for the two slides on what central banks do today.
+%  Graphs: Figure 21-2 shown as average and range (numbers from the text);
+%  the uncertainty example as ranges (text); time inconsistency drawn from
+%  equation 21.1 with alpha = 0.5; Figure 21-3 redrawn with positions READ
+%  FROM THE FIGURE (approximate, stated on the slide); Table 21-1 as bars;
+%  Taylor rule illustration with our own values (stated on the slide).
+%  Figure 21-4 not redrawn: the text gives 33% for 1979 while the figure
+%  shows about 43%, so it is not reproduced.
 %  Numbers checked:
 %   - 10 models (IMF-coordinated study), 100 bp cut in the US policy rate:
 %     output after 1 year avg 0.8% (range 0.1-2.1); after 2 years avg 1.0%
@@ -84,53 +94,71 @@ To answer, policy makers use \textbf{macroeconometric models}. But different mod
 \end{frame}
 
 \begin{frame}{Ten models, ten answers}
+\begin{columns}[c]
+\begin{column}{0.48\textwidth}
 \small
-An IMF-coordinated study asked the builders of 10 major models the same question: what happens to US output after the policy rate is cut by 1 percentage point?
-\vspace{0.15cm}
-
-\centering\footnotesize
-\begin{tabular}{lcc}
-\toprule
-\textbf{Effect on output} & \textbf{Average of the 10 models} & \textbf{Range} \\
-\midrule
-After one year & $+0.8\%$ & $+0.1\%$ to $+2.1\%$ \\
-After two years & $+1.0\%$ & $+0.2\%$ to $+2.0\%$ \\
-\bottomrule
-\end{tabular}
-\vspace{0.15cm}
-
-\raggedright\small
+An IMF-coordinated study asked the builders of 10 major models: what happens to US output if the policy rate is cut by 1 percentage point?
 \bi
-  \item Models from central banks (3), international organisations such as the IMF and the OECD (4), academic institutions and commercial firms (3)
-  \item Roughly the same structure, a more detailed IS-LM-PC: yet the largest answer is about \textbf{20 times} the smallest
+  \item Models from central banks (3), international organisations such as the IMF and the OECD (4), academia and commercial firms (3)
+  \item Roughly the same structure, a more detailed IS-LM-PC
+  \item Yet after one year the answers go from $+0.1\%$ to $+2.1\%$: the largest is about \textbf{20 times} the smallest
 \ei
-\pelTableNote{Blanchard, Figure 21-2.}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[pel chart, width=\linewidth, height=0.62\textheight,
+    xmin=0.4, xmax=2.6, xtick={1,2}, xticklabels={after 1 year, after 2 years},
+    ymin=0, ymax=2.4, ytick={0,0.5,1,1.5,2}, ylabel={\% change in output}]
+  \draw[line width=6pt, pelAccentLight] (axis cs:1,0.1) -- (axis cs:1,2.1);
+  \draw[line width=6pt, pelAccentLight] (axis cs:2,0.2) -- (axis cs:2,2.0);
+  \addplot[only marks, mark=*, mark size=3pt, pelAccent] coordinates {(1,0.8) (2,1.0)};
+  \node[font=\scriptsize, anchor=west] at (axis cs:1.08,0.8) {average 0.8};
+  \node[font=\scriptsize, anchor=west] at (axis cs:2.08,1.0) {average 1.0};
+  \node[font=\scriptsize, anchor=west, pelMuted] at (axis cs:1.08,2.1) {2.1};
+  \node[font=\scriptsize, anchor=west, pelMuted] at (axis cs:1.08,0.1) {0.1};
+  \node[font=\scriptsize, anchor=west, pelMuted] at (axis cs:2.08,2.0) {2.0};
+  \node[font=\scriptsize, anchor=west, pelMuted] at (axis cs:2.08,0.2) {0.2};
+\end{axis}
+\end{tikzpicture}
+\pelTableNote{Bars: range across the 10 models; dots: average. Numbers from Blanchard's text on Figure 21-2.}
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Should uncertainty make policy makers do less?}
-\footnotesize
-Unemployment is 7\%, the natural rate 5\%. By Okun's law, 1\% more growth for a year lowers unemployment by 0.4 points. To get back to 5\% in a year: $2 / 0.4 = $ \textbf{5\% more growth}
-\vspace{0.1cm}
-
-\centering
-\begin{tabular}{L{4.4cm}L{3.6cm}L{4.0cm}}
-\toprule
-\textbf{Rate cut} & \textbf{Extra output} & \textbf{Unemployment a year later} \\
-\midrule
-6.25 points (the average model: $5 / 0.8$) & 0.6\% to 13.1\% & anywhere from \textbf{1.8\%} to \textbf{6.8\%} \\
-3 points & & from \textbf{4.5\%} to \textbf{6.9\%} \\
-\bottomrule
-\end{tabular}
-\vspace{0.15cm}
-
-\raggedright\footnotesize
+\begin{columns}[c]
+\begin{column}{0.47\textwidth}
+\scriptsize
+Unemployment is 7\%, the natural rate 5\%. Okun's law: 1\% more growth for a year lowers unemployment by 0.4 points. To get back to 5\%: $2/0.4 =$ \textbf{5\% more growth}
 \bi
-  \item The full cut could leave unemployment more than 3 points \textbf{below} the natural rate: huge inflationary pressure. The smaller cut is much safer
+  \item With the \textbf{average} model ($+0.8\%$ per point), the Fed should cut by $5/0.8 =$ \textbf{6.25 points}
+  \item But across the 10 models that cut gives between $+0.6\%$ and $+13.1\%$ of output: unemployment a year later anywhere from \textbf{1.8\%} to \textbf{6.8\%}
+  \item At 1.8\%, more than 3 points below the natural rate: huge inflationary pressure
+  \item A cut of \textbf{3 points}: unemployment between 4.5\% and 6.9\%. Much safer
 \ei
 \begin{block}{}
-When the effects of policy are uncertain, more active policy means more uncertainty: \textbf{do less} (Brainard, 1967)
+When the effects of policy are uncertain, \textbf{do less} (Brainard, 1967)
 \end{block}
-\pelTableNote{Blanchard, section 21-1, worked example (rounded).}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[pel chart, width=\linewidth, height=0.5\textheight,
+    xmin=0, xmax=8, xtick={0,1,...,8}, xlabel={unemployment a year later (\%)},
+    ymin=0.3, ymax=2.7, ytick={1,2}, yticklabels={cut 3 points, cut 6.25 points},
+    yticklabel style={font=\scriptsize}]
+  \draw[line width=9pt, pelAccent] (axis cs:1.76,2) -- (axis cs:6.75,2);
+  \draw[line width=9pt, pelSlate] (axis cs:4.5,1) -- (axis cs:6.9,1);
+  \draw[dashed, thick, pelText] (axis cs:5,0.3) -- (axis cs:5,2.7);
+  \node[font=\scriptsize, anchor=south] at (axis cs:5,2.35) {natural rate 5\%};
+  \draw[dotted, thick, pelMuted] (axis cs:7,0.3) -- (axis cs:7,2.7);
+  \node[font=\scriptsize, anchor=north, pelMuted] at (axis cs:7.1,0.75) {today 7\%};
+\end{axis}
+\end{tikzpicture}
+\pelTableNote{Ranges computed by Blanchard, section 21-1, from the 10 models of Figure 21-2.}
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Uncertainty: self-restraint, not restraints}
@@ -168,51 +196,103 @@ But this is an argument for \textbf{self-restraint by} policy makers, not for \t
 \end{frame}
 
 \begin{frame}{Time inconsistency: inflation and unemployment}
-\small
+\begin{columns}[c]
+\begin{column}{0.47\textwidth}
+\footnotesize
 Phillips curve: $\;\pi = \pi^e - \alpha\,(u - u_n)$, with $\alpha \approx 0.5$ in the US
 \be
-  \item The central bank announces zero inflation; wage setters believe it: $\pi^e = 0$
-  \item Now the temptation: accept just 1\% inflation and get unemployment \textbf{2 points below} the natural rate
-  \item Wage setters see it and start expecting 1\%. To keep unemployment low the bank must now accept 2\%, then more\ldots
-  \item The end: \textbf{the same unemployment} as if it had kept its word, but \textbf{much higher inflation}
+  \item The central bank announces zero inflation, people believe it: $\pi^e = 0$. Point \textbf{A}
+  \item The temptation: accept 1\% inflation and get unemployment \textbf{2 points below} $u_n$. Point \textbf{B}
+  \item Wage setters now expect 1\%: the curve shifts up. To stay 2 points below $u_n$ the bank needs 2\% (\textbf{C}), then more\ldots
+  \item The end: unemployment back at $u_n$, with \textbf{higher inflation} (\textbf{D})
 \ee
-\vspace{0.1cm}
-\begin{block}{}
-The US in the 1970s: attempts to keep unemployment below the natural rate, ever higher expected and actual inflation. Trying to do better ends up worse
-\end{block}
-\pelTableNote{Blanchard, section 21-2, equations 21.1--21.2.}
+\vspace{0.05cm}
+The US in the 1970s: ever higher expected and actual inflation
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \draw[-{Stealth[length=2mm]}, thick] (0,0) -- (6,0);
+  \node[font=\scriptsize, anchor=north east] at (6.3,-1.0) {unemployment $u$};
+  \draw[-{Stealth[length=2mm]}, thick] (0,0) -- (0,4.6) node[right, font=\scriptsize] {inflation $\pi$};
+  % u_n at x=4 ; one point of u = 1 unit ; one point of inflation = 1 unit ; slope -0.5
+  \foreach \e/\c in {0/pelSlate,1/pelSlate!70,2/pelSlate!45}{
+    \draw[very thick, \c] (0.5,{\e+0.5*3.5}) -- (5.6,{\e-0.5*1.6});
+  }
+  \node[font=\scriptsize, pelSlate, anchor=west] at (5.6,-0.6) {$\pi^e=0$};
+  \node[font=\scriptsize, pelSlate, anchor=west] at (5.6,0.4) {$\pi^e=1$};
+  \node[font=\scriptsize, pelSlate, anchor=west] at (5.6,1.4) {$\pi^e=2$};
+  \draw[dashed, pelMuted] (4,0) node[below, font=\scriptsize, pelText] {$u_n$} -- (4,4.3);
+  \draw[dashed, pelMuted] (2,0) node[below, font=\scriptsize, pelText] {$u_n-2$} -- (2,3.4);
+  \fill (4,0) circle (2pt) node[above right, font=\scriptsize] {A};
+  \fill[pelAccent] (2,1) circle (2pt) node[left, font=\scriptsize] {B};
+  \fill[pelAccent] (2,2) circle (2pt) node[left, font=\scriptsize] {C};
+  \fill[pelDanger] (4,3.6) circle (2pt) node[right, font=\scriptsize] {D};
+  \draw[-{Stealth[length=1.6mm]}, pelAccent] (3.9,0.1) -- (2.1,0.9);
+  \draw[-{Stealth[length=1.6mm]}, pelAccent] (2,1.1) -- (2,1.9);
+  \draw[-{Stealth[length=1.6mm]}, pelDanger, dashed] (2.1,2.1) -- (3.9,3.5);
+\end{tikzpicture}
+\pelTableNote{Drawn from Blanchard's equation 21.1 with $\alpha = 0.5$. A to B: the deviation; B to C: expectations adjust; D: where it ends.}
+\end{column}
+\end{columns}
 \end{frame}
 
-\begin{frame}{How to make a commitment credible}
+\begin{frame}{How to make a commitment credible: rules}
 \small
-\textbf{A rigid rule} (for example, constant money growth forever, or a hard currency peg)
+\textbf{Option 1: take the decision away from the central bank}
 \bi
-  \item Solves time inconsistency, but ``throws the baby out with the bath water'': no more rate cuts in a deep recession
+  \item A simple rule written into law, such as keeping money growth at 0\% forever; or a hard peg (a currency board, dollarisation), so that rates must follow foreign rates
+  \item It solves time inconsistency, but ``throws the baby out with the bath water'': the bank can no longer cut rates when unemployment is far above the natural rate
 \ei
-\vspace{0.1cm}
-\textbf{Better institutions}
+\pelTableNote{Blanchard, section 21-2, ``Establishing Credibility''.}
+\end{frame}
+
+\begin{frame}{How to make a commitment credible: better institutions}
+\small
+Blanchard's three steps
 \be
-  \item An \textbf{independent} central bank: decisions free from the influence of elected politicians, hard to fire the governor
-  \item \textbf{Long terms} in office: a long horizon, incentives to build credibility
-  \item A \textbf{``conservative'' central banker}: someone who dislikes inflation more than the government does
+  \item \textbf{Independence}: rate decisions made free from the influence of elected politicians, who face frequent elections and may want lower unemployment now even at the cost of inflation later; hard for them to fire the governor
+  \item \textbf{Long terms in office}: even an independent bank is tempted; a long horizon gives incentives to take the long view and build credibility
+  \item A \textbf{``conservative'' central banker}: someone who dislikes inflation more than the government does, so is less tempted by a monetary expansion when unemployment is at the natural rate
 \ee
-\vspace{0.1cm}
-These are the steps many countries took in recent decades. The ECB of Lecture 9 is an example: one primary objective, and independence
+\vspace{0.05cm}
+In recent decades many countries took exactly these steps. The ECB (Lecture 9) is an example
 \pelTableNote{Blanchard, section 21-2, ``Establishing Credibility''.}
 \end{frame}
 
 \begin{frame}{Does central bank independence work?}
-\small
+\begin{columns}[c]
+\begin{column}{0.38\textwidth}
+\scriptsize
 \bi
-  \item 18 OECD countries, 1960--1990: the more independent the central bank (an index built from its legal charter), the \textbf{lower} average inflation
+  \item 18 OECD countries, 1960--1990
+  \item Index built from the bank's legal charter (e.g.\ can the government remove the governor?)
+  \item A striking inverse relation: more independence, lower inflation
 \ei
-\vspace{0.1cm}
-\begin{block}{Blanchard's own warning}
-This is a \textbf{correlation}, not necessarily causality. Countries that dislike inflation may both give more independence to their central bank \textbf{and} have lower inflation
+\begin{block}{Blanchard's warning}
+\scriptsize A \textbf{correlation}, not necessarily causality: countries that dislike inflation may both give their central bank more independence \textbf{and} have lower inflation
 \end{block}
-\vspace{0.1cm}
-For this course: what comparison would identify the \textbf{effect} of independence? (Hint: Part I, a reform that changes independence at a known date)
-\pelTableNote{Blanchard, Figure 21-3, from Grilli, Masciandaro and Tabellini (1991), \textit{Economic Policy}.}
+\end{column}
+\begin{column}{0.6\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[pel chart, width=\linewidth, height=0.66\textheight,
+    xmin=2.5, xmax=13.6, xtick={3,5,7,9,11,13}, xlabel={index of central bank independence},
+    ymin=0, ymax=19, ytick={0,4,8,12,16}, ylabel={average inflation, 1960--1990 (\%)}]
+  \addplot[domain=3:13.2, thick, pelSlate] {10.6 - 0.83*(x-3)};
+  \addplot[only marks, mark=square*, mark size=1.8pt, pelAccent] coordinates {(3,17.5) (3,8.0) (4,10.6) (5,10.9) (5,7.7) (6,4.8) (6,6.8) (7,8.9) (7,7.0) (7,4.5) (8,6.3) (9.2,6.7) (9,5.3) (10,4.4) (11,4.5) (12,4.8) (12,3.1) (13,2.9)};
+  \node[font=\tiny, anchor=west] at (axis cs:3.12,17.5) {Portugal};
+  \node[font=\tiny, anchor=east] at (axis cs:3.88,10.6) {Greece};
+  \node[font=\tiny, anchor=west] at (axis cs:5.12,10.9) {Spain};
+  \node[font=\tiny, anchor=west] at (axis cs:7.12,8.9) {France};
+  \node[font=\tiny, anchor=west] at (axis cs:12.12,4.8) {US};
+  \node[font=\tiny, anchor=north] at (axis cs:12.2,2.6) {Germany, Switzerland};
+  \node[font=\tiny, anchor=east] at (axis cs:2.9,8.0) {};
+\end{axis}
+\end{tikzpicture}
+\pelTableNote{Redrawn from Blanchard, Figure 21-3 (Grilli, Masciandaro and Tabellini, 1991); positions read from the figure, approximate.}
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Look and sound conservative}
@@ -229,25 +309,98 @@ Moral: whatever their views, central bankers should look and sound conservative.
 \pelTableNote{Blanchard, Focus box ``Was Alan Blinder Wrong in Speaking the Truth?''.}
 \end{frame}
 
+\begin{frame}{What central banks do today: inflation targeting}
+\scriptsize
+\textbf{Until the 1980s: money targeting.} A target for money growth, with deviations in booms and recessions. It did not work: the link between money and inflation, and between money and the interest rate, was unreliable, because the \textbf{demand for money kept shifting} (credit cards, financial innovation)
+\vspace{0.1cm}
+
+\textbf{From the early 1990s: inflation targeting}
+\bi
+  \item Commit to a \textbf{target inflation rate} $\pi^*$, and use the \textbf{interest rate} as the instrument
+  \item If the target is credible, $\pi^e = \pi^*$ and the Phillips curve becomes $\pi = \pi^* - \alpha(u - u_n)$: hitting the target also keeps unemployment at $u_n$. The ``\textbf{divine coincidence}''
+  \item Too good to be true: sometimes inflation is above target while output is below potential (Lab 5's energy shock!)
+\ei
+\vspace{0.05cm}
+\textbf{So, in practice}
+\bi
+  \item Some central banks have a \textbf{single mandate}, low and stable inflation (the ECB's primary objective, Lecture 9); others a \textbf{dual mandate}, inflation and output (the US Fed)
+  \item All practise \textbf{flexible} inflation targeting: because of uncertainty (section 21-1), they bring inflation back to target \textbf{over time}, not at once (the ECB's ``medium term'')
+\ei
+\pelTableNote{Blanchard, section 23-2.}
+\end{frame}
+
+\begin{frame}{The interest rate rule: the Taylor rule}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\scriptsize
+John Taylor (1990s):
+\[
+i_t = i^* + a\,(\pi_t - \pi^*) - b\,(u_t - u_n)
+\]
+with $i^* = r_n + \pi^*$, the nominal rate consistent with the neutral real rate and the target
+\bi
+  \item Inflation above target: \textbf{raise} the rate. $a$ measures how much the bank cares about inflation
+  \item Unemployment above the natural rate: \textbf{cut} the rate. $b$ measures how much it cares about unemployment
+  \item $a$ must be \textbf{larger than 1}: spending depends on the \textbf{real} rate, so the nominal rate must rise more than inflation
+  \item Not to be followed blindly; by the mid-2000s most advanced-economy central banks used some form of it
+\ei
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[pel chart, width=\linewidth, height=0.52\textheight,
+    xmin=0, xmax=6, ymin=0, ymax=8, xtick={0,2,4,6}, ytick={0,2,4,6,8},
+    xlabel={inflation $\pi$ (\%)}, ylabel={policy rate $i$ (\%)}]
+  \addplot[domain=0:6, very thick, pelAccent] {3.5 + 1.5*(x-2)};
+  \addplot[domain=0:6, thick, dashed, pelSlate] {1.5 + x};
+  \addplot[only marks, mark=*, mark size=2.5pt] coordinates {(2,3.5)};
+  \node[font=\scriptsize, anchor=north west] at (axis cs:2.05,3.4) {$(\pi^*, i^*)$};
+  \node[font=\scriptsize, pelAccent, anchor=east] at (axis cs:4.2,6.6) {$a = 1.5$};
+  \node[font=\scriptsize, pelSlate, anchor=north west, align=left] at (axis cs:3.4,4.6) {$a = 1$: real rate\\unchanged};
+\end{axis}
+\end{tikzpicture}
+\pelTableNote{Illustration with $\pi^* = 2\%$, $r_n = 1.5\%$, $u = u_n$. Values are ours; the rule is from Blanchard, section 23-2.}
+\end{column}
+\end{columns}
+\end{frame}
+
 %=============================================================================
 \section{Politics}
 %=============================================================================
 
 \begin{frame}{Politicians and short-sighted voters}
-\footnotesize
-The second line of argument: politicians do what is best for themselves
+\begin{columns}[c]
+\begin{column}{0.48\textwidth}
+\scriptsize
+\textbf{The argument}
 \bi
-  \item \textbf{Deficits}: tax cuts please voters today, the bill comes later. With short-sighted voters, systematic deficits
-  \item \textbf{Political business cycle}: boost demand before elections, pay for it after
+  \item Tax cuts please voters today, the bill comes later: systematic deficits
+  \item \textbf{Political business cycle}: boost demand before elections, pay later
 \ei
-\vspace{0.1cm}
 \textbf{The evidence (United States)}
 \bi
-  \item The big rises in debt came from World War I, the Great Depression, World War II, each followed by a steady fall: from 130\% of GDP in 1946 to 33\% in 1979
-  \item But from 1980 to 2007, with no war or major shock, debt rose from 33\% to 63\% of GDP, largely after two rounds of tax cuts
-  \item Growth by year of an administration, 1948--2012: 2.9\% in the first year, 3.7\% in the last. Higher before elections, but the difference is small: little evidence of successful manipulation
+  \item Big debt build-ups came from World War I, the Depression and World War II, each followed by a steady fall: 130\% of GDP in 1946, 33\% in 1979
+  \item But 1980--2007, with no war or big shock: from 33\% to 63\%, largely after two rounds of tax cuts
+  \item Growth is highest in the last year of a term (3.7\% vs 2.9\% in the first): a small difference, \textbf{little evidence of successful manipulation}
 \ei
-\pelTableNote{Blanchard, section 21-3, Figure 21-4 and Table 21-1.}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[pel chart, width=\linewidth, height=0.52\textheight,
+    ybar, bar width=7pt, ymin=0, ymax=6.4, ytick={0,2,4,6},
+    symbolic x coords={1st,2nd,3rd,4th}, xtick=data, xlabel={year of the administration},
+    ylabel={average growth (\%)}, legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=-1, draw=none},
+    nodes near coords, every node near coord/.append style={font=\tiny}]
+  \addplot[fill=pelSlate, draw=none] coordinates {(1st,2.5) (2nd,5.4) (3rd,3.9) (4th,3.6)};
+  \addplot[fill=pelAccent, draw=none] coordinates {(1st,3.4) (2nd,0.7) (3rd,3.3) (4th,3.8)};
+  \addplot[fill=pelMuted, draw=none] coordinates {(1st,2.9) (2nd,3.1) (3rd,3.6) (4th,3.7)};
+  \legend{Democratic, Republican, all}
+\end{axis}
+\end{tikzpicture}
+\pelTableNote{US, 1948--2012. Blanchard, Table 21-1. Democratic administrations: 3.9\% on average; Republican: 2.8\%.}
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Games between policy makers}
