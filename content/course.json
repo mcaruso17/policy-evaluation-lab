@@ -145,7 +145,7 @@
     {
       "week": 8,
       "dates": "23–27 Nov",
-      "topic": "Part II: fiscal policy and ex ante evaluation",
+      "topic": "Part II: fiscal policy, debt and policy rules",
       "summary": "<strong>Monday</strong>: fiscal policy, deficits and debt (Blanchard, chapter 22 and section 16-3): the government budget constraint, the debt ratio and r minus g, Ricardian equivalence, deficits over the cycle and in wars, the dangers of high debt, and the fiscal multiplier debate of 2010-2011. <strong>Thursday</strong>: should policy makers be restrained? (Blanchard, chapter 21): uncertainty about the effects of policy, time inconsistency and credibility, central bank independence, politics and deficits, fiscal rules from the US to the euro area. <strong>Friday</strong>: discussion and data lab.",
       "items": [
         { "type": "slides", "label": "Lecture 10: Fiscal policy, deficits and debt", "file": "slides/pel-10-fiscal-policy.pdf" },
