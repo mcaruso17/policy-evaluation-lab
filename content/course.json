@@ -206,7 +206,8 @@
       "group": "Main textbooks",
       "items": [
         { "type": "reading", "label": "Angrist and Pischke (2009) — Mostly Harmless Econometrics: An Empiricist's Companion", "url": "https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics" },
-        { "type": "reading", "label": "Cunningham (2021) — Causal Inference: The Mixtape (free online)", "url": "https://mixtape.scunning.com" }
+        { "type": "reading", "label": "Cunningham (2021) — Causal Inference: The Mixtape (free online)", "url": "https://mixtape.scunning.com" },
+        { "type": "reading", "label": "Blanchard (2017), Macroeconomics, 7th ed., Global Edition, Pearson (ISBN 978-1-292-16050-4): the textbook for Part II. Lecture 8: chapters 2 to 5; Lecture 10: chapter 22 and section 16-3; Lecture 11: chapter 21 and section 23-2; Labs 5 and 6: section 9-4 and chapter 21. Not freely available: use the library copy or buy the book or e-book", "url": "https://www.pearson.com/en-gb/subject-catalog/p/macroeconomics-global-edition/P200000008787/9781292160566" }
       ]
     },
     {
