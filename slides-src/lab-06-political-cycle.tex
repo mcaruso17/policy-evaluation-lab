@@ -1,0 +1,200 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Policy Evaluation Lab -- Lab 6: A case study, the election and the economy
+%  Friday 27 November 2026. Same format as Labs 2-5: the case, Table 1 and
+%  the questions; groups of 2-3 discuss; review together at the end.
+%  Source of the exercise: Blanchard, Macroeconomics, 7th ed., chapter 21,
+%  Questions and Problems, no. 2 "Implementing a political business cycle"
+%  (new president, election in four years, voters judge the last year,
+%  inflation last year 10%, unemployment at the natural rate, Phillips curve
+%  pi_t = pi_(t-1) - alpha (u_t - u_n), questions a-c). Question (d) on an
+%  independent central bank follows section 21-2. alpha = 0.5 is Blanchard's
+%  value for the US (section 21-2). Evidence: Table 21-1.
+%  Country A (from Lab 5), u_n = 7% and the four-year paths in the review are
+%  OUR illustration, computed from Blanchard's equation (stated on slides).
+%  Two PDFs are built from this file:
+%   - students:  pdflatex lab-06-political-cycle.tex           (case only)
+%   - full:      pdflatex -jobname=lab-06-political-cycle-full "\def\pelReview{}\input{lab-06-political-cycle.tex}"
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\input{preamble-pel}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title[Policy Evaluation Lab]{Policy Evaluation Lab}
+\subtitle[Lab 6]{Lab 6: A case study, the election and the economy}
+\date[\pelYear]{November, 2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{So, today we are going to evaluate a case study}
+\be
+  \item We go back to Country A, two years after the energy shock of Lab 5
+  \item Form groups of \textbf{2--3 people} at most
+  \item Study what the questions are asking, and look at the data
+  \item Formulate some opinions, and the strategy you would recommend
+  \item Present your results; at the end we review the case together
+\ee
+\end{frame}
+
+\begin{frame}{Today's lab: a case study}
+\footnotesize
+Two years after the energy shock, inflation in \textbf{Country A} has not come down: last year it was \textbf{10\%}. Unemployment is at \textbf{7\%}, which is its natural rate. A new government has just won the elections, and the next ones are in \textbf{four years}.
+\vspace{0.15cm}
+
+You are the economic adviser of the new Prime Minister. Voters want low unemployment and low inflation. But you believe that they vote mostly on how the economy does in the \textbf{last year before the election}: what happens in the first three years matters little to them.
+\vspace{0.15cm}
+
+To keep things simple, assume that with fiscal and monetary policy together the government can choose the unemployment rate it wants in each of the next four years. Inflation follows the Phillips curve of Lecture 11:
+\[
+\pi_t = \pi_{t-1} - \alpha\,(u_t - u_n), \qquad \alpha = 0.5,\quad u_n = 7\%
+\]
+Your task: help the Prime Minister get \textbf{low unemployment and low inflation in year 4}, the election year.
+\pelTableNote{Country A and its numbers are invented. The exercise is adapted from Blanchard, \textit{Macroeconomics}, 7th ed., chapter 21, problem 2.}
+\end{frame}
+
+\begin{frame}{Table 1: plan your four years}
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccccc}
+\toprule
+ & \textbf{Last year} & \textbf{Year 1} & \textbf{Year 2} & \textbf{Year 3} & \textbf{Year 4 (election)} \\
+\midrule
+Unemployment $u_t$ (\%) & 7 & \ldots & \ldots & \ldots & \ldots \\
+Inflation $\pi_t$ (\%) & 10 & \ldots & \ldots & \ldots & \ldots \\
+\bottomrule
+\end{tabular}
+\vspace{0.3cm}
+
+\raggedright\small
+How to use the Phillips curve: every point of unemployment \textbf{above} 7\% lowers inflation by 0.5 points compared with the year before; every point \textbf{below} 7\% raises it by 0.5 points
+\vspace{0.1cm}
+\begin{block}{}
+Example: unemployment at 8\% in year 1 $\Rightarrow$ $\pi_1 = 10 - 0.5 \times (8 - 7) = 9.5\%$
+\end{block}
+\end{frame}
+
+\begin{frame}{The questions (1/2)}
+\small
+\begin{block}{}
+(a) Suppose you push unemployment below the natural rate in year 4, the election year. What happens to inflation in year 4?
+\end{block}
+\vspace{0.05cm}
+\begin{block}{}
+(b) Given your answer to (a), what would you advise the Prime Minister to do in the first years of the government, to have low inflation \textbf{and} low unemployment in year 4? Fill in Table 1.
+\end{block}
+\end{frame}
+
+\begin{frame}{The questions (2/2)}
+\small
+\begin{block}{}
+(c) Now suppose that people form their inflation expectations by looking \textbf{ahead}, not only at last year's inflation, and know that the government has an incentive to follow your plan. Is the plan still likely to work? Why?
+\end{block}
+\vspace{0.05cm}
+\begin{block}{}
+(d) In Country A, monetary policy is in the hands of an \textbf{independent central bank} with a 2\% inflation target. How does this change your plan, and the game?
+\end{block}
+\pelTableNote{(a)--(c): Blanchard, chapter 21, problem 2. (d): based on Blanchard, section 21-2.}
+\end{frame}
+
+\ifdefined\pelReview
+
+\section{Let's review it together}
+
+\begin{frame}{(a) A boom only in the election year}
+\small
+Keep unemployment at 7\% in years 1--3, then push it to 5\% in year 4:
+\vspace{0.1cm}
+
+\centering
+\begin{tabular}{lccccc}
+\toprule
+ & \textbf{Last year} & \textbf{Year 1} & \textbf{Year 2} & \textbf{Year 3} & \textbf{Year 4} \\
+\midrule
+Unemployment (\%) & 7 & 7 & 7 & 7 & \textbf{5} \\
+Inflation (\%) & 10 & 10 & 10 & 10 & \textbf{11} \\
+\bottomrule
+\end{tabular}
+\vspace{0.2cm}
+
+\raggedright
+\bi
+  \item Unemployment 2 points below the natural rate raises inflation by $0.5 \times 2 = 1$ point
+  \item Low unemployment in the election year comes with \textbf{higher} inflation in the election year
+\ei
+\pelTableNote{Our illustration, computed with Blanchard's Phillips curve.}
+\end{frame}
+
+\begin{frame}{(b) First a recession, then a boom}
+\footnotesize
+To have both in year 4, inflation must be brought down \textbf{before}: unemployment above 7\% in years 1--3
+\vspace{0.1cm}
+
+\centering
+\begin{tabular}{lccccc}
+\toprule
+ & \textbf{Last year} & \textbf{Year 1} & \textbf{Year 2} & \textbf{Year 3} & \textbf{Year 4} \\
+\midrule
+Unemployment (\%) & 7 & 9 & 9 & 9 & \textbf{5} \\
+Inflation (\%) & 10 & 9 & 8 & 7 & \textbf{8} \\
+\bottomrule
+\end{tabular}
+\vspace{0.2cm}
+
+\raggedright
+\bi
+  \item Years 1--3: unemployment 2 points above the natural rate, inflation falls by 1 point a year
+  \item Year 4: unemployment 2 points below, inflation rises by 1 point, but from a lower level: \textbf{8\%}, below the 10\% the government inherited
+  \item This is the \textbf{political business cycle}: pain early in the term, a boom before the vote
+\ei
+\pelTableNote{Our illustration, computed with Blanchard's Phillips curve. Other paths are possible: the logic is the same.}
+\end{frame}
+
+\begin{frame}{(c) If people look ahead, the plan fails}
+\footnotesize
+Now $\pi_t = \pi^e_t - \alpha(u_t - u_n)$, and people know the government's incentive
+\bi
+  \item Wage setters \textbf{expect} the pre-election boom, and put the higher inflation into their wages \textbf{in advance}
+  \item Unemployment can be pushed below the natural rate only if inflation turns out \textbf{higher than expected}: an announced, predictable boom does not do that
+  \item The early recession may not even bring inflation down, if people expect it to come back before the election
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+The same logic as time inconsistency (Lecture 11): a strategy that everybody anticipates gives \textbf{higher inflation}, not lower unemployment
+\end{block}
+\vspace{0.05cm}
+\textbf{The evidence} (US, 1948--2012): average growth is 2.9\% in the first year of an administration and 3.7\% in the last. Higher before elections, but the difference is small: Blanchard finds little evidence of \textbf{successful} manipulation
+\pelTableNote{Blanchard, chapter 21, problem 2(c), section 21-2 and Table 21-1.}
+\end{frame}
+
+\begin{frame}{(d) An independent central bank changes the game}
+\small
+\bi
+  \item The government still controls fiscal policy, but no longer the interest rate
+  \item A central bank with a 2\% target wants inflation to fall from 10\% to 2\%: by the Phillips curve, that means unemployment above the natural rate for a while, also in the election year if needed
+  \item If the government tries a pre-election fiscal boom, the central bank can \textbf{raise rates} and offset it (Lecture 8: the IS shifts right, the LM moves up)
+  \item The two players want different things at different times: a game between policy makers
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+This is exactly why many countries made their central banks independent: to take the interest rate away from politicians who face frequent elections (Blanchard, section 21-2)
+\end{block}
+\end{frame}
+
+\begin{frame}{What we conclude}
+\begin{block}{}
+\bi
+  \item An election year boom costs \textbf{inflation}; to avoid it, the government has to create a recession first: the political business cycle
+  \item It works only if voters and wage setters are \textbf{short-sighted}. If they anticipate it, the result is higher inflation and nothing else
+  \item \textbf{Independent central banks} and \textbf{fiscal rules} (Lecture 11) are ways to restrain this temptation
+  \item The data show only weak signs of successful manipulation: the temptation exists, but is hard to exploit
+\ei
+\end{block}
+\end{frame}
+
+\fi
+
+\pelQuestions
+
+\end{document}

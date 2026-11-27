@@ -46,6 +46,13 @@ written outside Overleaf are kept here. They use the course preamble
   *Macroeconomics*, 7th ed., chapter 21 and section 23-2, with graphs redrawn
   in TikZ (numbers and caveats listed in the file header);
   links to Lecture 9 use facts checked there.
+- `lab-06-political-cycle.tex`: Lab 6 (Friday 27 November 2026), group case
+  study on the political business cycle in Country A, adapted from Blanchard,
+  *Macroeconomics*, 7th ed., chapter 21, problem 2; question (d) from section
+  21-2. Country A, u_n = 7% and the worked four-year paths are our
+  illustration (stated on the slides). Students: `pdflatex lab-06-political-cycle.tex`;
+  with the review: `pdflatex -jobname=lab-06-political-cycle-full "\def\pelReview{}\input{lab-06-political-cycle.tex}"`
+  (published as `pel-lab-06-political-cycle-review.pdf`, released at 18:15).
 - `lab-05-oil-shock.tex`: Lab 5 (Friday 20 November 2026), group case study in
   the format of Labs 2-4 (case text, Table 1, exam-style questions), with the
   review section at the end. Country A and all numbers are invented (stated on
