@@ -46,6 +46,10 @@ written outside Overleaf are kept here. They use the course preamble
   *Macroeconomics*, 7th ed., chapter 21 and section 23-2, with graphs redrawn
   in TikZ (numbers and caveats listed in the file header);
   links to Lecture 9 use facts checked there.
+- `lecture-12-open-economy.tex`: Lecture 12 (Monday 30 November 2026), trade
+  in the macro model. Built from Blanchard, *Macroeconomics*, 7th ed., section
+  17-1 and chapter 18; the slide on tariffs is our application of his model
+  (marked on the slide).
 - `lab-06-political-cycle.tex`: Lab 6 (Friday 27 November 2026), group case
   study on the political business cycle in Country A, adapted from Blanchard,
   *Macroeconomics*, 7th ed., chapter 21, problem 2; question (d) from section

@@ -1,0 +1,397 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Policy Evaluation Lab -- Lecture 12: Trade in the macro model
+%  Monday 30 November 2026, week 9 (trade and tariffs).
+%  Source: Blanchard, Macroeconomics, 7th ed. (Global Edition, 2017),
+%  chapter 17 (section 17-1) and chapter 18 (sections 18-1 to 18-6, Focus
+%  box on Euro periphery current accounts, summary). Wording and diagrams
+%  ours; numbers from the book.
+%  Blanchard mentions tariffs only in the definition at the start of
+%  chapter 17. The slide "Where do tariffs fit?" is OUR application of his
+%  model, marked as such on the slide; the evidence on tariffs comes on
+%  Thursday from other sources.
+%  Not used: the Global Edition Focus box "Fiscal Stimulus and Structural
+%  Reforms amid Negative Interest Rates" (third-party insert).
+%  Numbers checked:
+%   - US exports and imports about 5% of GDP in the early 1960s, about 15%
+%     now (13.5% exports, 16.5% imports); tradables about 60% of US output
+%   - Table 17-1, 2014: US 13.5, Japan 17.7, UK 28.3, Chile 33.8, Germany
+%     45.7, Austria 53.2, Switzerland 64.1, Netherlands 82.9; Singapore 188%
+%   - Cadillac $40,000, E = 0.65, Jaguar GBP 30,000 -> real exchange rate 0.87
+%   - Z = C + I + G - IM/e + X; IM = IM(Y, e) (+,+); X = X(Y*, e) (+,-)
+%   - Table 18-1 combinations; Mexico 1994-95 peso 29 to 17 cents
+%   - Euro periphery current account deficits 2008: Spain 9%, Portugal 12%,
+%     Greece 14% of GDP; surpluses by 2013; Greek output down roughly 25%
+%     since 2008, imports in tandem ("import compression")
+%   - J-curve: OECD evidence, improvement typically after six months to a year
+%   - CA = S + (T - G) - I  (18.5)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\input{preamble-pel}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  ax/.style={-{Stealth[length=2mm]}, thick, pelText},
+  lbl/.style={font=\scriptsize},
+  guide/.style={densely dotted, pelMuted},
+}
+
+\title[Policy Evaluation Lab]{Policy Evaluation Lab}
+\subtitle[Lecture 12]{Lecture 12: Trade in the macro model}
+\date[\pelYear]{November, 2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{This week: trade and tariffs}
+\footnotesize
+\bi
+  \item So far our economy was \textbf{closed}. Real economies trade: what one country buys, another sells
+  \item This week:
+  \bi
+    \item \textbf{Today}: how trade changes the macro model (Blanchard, chapters 17 and 18)
+    \item \textbf{Thursday}: tariffs, what they are meant to do and what the evidence says
+  \ei
+\ei
+\vspace{0.1cm}
+\textbf{Three kinds of openness} (Blanchard)
+\be
+  \item \textbf{Goods markets}: buy domestic or foreign goods. No country is fully free: even those most committed to free trade have \textbf{tariffs} (taxes on imported goods) and \textbf{quotas} (limits on quantities) on some goods
+  \item \textbf{Financial markets}: hold domestic or foreign assets
+  \item \textbf{Factor markets}: where firms produce, where workers work
+\ee
+In the short and medium run, the first two matter most: today we focus on goods
+\pelTableNote{Source for the whole lecture: Blanchard, \textit{Macroeconomics}, 7th ed., chapters 17 and 18.}
+\end{frame}
+
+%=============================================================================
+\section{How open are economies?}
+%=============================================================================
+
+\begin{frame}{How open are economies?}
+\begin{columns}[c]
+\begin{column}{0.44\textwidth}
+\footnotesize
+\bi
+  \item US exports and imports: about 5\% of GDP in the early 1960s, about 15\% today. Since the early 1980s, imports above exports: a \textbf{trade deficit}
+  \item Trade volumes understate openness: about \textbf{60\%} of US output is \textbf{tradable}, i.e.\ competes with foreign goods
+  \item Small countries trade more: they must specialise. Distance matters too
+  \item Exports can exceed GDP: exports count gross value, GDP only value added. Singapore: 188\%
+\ei
+\end{column}
+\begin{column}{0.54\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[pel chart, width=\linewidth, height=0.62\textheight,
+    xbar, bar width=7pt, xmin=0, xmax=95,
+    symbolic y coords={United States,Japan,United Kingdom,Chile,Germany,Austria,Switzerland,Netherlands},
+    ytick=data, yticklabel style={font=\scriptsize}, xlabel={exports, \% of GDP (2014)},
+    nodes near coords, every node near coord/.append style={font=\tiny}]
+  \addplot[fill=pelAccent, draw=none] coordinates {(13.5,United States) (17.7,Japan) (28.3,United Kingdom) (33.8,Chile) (45.7,Germany) (53.2,Austria) (64.1,Switzerland) (82.9,Netherlands)};
+\end{axis}
+\end{tikzpicture}
+\pelTableNote{Blanchard, Table 17-1 (from the IMF), section 17-1 and Focus box ``Can Exports Exceed GDP?''.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The real exchange rate}
+\footnotesize
+In an open economy buyers make \textbf{two} choices: save or spend, and \textbf{domestic or foreign} goods. The second depends on relative prices
+\vspace{0.1cm}
+\bi
+  \item \textbf{Nominal exchange rate} $E$: the price of the domestic currency in foreign currency. $E$ up = \textbf{appreciation}; $E$ down = \textbf{depreciation}
+  \item \textbf{Real exchange rate}: the price of domestic goods in terms of foreign goods
+\ei
+\[
+\varepsilon = \frac{E\,P}{P^*}
+\]
+\textbf{Blanchard's example}: a Cadillac costs \$40,000; with one dollar worth \pounds 0.65 it costs \pounds 26,000; a Jaguar costs \pounds 30,000. So $\varepsilon = 26{,}000/30{,}000 = 0.87$: the Cadillac is 13\% cheaper
+\vspace{0.1cm}
+
+With many goods, $P$ and $P^*$ are price indexes: the level of $\varepsilon$ means nothing, its \textbf{changes} do. A 10\% real appreciation: domestic goods are 10\% more expensive relative to foreign ones
+\pelTableNote{Blanchard, section 17-1, equation 17.1. For the euro area, think of $E$ as dollars per euro.}
+\end{frame}
+
+%=============================================================================
+\section{The open goods market}
+%=============================================================================
+
+\begin{frame}{The demand for domestic goods}
+\footnotesize
+\[
+Z = \underbrace{C + I + G}_{\text{domestic demand}} \;-\; \underbrace{IM/\varepsilon}_{\text{imports}} \;+\; \underbrace{X}_{\text{exports}}
+\]
+\vspace{-0.2cm}
+\bi
+  \item $C$, $I$, $G$: as in Lecture 8. The exchange rate changes \emph{what} people buy, not how much in total
+  \item \textbf{Imports} $IM = IM(\underset{(+)}{Y}, \underset{(+)}{\varepsilon})$: rise with domestic income, and when domestic goods get dearer
+  \item \textbf{Exports} $X = X(\underset{(+)}{Y^*}, \underset{(-)}{\varepsilon})$: rise with \textbf{foreign} income, fall when domestic goods get dearer
+  \item Imports are divided by $\varepsilon$ to express them in domestic goods (no subtracting apples from oranges)
+\ei
+\textbf{Net exports} (the trade balance): $NX = X(Y^*, \varepsilon) - IM(Y, \varepsilon)/\varepsilon$
+\bi
+  \item fall when \textbf{domestic} output rises (more imports)
+  \item rise when \textbf{foreign} output rises (more exports)
+\ei
+\pelTableNote{Blanchard, section 18-1, equations 18.1--18.3.}
+\end{frame}
+
+\begin{frame}{Equilibrium: output and the trade balance}
+\begin{columns}[c]
+\begin{column}{0.46\textwidth}
+\footnotesize
+\[
+Y = C(Y-T) + I(Y,r) + G - \frac{IM(Y,\varepsilon)}{\varepsilon} + X(Y^*,\varepsilon)
+\]
+\bi
+  \item $DD$: domestic demand. $ZZ$: demand for \textbf{domestic} goods. $ZZ$ is \textbf{flatter}: part of every extra euro of income is spent on imports
+  \item Equilibrium where $ZZ$ crosses the $45^\circ$ line (A)
+  \item The trade balance falls with output; at $Y_{TB}$ trade is balanced
+  \item Nothing forces equilibrium output to equal $Y_{TB}$: here, a trade deficit
+\ei
+\end{column}
+\begin{column}{0.52\textwidth}
+\centering
+\begin{tikzpicture}[x=0.8cm,y=0.48cm]
+  % top panel
+  \draw[ax] (0,4) -- (6.4,4) node[below left, lbl] {$Y$};
+  \draw[ax] (0,4) -- (0,9.3) node[right, lbl] {$Z$};
+  \draw[guide] (0,4) -- (5.2,9.2);
+  \draw[thick, pelSlate] (0,5.5) -- (6,9.1) node[right, lbl] {$DD$};
+  \draw[very thick, pelAccent] (0,5.8) -- (6,8.2) node[right, lbl] {$ZZ$};
+  % ZZ: y = 5.8 + 0.4x ; 45: y = 4 + x -> x = 3
+  \fill (3,7) circle (2pt) node[above left, lbl] {A};
+  \draw[guide] (3,4) -- (3,7);
+  % bottom panel
+  \draw[ax] (0,0) -- (6.4,0) node[below left, lbl] {$Y$};
+  \draw[ax] (0,-2.2) -- (0,2.2) node[right, lbl] {$NX$};
+  \draw[very thick, pelAccent] (0.2,1.4) -- (5.8,-2.0) node[right, lbl] {$NX$};
+  \fill (2.51,0) circle (1.6pt) node[below left, lbl] {$Y_{TB}$};
+  \draw[guide] (3,4) -- (3,-0.3);
+  \fill[pelAccent] (3,-0.3) circle (2pt);
+  \draw[{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}, pelDanger] (3.25,0) -- (3.25,-0.3);
+  \node[lbl, pelDanger, anchor=west] at (3.35,-0.45) {trade deficit};
+\end{tikzpicture}
+\pelTableNote{Our sketch of Blanchard, Figures 18-1 and 18-2.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Fiscal expansion at home: smaller multiplier, trade deficit}
+\footnotesize
+The government raises $G$ in a recession, starting from balanced trade:
+\bi
+  \item Output rises by more than $\Delta G$: there is still a \textbf{multiplier}
+  \item But part of the extra demand falls on \textbf{foreign} goods:
+  \bi
+    \item the multiplier is \textbf{smaller} than in a closed economy ($ZZ$ is flatter than $DD$)
+    \item imports rise, exports do not: a \textbf{trade deficit}
+  \ei
+  \item Both have the same origin: demand leaks abroad
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+The more open the economy, the smaller the effect on output and the larger the trade deficit. Blanchard's example: for the Netherlands (exports at 83\% of GDP) a domestic demand expansion is ``rather unattractive''
+\end{block}
+\pelTableNote{Blanchard, section 18-3, Figure 18-3. Compare Lecture 8: the closed-economy multiplier $1/(1-c_1)$ is an upper bound.}
+\end{frame}
+
+\begin{frame}{Expansion abroad: higher output and a trade surplus}
+\footnotesize
+Foreign output $Y^*$ rises (for example, a fiscal expansion in a partner country):
+\bi
+  \item Our \textbf{exports} rise, so demand for our goods rises, and output rises through the multiplier
+  \item Imports rise with output, but by less than exports: the \textbf{trade balance improves}
+\ei
+\vspace{0.15cm}
+\centering\footnotesize
+\begin{tabular}{lcc}
+\toprule
+ & \textbf{Output} & \textbf{Trade balance} \\
+\midrule
+Demand expansion \textbf{at home} ($G\uparrow$, $T\downarrow$, \ldots) & $\uparrow$ & \textbf{worse} \\
+Demand expansion \textbf{abroad} ($Y^*\uparrow$) & $\uparrow$ & \textbf{better} \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\raggedright\small
+Shocks travel: the stronger the trade links, the more countries move together. The 2008 crisis started in the US and became a world recession
+\pelTableNote{Blanchard, section 18-3, Figure 18-4; Figure 17-1.}
+\end{frame}
+
+\begin{frame}{A coordination game}
+\footnotesize
+Every government prefers growth that comes from \textbf{abroad}: it raises output \textbf{and} improves the trade balance. Persistent trade deficits mean accumulating debt to the rest of the world
+\vspace{0.1cm}
+\bi
+  \item Several trading partners, all in recession: each one \textbf{waits} for the others to expand
+  \item If all wait, nothing happens and the recession lasts
+  \item If all expand \textbf{together}, each gets more output \textbf{without} a trade deficit with the others
+\ei
+\pelTableNote{Blanchard, section 18-3, ``Fiscal Policy Revisited''.}
+\end{frame}
+
+\begin{frame}{Why coordination is hard}
+\footnotesize
+Blanchard's reasons
+\bi
+  \item Some must do more than others, and do not want to; countries already in deficit ask others to do the work
+  \item \textbf{The temptation to cheat}: promise to expand, then don't, and enjoy the others' demand
+  \item So coordination ``often fizzles'': it takes hold only when things are really bad
+\ei
+\begin{block}{}
+\centering Lecture 11 again: promises, credibility, and the incentive to deviate
+\end{block}
+\pelTableNote{Blanchard, section 18-3, ``Fiscal Policy Revisited''.}
+\end{frame}
+
+%=============================================================================
+\section{Exchange rates}
+%=============================================================================
+
+\begin{frame}{Depreciation and the trade balance}
+\footnotesize
+A real depreciation ($\varepsilon$ falls) works through three channels:
+\be
+  \item \textbf{Exports rise}: our goods are cheaper abroad
+  \item \textbf{Imports fall}: foreign goods are dearer at home
+  \item But each import \textbf{costs more}: the import bill $IM/\varepsilon$ rises for a given quantity
+\ee
+\vspace{0.05cm}
+\textbf{Marshall--Lerner condition}: net exports improve if the quantity effects (1, 2) beat the price effect (3). It holds in reality, so a depreciation raises net exports, and then output, like a rise in foreign demand
+\vspace{0.1cm}
+\begin{block}{The difference}
+A depreciation works by making foreign goods \textbf{more expensive}: people are worse off. Mexico 1994--95: the peso fell from 29 to 17 US cents; workers' living standards fell sharply, and there was social unrest
+\end{block}
+\pelTableNote{Blanchard, section 18-4.}
+\end{frame}
+
+\begin{frame}{Two targets need two instruments}
+\footnotesize
+Output is at its natural level, but there is a large trade deficit. How to cut the deficit without overheating?
+\bi
+  \item A depreciation alone: deficit falls, but output rises
+  \item A fiscal contraction alone: deficit falls, but output falls
+  \item \textbf{Both}: depreciate enough to close the deficit, and cut $G$ to keep output where it is
+\ei
+\vspace{0.05cm}
+\centering\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Initial conditions} & \textbf{Trade surplus} & \textbf{Trade deficit} \\
+\midrule
+Low output & $\varepsilon$ ?\quad $G \uparrow$ & $\varepsilon \downarrow$\quad $G$ ? \\
+High output & $\varepsilon \uparrow$\quad $G$ ? & $\varepsilon$ ?\quad $G \downarrow$ \\
+\bottomrule
+\end{tabular}
+\vspace{0.1cm}
+
+\raggedright\small
+``If you want to achieve two targets, you better have two instruments''
+\pelTableNote{Blanchard, section 18-4, Figure 18-5 and Table 18-1 ($\varepsilon\downarrow$: depreciation; ?: depends on the case).}
+\end{frame}
+
+\begin{frame}{When the trade balance improves for the wrong reason}
+\footnotesize
+Euro periphery countries ran growing current account deficits in the 2000s: by 2008, \textbf{9\%} of GDP in Spain, \textbf{12\%} in Portugal, \textbf{14\%} in Greece. By 2013, all three had \textbf{surpluses}. Good news?
+\vspace{0.1cm}
+\bi
+  \item Two ways a trade balance improves: becoming \textbf{more competitive} (real depreciation), or \textbf{producing less} (fewer imports)
+  \item In the euro, no exchange rate to devalue against euro partners: only slow cuts in wages and prices
+  \item What happened, above all in Greece: output fell by roughly 25\% from 2008, and imports fell with it. \textbf{Import compression}
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+Blanchard: the disappearance of these deficits is, on net, ``largely bad news''. A better trade balance is not a goal in itself: why it improves matters
+\end{block}
+\pelTableNote{Blanchard, Focus box ``The Disappearance of Current Account Deficits in Euro Periphery Countries''.}
+\end{frame}
+
+\begin{frame}{Dynamics: the J-curve}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\small
+\bi
+  \item After a depreciation, \textbf{prices} adjust at once, \textbf{quantities} slowly: consumers and firms take time to switch suppliers
+  \item So the trade balance first \textbf{worsens} (dearer imports, same quantities), then improves
+  \item OECD evidence: a real depreciation eventually improves the trade balance, typically after \textbf{six months to a year}
+  \item Meanwhile its effect on output can go the ``wrong'' way
+\ei
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.8cm]
+  \draw[ax] (0,0) -- (5.6,0) node[below left, lbl] {time};
+  \draw[ax] (0,-2.4) -- (0,2.2) node[right, lbl] {$NX$};
+  \draw[very thick, pelAccent] (0,-0.6) -- (1,-0.6) .. controls (1.4,-2.1) and (2.2,-2.0) .. (2.9,-0.6) .. controls (3.5,0.4) and (4.4,1.2) .. (5.4,1.4);
+  \draw[guide] (1,-2.4) -- (1,1.6);
+  \node[lbl, anchor=west] at (1.05,1.6) {depreciation};
+  \node[lbl, anchor=east] at (0,-0.6) {A};
+  \node[lbl] at (1.85,-2.15) {B};
+  \node[lbl, anchor=south] at (3.35,0) {C};
+\end{tikzpicture}
+\pelTableNote{Our sketch of Blanchard, Figure 18-6.}
+\end{column}
+\end{columns}
+\end{frame}
+
+%=============================================================================
+\section{The current account}
+%=============================================================================
+
+\begin{frame}{Saving, investment and the current account}
+\footnotesize
+From the equilibrium condition, adding net income and transfers from abroad:
+\[
+CA = \underbrace{S}_{\text{private saving}} + \underbrace{(T - G)}_{\text{public saving}} - I
+\]
+\bi
+  \item A current account \textbf{surplus}: the country saves more than it invests, and lends to the rest of the world. A \textbf{deficit}: it borrows
+  \item But the identity does not say \textbf{what causes what}. ``A depreciation cannot affect saving or investment, so it cannot cut the deficit'': wrong. It raises demand and output, and with them saving
+\ei
+\vspace{0.1cm}
+\begin{block}{Blanchard's challenge: which is right?}
+\scriptsize
+(1) The US deficit shows the US is no longer competitive. (2) It shows the US does not save enough. (3) It mirrors the rest of the world's wish to invest in the US: a sign of strength
+\end{block}
+\pelTableNote{Blanchard, section 18-6, equation 18.5.}
+\end{frame}
+
+\begin{frame}{Where do tariffs fit? (our application of the model)}
+\footnotesize
+A tariff is a tax on imported goods. In Blanchard's framework:
+\bi
+  \item At home it makes foreign goods \textbf{dearer}: imports fall at a given income, like the import side of a depreciation
+  \item Unlike a depreciation, it does \textbf{nothing for exports}; and, as with a depreciation, buyers of imported goods are \textbf{worse off}
+  \item If partners \textbf{retaliate}, our exports fall: like a fall in foreign demand
+  \item The identity $CA = S + (T-G) - I$ still holds: if the trade balance improves, saving minus investment must rise too, through output and income. The identity alone says nothing about causes
+\ei
+\vspace{0.1cm}
+\begin{block}{The coordination game again}
+Each country may gain by protecting itself if the others do not; if all do it, trade shrinks for everyone. The same structure as coordinated fiscal expansion, in reverse
+\end{block}
+\pelTableNote{Our application of Blanchard's chapters 17--18, not his text: he defines tariffs but does not analyse them. Thursday: what the evidence on recent tariffs shows.}
+\end{frame}
+
+\begin{frame}{To remember}
+\footnotesize
+\bi
+  \item Openness: goods, financial and factor markets. Small economies trade much more
+  \item The real exchange rate $\varepsilon = EP/P^*$: the price of our goods in terms of foreign goods
+  \item $Z = C + I + G - IM/\varepsilon + X$: part of demand leaks abroad, part comes from abroad
+  \item Expansion at home: smaller multiplier, trade deficit. Expansion abroad: more output, trade surplus
+  \item Hence a coordination problem, with the temptation to free-ride
+  \item A depreciation improves the trade balance (Marshall--Lerner), but slowly (J-curve) and at a cost to buyers
+  \item Two targets, two instruments. And a better trade balance can be bad news
+  \item $CA = S + (T-G) - I$: an identity, not a theory of causes
+\ei
+\vspace{0.1cm}
+\textbf{Reading}: Blanchard, \textit{Macroeconomics}, 7th ed., section 17-1 and chapter 18
+\end{frame}
+
+\pelQuestions
+
+\end{document}

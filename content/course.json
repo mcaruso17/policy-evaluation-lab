@@ -160,9 +160,11 @@
     {
       "week": 9,
       "dates": "30 Nov–4 Dec",
-      "topic": "Part II: the ECB and monetary policy",
-      "summary": "The ECB's mandate and independence; interest rates, asset purchases and other instruments; how monetary policy reaches firms through credit and financing conditions. The recent cycle of tightening and easing, and how its effects are estimated. <strong>Friday</strong>: discussion and data lab.",
-      "items": []
+      "topic": "Part II: trade and tariffs",
+      "summary": "<strong>Monday</strong>: trade in the macro model (Blanchard, chapters 17 and 18): openness, the real exchange rate, the open-economy goods market, why a demand expansion leaks abroad, the coordination problem between countries, depreciation and the J-curve, saving, investment and the current account. <strong>Thursday</strong>: tariffs, what they are meant to do and what the evidence says. <strong>Friday</strong>: discussion and lab.",
+      "items": [
+        { "type": "slides", "label": "Lecture 12: Trade in the macro model", "file": "slides/pel-12-open-economy.pdf" }
+      ]
     },
     {
       "week": 10,
