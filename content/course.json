@@ -163,7 +163,10 @@
       "topic": "Part II: trade and tariffs",
       "summary": "<strong>Monday</strong>: trade in the macro model (Blanchard, chapters 17 and 18): openness, the real exchange rate, the open-economy goods market, why a demand expansion leaks abroad, the coordination problem between countries, depreciation and the J-curve, saving, investment and the current account. <strong>Thursday</strong>: tariffs, what they are meant to do and what the evidence says. <strong>Friday</strong>: discussion and lab.",
       "items": [
-        { "type": "slides", "label": "Lecture 12: Trade in the macro model", "file": "slides/pel-12-open-economy.pdf" }
+        { "type": "slides", "label": "Lecture 12: Trade in the macro model", "file": "slides/pel-12-open-economy.pdf" },
+        { "type": "slides", "label": "Lecture 13: Tariffs, who pays?", "file": "slides/pel-13-tariffs.pdf", "available_from": "2026-12-03 12:00" },
+        { "type": "reading", "label": "Amiti, Redding and Weinstein (2019), The Impact of the 2018 Trade War on U.S. Prices and Welfare (NBER WP 25672)", "url": "https://www.nber.org/system/files/working_papers/w25672/w25672.pdf", "available_from": "2026-12-03 12:00" },
+        { "type": "reading", "label": "Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020), The Return to Protectionism (NBER WP 25638)", "url": "https://www.nber.org/system/files/working_papers/w25638/w25638.pdf", "available_from": "2026-12-03 12:00" }
       ]
     },
     {
