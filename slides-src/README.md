@@ -51,13 +51,13 @@ written outside Overleaf are kept here. They use the course preamble
   17-1 and chapter 18; the slide on tariffs is our application of his model
   (marked on the slide).
 - `lecture-13-tariffs.tex`: Lecture 13 (Thursday 3 December 2026), trade
-  policy and the 2018 US trade war. Part 1 (the toolbox: instruments, GATT
-  and WTO, trade blocs, rules of origin) from Sherlock and Reuvid (eds.),
-  *The Handbook of International Trade*, 2nd ed., 2008 (not stored here).
-  The rest from Amiti, Redding and Weinstein (2019,
-  NBER WP 25672) and Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020, NBER
-  WP 25638); the tariff diagrams are our redrawings of ARW figures 5 and 6.
-  The papers are linked from the site, not stored in the repo.
+  policy. Parts 1 and 2 from Krugman, Obstfeld and Melitz, *International
+  Economics: Theory and Policy*, 9th ed., 2012, chapters 9 and 10 (not stored
+  here); the two diagrams are our redrawings of Figures 9-9/9-10 and 9-5.
+  Part 3 (the 2018 trade war) from Amiti, Redding and Weinstein (2019, NBER
+  WP 25672) and Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020, NBER WP
+  25638), linked from the site. The checked numbers are listed in the header
+  of the .tex file.
 - `lab-06-political-cycle.tex`: Lab 6 (Friday 27 November 2026), group case
   study on the political business cycle in Country A, adapted from Blanchard,
   *Macroeconomics*, 7th ed., chapter 21, problem 2; question (d) from section
