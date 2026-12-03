@@ -2,6 +2,15 @@
 %  Policy Evaluation Lab -- Lecture 13: Tariffs, who pays?
 %  Thursday 3 December 2026, week 9 (trade and tariffs).
 %  Sources (Blanchard does not analyse tariffs; see Lecture 12):
+%   - HIT: J. Sherlock and J. Reuvid (eds.), The Handbook of International
+%     Trade, 2nd ed., GMB Publishing, 2008 (Institute of Export). Used for
+%     part 1 (toolbox): ch. 1.1 (why trade, comparative advantage, 1930s,
+%     tariffs, NTBs, GATT, blocs, 61% intra-EU trade 2001), 1.2 (import
+%     controls, export incentives), 2.3 (anti-dumping), 6.2 (ad valorem /
+%     specific duties, quotas, licensing, 24% -> under 4%, rules of origin,
+%     Malta DVD example). NOT used (errors or dated): "Bretton Woods 1947"
+%     (conference was 1944), NAFTA dates in Table 1.1.1, EU 60% origin
+%     threshold (simplified), 2006-07 forecasts.
 %   - ARW: Amiti, Redding and Weinstein, "The Impact of the 2018 Trade War
 %     on U.S. Prices and Welfare", NBER WP 25672, March 2019 (published in
 %     JEP 33(4), 2019). Numbers below are from the WP version.
@@ -46,7 +55,7 @@
 }
 
 \title[Policy Evaluation Lab]{Policy Evaluation Lab}
-\subtitle[Lecture 13]{Lecture 13: Tariffs, who pays?}
+\subtitle[Lecture 13]{Lecture 13: Trade policy and tariffs, who pays?}
 \date[\pelYear]{December, 2026}
 
 \begin{document}
@@ -63,13 +72,143 @@
 
 \textbf{Today: what actually happens?} An evaluation question
 \be
+  \item The trade policy toolbox: tariffs, quotas and other barriers; the WTO; trade blocs
   \item The textbook model of a tariff: who can gain, who loses
   \item The 2018 US trade war as a natural experiment
   \item The evidence: prices, quantities, who paid, who gained
   \item The politics of tariffs
   \item What the evidence can and cannot tell us
 \ee
-\pelTableNote{Sources: Amiti, Redding and Weinstein (2019) [ARW]; Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020) [FGKK]. Both on the reading list. Numbers from their NBER working paper versions.}
+\pelTableNote{Sources: Sherlock and Reuvid (eds.), \textit{The Handbook of International Trade}, 2008 [HIT]; Amiti, Redding and Weinstein (2019) [ARW]; Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020) [FGKK]. Both on the reading list. Numbers from their NBER working paper versions.}
+\end{frame}
+
+%=============================================================================
+\section{The trade policy toolbox}
+%=============================================================================
+
+\begin{frame}{Why trade, and why protect?}
+\footnotesize
+\textbf{Why countries import}
+\bi
+  \item Goods they cannot produce, or not enough (bananas in the UK, copper in China)
+  \item Goods they could produce, but import anyway: most of world trade. Imports may be \textbf{cheaper}, offer more \textbf{variety}, or better \textbf{quality}
+  \item Ricardo's \textbf{comparative advantage}: each country gains by specialising in what it does relatively best, and trading
+\ei
+\vspace{0.05cm}
+\textbf{Why specialisation is not complete}
+\bi
+  \item Strategic and defence reasons; transport costs; and \textbf{artificial barriers} to protect local industry: tariffs and quotas
+\ei
+\vspace{0.05cm}
+\begin{block}{}
+The 1920s and 1930s: governments raised tariffs to protect jobs at home; this cost jobs in other countries, which retaliated in turn. Monday's coordination game, played badly
+\end{block}
+\pelTableNote{Sherlock and Reuvid (eds.), \textit{The Handbook of International Trade}, 2nd ed., 2008 [HIT], chapter 1.1. The link to Monday's game is ours.}
+\end{frame}
+
+\begin{frame}{The toolbox: tariff barriers}
+\footnotesize
+\textbf{Tariff}: a tax on imported goods. Two purposes at once: \textbf{revenue} for the government and \textbf{protection} for domestic producers
+\vspace{0.05cm}
+
+\centering
+\scriptsize\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{L{3.0cm}L{5.6cm}L{4.4cm}}
+\toprule
+\textbf{Instrument} & \textbf{How it works} & \textbf{Example in HIT} \\
+\midrule
+Ad valorem duty & A percentage of the (usually CIF) value & Most customs duties \\
+Specific duty & A fixed charge per unit of quantity or volume & UK excise on spirits, per hectolitre \\
+Quota & A limit on the quantity or value imported in a period & China on cars; France on Japanese VHS (1980s) \\
+Tariff quota & Duty free up to a quantity, full duty above & EU agricultural products \\
+Import licensing & Each shipment needs a licence & Common in developing countries \\
+\bottomrule
+\end{tabular}
+\vspace{0.1cm}
+
+\raggedright
+A quota fixes the \textbf{quantity} and lets the price adjust; a tariff fixes the \textbf{price wedge} and lets the quantity adjust
+\pelTableNote{HIT, chapters 1.1, 1.2 and 6.2. ``Tariff quota'', its EU example and the last line are ours.}
+\end{frame}
+
+\begin{frame}{The toolbox: non-tariff barriers}
+\footnotesize
+After the GATT cut tariffs, non-tariff barriers grew in the 1980s, often as a \textbf{substitute} for the tariffs that were outlawed
+\vspace{0.05cm}
+
+\centering
+\scriptsize\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{L{3.4cm}L{6.4cm}L{3.4cm}}
+\toprule
+\textbf{Instrument} & \textbf{How it works} & \textbf{Example in HIT} \\
+\midrule
+Voluntary export restraint & The exporter agrees to limit its sales, to avoid harsher measures & Cars, electronics, steel, chemicals \\
+Domestic subsidies & Money or tax breaks to domestic producers & Agriculture in the EU and the US \\
+Export incentives & Subsidies that let exporters undercut competitors & Outlawed by the WTO \\
+Import deposits & The importer must deposit part of the value with the government & A cash-flow cost \\
+Standards & Technical, health and safety rules, costly to comply with & French bans on UK lamb and beef (1990s) \\
+Anti-dumping duties & A duty when the export price is \textbf{below the home price} & Used mostly by the EU and the US \\
+\bottomrule
+\end{tabular}
+\pelTableNote{HIT, chapters 1.1, 1.2, 2.3 and 6.2.}
+\end{frame}
+
+\begin{frame}{The rules of the game: GATT and WTO}
+\footnotesize
+\bi
+  \item \textbf{GATT}: signed in Geneva in 1947, in force from 1948, to avoid a repeat of the tariff wars of the 1930s
+  \item Eight rounds of negotiations brought tariffs down; replaced by the \textbf{WTO} on 1 January 1995. China joined in December 2001
+  \item Two principles: \textbf{most-favoured nation} treatment (a concession to one member applies to all) and \textbf{non-discrimination}
+  \item Exceptions: measures that existed before joining, and restrictions to protect the \textbf{balance of payments}
+  \item Average duty rates: from about \textbf{24\%} in the 1950s to \textbf{under 4\%} in the 2000s; but much higher rates remain on some goods
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+Our reading: the WTO is a way to solve Monday's coordination problem. Each country commits to low tariffs because the others do; a deviation can be challenged
+\end{block}
+\pelTableNote{HIT, chapters 1.1 and 6.2 (the 24\% and 4\% figures are HIT's, without a source). HIT was written in 2008, during the stalled Doha round.}
+\end{frame}
+
+\begin{frame}{Trade blocs: four degrees of integration}
+\footnotesize
+\centering
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{L{3.2cm}cccc}
+\toprule
+ & \textbf{No internal} & \textbf{Common} & \textbf{Free movement} & \textbf{Common} \\
+ & \textbf{tariffs} & \textbf{external tariff} & \textbf{of labour, capital} & \textbf{economic policies} \\
+\midrule
+Free trade area & \checkmark & & & \\
+Customs union & \checkmark & \checkmark & & \\
+Common market & \checkmark & \checkmark & \checkmark & \\
+Economic union & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\vspace{0.05cm}
+
+\raggedright\scriptsize
+\bi
+  \item The EU is the most advanced; free trade areas include NAFTA (now USMCA), ASEAN's AFTA and EFTA
+  \item More than 60\% of world trade is regional: in 2001, 61\% of the EU's trade was between member states
+  \item \textbf{Good}: members buy from each other more cheaply. \textbf{Bad}: trade can be \textbf{diverted} from efficient producers outside to less efficient ones inside
+  \item Open question: are blocs stepping stones towards global free trade, or do they fracture it?
+\ei
+\pelTableNote{HIT, chapter 1.1. Economists call the two effects \textit{trade creation} and \textit{trade diversion}.}
+\end{frame}
+
+\begin{frame}{Why a free trade area needs rules of origin}
+\footnotesize
+\bi
+  \item In a free trade area each member keeps \textbf{its own} external tariff. So what stops goods from entering through the member with the lowest tariff?
+  \item \textbf{Rules of origin}: a good is duty free only if it really \textbf{originates} in a member country, i.e.\ it went through ``sufficient transformation'' there
+  \item HIT's example of \textbf{trade deflection}: Japanese DVD players shipped to Malta, relabelled and repacked, and sent into the EU as ``Maltese'' goods. Repacking is never sufficient transformation: it is an offence
+  \item A customs union has one common external tariff, so this problem disappears between members
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+For evaluation: a tariff is only as strong as the rules that stop firms from going around it. When the US taxed Chinese goods in 2018, some trade moved to other countries (next section)
+\end{block}
+\pelTableNote{HIT, chapters 1.1 and 6.2. The link between the type of bloc and the need for rules of origin, and the last box, are ours.}
 \end{frame}
 
 %=============================================================================

@@ -50,8 +50,11 @@ written outside Overleaf are kept here. They use the course preamble
   in the macro model. Built from Blanchard, *Macroeconomics*, 7th ed., section
   17-1 and chapter 18; the slide on tariffs is our application of his model
   (marked on the slide).
-- `lecture-13-tariffs.tex`: Lecture 13 (Thursday 3 December 2026), tariffs
-  and the 2018 US trade war. Built from Amiti, Redding and Weinstein (2019,
+- `lecture-13-tariffs.tex`: Lecture 13 (Thursday 3 December 2026), trade
+  policy and the 2018 US trade war. Part 1 (the toolbox: instruments, GATT
+  and WTO, trade blocs, rules of origin) from Sherlock and Reuvid (eds.),
+  *The Handbook of International Trade*, 2nd ed., 2008 (not stored here).
+  The rest from Amiti, Redding and Weinstein (2019,
   NBER WP 25672) and Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020, NBER
   WP 25638); the tariff diagrams are our redrawings of ARW figures 5 and 6.
   The papers are linked from the site, not stored in the repo.
