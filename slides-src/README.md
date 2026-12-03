@@ -57,6 +57,8 @@ written outside Overleaf are kept here. They use the course preamble
   2012, chapters 9 and 10 (not stored here); the three diagrams are our
   redrawings of Figures 9-9/9-10, 9-11 and 9-13. Checked numbers are listed
   in the header of the .tex file. Photos: `figures/lecture-13/CREDITS.md`.
+  Final section on US export controls on Nvidia chips from official US
+  sources (DOJ, BIS, Proclamation 11002), listed in the .tex header.
 - `lab-06-political-cycle.tex`: Lab 6 (Friday 27 November 2026), group case
   study on the political business cycle in Country A, adapted from Blanchard,
   *Macroeconomics*, 7th ed., chapter 21, problem 2; question (d) from section
