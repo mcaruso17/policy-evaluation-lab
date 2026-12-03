@@ -161,12 +161,10 @@
       "week": 9,
       "dates": "30 Nov–4 Dec",
       "topic": "Part II: trade and tariffs",
-      "summary": "<strong>Monday</strong>: trade in the macro model (Blanchard, chapters 17 and 18): openness, the real exchange rate, the open-economy goods market, why a demand expansion leaks abroad, the coordination problem between countries, depreciation and the J-curve, saving, investment and the current account. <strong>Thursday</strong>: trade policy (Krugman, Obstfeld and Melitz, chapters 9 and 10): tariffs, export subsidies, quotas, voluntary export restraints and other instruments, who gains and who loses; why countries protect anyway (interest groups, trade wars as a prisoner's dilemma, the GATT and the WTO, trade blocs); then the test: who paid for the 2018 US tariffs. <strong>Friday</strong>: discussion and lab.",
+      "summary": "<strong>Monday</strong>: trade in the macro model (Blanchard, chapters 17 and 18): openness, the real exchange rate, the open-economy goods market, why a demand expansion leaks abroad, the coordination problem between countries, depreciation and the J-curve, saving, investment and the current account. <strong>Thursday</strong>: trade policy (Krugman, Obstfeld and Melitz, chapters 9 and 10): tariffs, export subsidies and import quotas, what they are, why governments use them, what theory expects and what happens in practice; the GATT and the WTO; the EU as a customs union. <strong>Friday</strong>: discussion and lab.",
       "items": [
         { "type": "slides", "label": "Lecture 12: Trade in the macro model", "file": "slides/pel-12-open-economy.pdf" },
-        { "type": "slides", "label": "Lecture 13: Trade policy, who pays?", "file": "slides/pel-13-tariffs.pdf", "available_from": "2026-12-03 12:00" },
-        { "type": "reading", "label": "Amiti, Redding and Weinstein (2019), The Impact of the 2018 Trade War on U.S. Prices and Welfare (NBER WP 25672)", "url": "https://www.nber.org/system/files/working_papers/w25672/w25672.pdf", "available_from": "2026-12-03 12:00" },
-        { "type": "reading", "label": "Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020), The Return to Protectionism (NBER WP 25638)", "url": "https://www.nber.org/system/files/working_papers/w25638/w25638.pdf", "available_from": "2026-12-03 12:00" }
+        { "type": "slides", "label": "Lecture 13: Trade policy", "file": "slides/pel-13-tariffs.pdf", "available_from": "2026-12-03 12:00" }
       ]
     },
     {

@@ -1,58 +1,64 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%  Policy Evaluation Lab -- Lecture 13: Trade policy: instruments, politics,
-%  evidence. Thursday 3 December 2026, week 9 (trade and tariffs).
-%  Sources (Blanchard does not analyse tariffs: only a definition, p. 369):
-%   - KOM: Krugman, Obstfeld and Melitz, International Economics: Theory and
-%     Policy, 9th ed., Pearson, 2012. Chapter 9 (instruments) and chapter 10
-%     (political economy). Not stored in the repo (copyright).
-%     Checked (ch. 9): specific vs ad valorem ($3 per barrel; 25% US truck
-%     tariff); revenue and protection, Corn Laws, Germany and US late 19th
-%     c.; wedge P_T - P*_T = t; small country: full pass-through (Fig 9-5);
-%     costs and benefits Fig 9-9: producers +a, consumers -(a+b+c+d),
-%     government +(c+e), net = e - (b+d) (eq. 9-2); ERP example $8,000 car,
-%     $6,000 parts, 25% -> 100%, 10% on parts -> -30%; Chicken Tax box (25%
-%     on light trucks, early 1960s, Ford Transit Connect, 2.5% passenger
-%     rate; "47 years and counting"); export subsidy net loss b+d+e+f+g;
-%     CAP: 1957, stocks end-1985 780,000 t beef, 1.2m t butter, 12m t wheat;
-%     consumer cost exceeds producer benefit by nearly $30bn (EUR 21.5bn) in
-%     2007; CAP cost $76bn (EUR 55bn) in 2009; subsidies ~36% of farm output,
-%     twice the US; quota rents; US sugar (USITC forecast for 2013): imports
-%     3m t, $426 vs $275 per ton, free trade imports +66% (5.1m t), consumer
-%     loss $884m, producers +$272m, b $68m, d $91m, rents $453m, net loss
-%     $612m; ~$11 per family; 6,500 workers, $42,000 each; $432,000 per job
-%     saved; 3 confectionery jobs lost per job saved (US Commerce 2006);
-%     VER Japan autos 1981 1.68m, 1984 1.85m, cost $3.2bn in 1984 mostly
-%     transfers; 1980s VERs: ~2/3 of consumer cost = foreign rents (Tarr
-%     1989); MFA until 2005; local content: $6,000/$10,000, 50% -> $8,000;
-%     Buy American Act 1933, 51%, Hungarian buses 1995, 25% bid margin,
-%     1,500 vs <900 hours, $4/hour; export credit subsidies; national
-%     procurement (EU telecoms); Poitiers 1982; Table 9-1.
-%     NOT used: the text's "35 percent above" for sugar (the figure's prices
-%     imply 55%; we give the dollar prices); ch. 10's "$2.5bn" and "$30 per
-%     family" for sugar (older estimates, inconsistent with ch. 9).
-%     Checked (ch. 10): Table 10-1 gains from world free trade (US 0.57,
-%     EU 0.61, Japan 0.85, developing 1.4, world 0.93% of GDP; Cline 2004);
-%     Argentina 1964: 13 car firms, 166,000 cars, efficient plant
-%     80,000-200,000; optimum tariff (large country, retaliation;
-%     "intellectually impeccable but of doubtful usefulness"); domestic
-%     market failure, second best; median voter, Olson collective action;
-%     Baldwin and Magee (1998); Table 10-3 payoffs (10,10; -10,20; 20,-10;
-%     -5,-5); Smoot-Hawley 1930; US average duty 59% (1932) -> 25% after
-%     WWII; GATT 1947, 23 countries, ITO never established; WTO 1995;
-%     binding; 8 rounds, Kennedy 1967 (-35%), Tokyo 1979, Uruguay 1994;
-%     Doha 2001, failed by 2010; MFN; FTA vs customs union (NAFTA vs EU),
-%     rules of origin (Bangladesh shirt); trade creation and diversion
-%     (wheat $4 US, $6 France, $8 Britain; tariffs $5 and $3); Mercosur 1991,
-%     intra-trade tripled in four years, World Bank report on diversion.
-%   - ARW: Amiti, Redding and Weinstein, NBER WP 25672 (2019; JEP 33(4)).
-%   - FGKK: Fajgelbaum, Goldberg, Kennedy and Khandelwal, NBER WP 25638
-%     (2019; QJE 135(1)). Numbers checked as in the previous version:
-%     see git history of this file.
+%  Policy Evaluation Lab -- Lecture 13: Trade policy
+%  Thursday 3 December 2026, week 9 (trade and tariffs).
+%  Structure set by the course leader: the toolbox; tariffs, subsidies,
+%  quotas (each: what it is, why governments use it, expected effect with
+%  the classic graph, real effect); GATT and WTO; the EU.
+%  Source for everything: Krugman, Obstfeld and Melitz [KOM], International
+%  Economics: Theory and Policy, 9th ed., Pearson, 2012, chapters 9 and 10
+%  (Blanchard only defines tariffs and quotas, p. 369). Not stored in the
+%  repo (copyright).
+%  Checked (ch. 9): specific/ad valorem ($3 per barrel; 25% US truck
+%   tariff); revenue and protection, Corn Laws; wedge, Fig 9-4; small
+%   country Fig 9-5, "often very small in practice"; Fig 9-9/9-10, eq. 9-2:
+%   producers +a, consumers -(a+b+c+d), government +(c+e), net e-(b+d);
+%   indirect costs (retaliation, hard to remove, wasteful evasion); Chicken
+%   Tax box (25%, early 1960s, Ford Transit Connect, 2.5%); export subsidy
+%   Fig 9-11: consumers -(a+b), producers +(a+b+c), subsidy b+c+d+e+f+g,
+%   net loss b+d+e+f+g; CAP case (1957; stocks end-1985 780,000 t beef,
+%   1.2m t butter, 12m t wheat; nearly $30bn (EUR 21.5bn) net cost 2007;
+%   $76bn (EUR 55bn) 2009; subsidies ~36% of farm output, twice the US;
+%   decoupled payments); export credit subsidies (Ex-Im Bank); quota:
+%   licences (US cheese), rights to exporting governments (sugar, apparel),
+%   raises price like the equivalent tariff, quota rents; sugar case Fig
+%   9-13 (3m t; $426 vs $275; free trade imports 5.1m t; quantities 1.8,
+%   2.7, 5.7, 6.9; consumer loss $884m, a $272m, b $68m, d $91m, c $453m,
+%   net $612m; ~$11 per family; 6,500 workers, $42,000 each; $432,000 per
+%   job saved; 3 confectionery jobs lost per job saved); VER (Japan 1981
+%   1.68m cars, 1984 1.85m; $3.2bn in 1984, mostly transfers; 2/3 of the
+%   consumer cost of 1980s VERs = foreign rents); Table 9-1.
+%   Ch. 10 opening: 8 Nov 2005 US-China MOU, 772.8 million pairs of socks
+%   in 2006.
+%  Checked (ch. 10): optimum tariff (large country, retaliation, "of
+%   doubtful usefulness"); market failure / second best; collective action
+%   (Olson 1965); Table 10-3 prisoner's dilemma; Smoot-Hawley 1930; US duty
+%   59% (1932) -> 25% after WWII; GATT 1947, 23 countries, ITO never
+%   created, 48 years; binding; MFN; export subsidies banned except
+%   agriculture; new quotas generally forbidden; rounds: Kennedy 1967
+%   (-35%), Tokyo 1979 (codes on NTBs), Uruguay 1986-1994 (Punta del Este;
+%   Marrakesh April 1994; advanced-country average tariff 6.3% -> 3.9%;
+%   farm export subsidies -36% in value, -21% in volume; quotas -> tariffs;
+%   MFA phased out by 1 Jan 2005; procurement rules); WTO 1995 (staff of
+%   500; GATS; TRIPS; dispute settlement: panels, under a year, 15 months
+%   with appeals; no enforcement, authorises retaliation); steel 2002 (30%
+%   tariffs March 2002, swing states, WTO ruling July 2003, lifted Dec
+%   2003, EU ready to retaliate on > $2bn targeted at swing states); Brazil
+%   cotton 2005, retaliation authorised 2009; Doha launched 2001, failed by
+%   summer 2010; MFN and the GATT exception for free trade; FTA vs customs
+%   union box (Marseilles/Rotterdam/Munich; NAFTA; rules of origin,
+%   Bangladesh shirt); wheat example ($4/$6/$8; tariffs $5, $3); trade
+%   creation/diversion; 1992 case (Single European Act 1987; border waits;
+%   harmonising standards; British sausages, German beer, Italian pasta).
+%  NOT used: "35 percent above" (sugar; the figure's prices imply 55%);
+%   ch. 10's older sugar numbers ($2.5bn, $30 per family).
+%  Photos (public domain, US government works, via Wikimedia Commons; see
+%   figures/lecture-13/CREDITS.md): White House, 2 April 2025; US State
+%   Department, Beijing, 19 March 2017.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[aspectratio=169,xcolor=table]{beamer}
 \input{preamble-pel}
-\usetikzlibrary{positioning,arrows.meta,calc,patterns}
+\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \tikzset{
   ax/.style={-{Stealth[length=2mm]}, thick, pelText},
@@ -61,72 +67,104 @@
 }
 
 \title[Policy Evaluation Lab]{Policy Evaluation Lab}
-\subtitle[Lecture 13]{Lecture 13: Trade policy, who pays?}
+\subtitle[Lecture 13]{Lecture 13: Trade policy}
 \date[\pelYear]{December, 2026}
 
 \begin{document}
 
 \frame{\titlepage}
 
-\begin{frame}{From Monday to today}
+\begin{frame}{The trade policy toolbox}
 \footnotesize
-\textbf{Monday} (Blanchard, chapters 17--18): an open economy, where part of demand leaks abroad; the coordination game between countries; depreciation, the J-curve, the current account
+Blanchard defines tariffs and quotas but does not analyse them: today we use the standard trade textbook, \textbf{Krugman, Obstfeld and Melitz} [KOM]
 \vspace{0.1cm}
 
-Blanchard defines tariffs and quotas, but does not analyse them. For trade policy we use the standard textbook: \textbf{Krugman, Obstfeld and Melitz} [KOM]
+\centering
+\scriptsize\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{L{3.4cm}L{9.6cm}}
+\toprule
+\textbf{Instrument} & \textbf{What it is} \\
+\midrule
+\textbf{Tariff} & A tax levied when a good is imported \\
+\textbf{Export subsidy} & A payment to a firm or individual that ships a good abroad \\
+\textbf{Import quota} & A direct limit on the quantity of a good that may be imported \\
+Voluntary export restraint & A quota imposed by the \textbf{exporting} country, at the importer's request \\
+Local content requirement & A share of a final good must be produced at home \\
+Others & Subsidised export credit; government purchases of domestic goods; red tape \\
+\bottomrule
+\end{tabular}
 \vspace{0.1cm}
 
-\textbf{Today}
-\be
-  \item The instruments: tariffs, export subsidies, quotas, export restraints, and more (KOM, chapter 9)
-  \item Why countries protect anyway: arguments, interest groups, trade wars and agreements (KOM, chapter 10)
-  \item The test: the 2018 US trade war. Who actually paid?
-\ee
-\pelTableNote{KOM: Krugman, Obstfeld and Melitz, \textit{International Economics: Theory and Policy}, 9th ed., 2012. Evidence: Amiti, Redding and Weinstein (2019) [ARW]; Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020) [FGKK].}
+\raggedright\footnotesize
+\textbf{Today}: tariffs, subsidies, quotas. For each: what it is, why governments use it, what the theory expects, what happens in practice. Then the rules of the game: the \textbf{GATT}, the \textbf{WTO}, and the \textbf{EU}
+\pelTableNote{KOM: Krugman, Obstfeld and Melitz, \textit{International Economics: Theory and Policy}, 9th ed., 2012, chapters 9 and 10.}
 \end{frame}
 
 %=============================================================================
-\section{The instruments of trade policy}
+\section{Tariffs}
 %=============================================================================
 
-\begin{frame}{Tariffs}
-\footnotesize
-\bi
-  \item A \textbf{tariff} is a tax levied when a good is imported
-  \bi
-    \item \textbf{Specific}: a fixed charge per unit (e.g.\ \$3 per barrel of oil)
-    \item \textbf{Ad valorem}: a fraction of the value (e.g.\ the 25\% US tariff on imported light trucks)
-  \ei
-  \item The oldest trade policy, with two purposes: \textbf{revenue} (until income taxes, most US federal revenue) and \textbf{protection} of domestic sectors
-  \item Examples: the UK Corn Laws protecting agriculture (early 19th century); Germany and the US protecting new industries (late 19th century)
-  \item Today governments protect more often through \textbf{non-tariff barriers}: quotas, export restraints, subsidies
-\ei
-\vspace{0.1cm}
-\begin{block}{}
-Still, the tariff is the benchmark: once we understand it, the other instruments follow
-\end{block}
-\pelTableNote{KOM, chapter 9.}
-\end{frame}
-
-\begin{frame}{Costs and benefits of a tariff}
+\begin{frame}[plain]
 \begin{columns}[c]
-\begin{column}{0.47\textwidth}
+\begin{column}{0.56\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/lecture-13/trump-tariff-chart-2025-04-02.jpg}
+\end{column}
+\begin{column}{0.4\textwidth}
+\raggedright
+{\Large\textbf{\color{pelAccent}Tariffs are back}}
+\vspace{0.3cm}
+
+\normalsize
+White House Rose Garden, \textbf{2 April 2025}: President Trump presents a chart of ``reciprocal tariffs'' on the United States' trading partners
+\vspace{0.3cm}
+
+\small What is a tariff? Who pays for it?
+\end{column}
+\end{columns}
+\vspace{0.2cm}
+\pelTableNote{Photo: The White House (official photo), 2 April 2025, public domain, via Wikimedia Commons.}
+\end{frame}
+
+\begin{frame}{Tariffs: what they are and why governments use them}
+\footnotesize
+\textbf{What}: a tax levied when a good is imported
+\bi
+  \item \textbf{Specific}: a fixed charge per unit (e.g.\ \$3 per barrel of oil)
+  \item \textbf{Ad valorem}: a share of the value (e.g.\ the 25\% US tariff on imported light trucks)
+\ei
+\vspace{0.05cm}
+\textbf{Why}
+\bi
+  \item \textbf{Revenue}: the oldest trade policy; until the income tax, most US federal revenue came from tariffs
+  \item \textbf{Protection} of domestic producers: the UK Corn Laws protected agriculture (early 19th century); Germany and the US protected new industries (late 19th century)
+  \item \textbf{Terms of trade}: a large country can push down the prices foreign exporters charge it
+  \item \textbf{Politics}: the gains are concentrated on a few producers, who organise and lobby; the losses are spread over many consumers, who do not (\textbf{collective action})
+\ei
+\pelTableNote{KOM, chapter 9 (introduction) and chapter 10 (terms of trade argument; collective action, after Olson, 1965).}
+\end{frame}
+
+\begin{frame}{Tariffs: the expected effect}
+\begin{columns}[c]
+\begin{column}{0.46\textwidth}
 \scriptsize
-A tariff $t$ drives a \textbf{wedge} between prices: at home the price rises from $P_W$ to $P_T$; abroad it falls to $P^*_T = P_T - t$. Home production rises ($S_1 \to S_2$), consumption falls ($D_1 \to D_2$)
+A tariff $t$ drives a \textbf{wedge} between prices: at home the price rises from $P_W$ to $P_T$; abroad it falls to $P^*_T = P_T - t$
 \vspace{0.05cm}
 \bi
   \item Producers gain $a$
   \item Consumers lose $a+b+c+d$
-  \item Government revenue: $c+e$
+  \item The government collects $c+e$
 \ei
 \vspace{0.05cm}
-\textbf{Net effect} $= e - (b + d)$
+\textbf{Net effect for the country} $= e - (b + d)$
 \bi
-  \item $b$, $d$: \textbf{efficiency losses} (too much production, too little consumption)
+  \item $b$, $d$: \textbf{efficiency losses}: too much domestic production, too little consumption
   \item $e$: \textbf{terms of trade gain}, paid by foreign exporters through a lower price
 \ei
+\vspace{0.05cm}
+\textbf{Expected}: producers and the government win, consumers lose; the country as a whole gains only if $e > b + d$
 \end{column}
-\begin{column}{0.51\textwidth}
+\begin{column}{0.52\textwidth}
 \centering
 \begin{tikzpicture}[x=0.62cm,y=0.82cm]
   % S: p = 1 + 0.5 q ; D: p = 6 - 0.5 q ; PW = 2.5 -> S1 = 3, D1 = 7 ; PT = 3 -> S2 = 4, D2 = 6 ; P*T = 1.9
@@ -154,175 +192,233 @@ A tariff $t$ drives a \textbf{wedge} between prices: at home the price rises fro
 \end{columns}
 \end{frame}
 
-\begin{frame}{Large country, small country}
-\begin{columns}[c]
-\begin{column}{0.5\textwidth}
+\begin{frame}{Tariffs: the real effect}
 \scriptsize
-\textbf{Does the foreign price fall?}
 \bi
-  \item A \textbf{large} importer can push down the price foreign exporters receive: area $e$ exists, and a small tariff can even raise national welfare
-  \item A \textbf{small} country cannot move world prices: the domestic price rises by the \textbf{whole} tariff, $e = 0$, and the tariff is a pure loss $b + d$
+  \item \textbf{Who pays?} Area $e$ exists only if the country is large enough to push down world prices. KOM: this effect ``is often very small in practice''. For a \textbf{small country}, the domestic price rises by the \textbf{whole} tariff: $e = 0$ and the tariff is a pure loss, $b + d$
+  \item The \textbf{optimum tariff} argument for large countries is ``intellectually impeccable but of doubtful usefulness'': it invites \textbf{retaliation}
+  \item Tariffs are \textbf{hard to remove}, because they organise the protected producers into a lobby; and firms find \textbf{wasteful} ways around them
 \ei
-\vspace{0.1cm}
-KOM: the effect on foreign export prices ``is often very small in practice''
-\vspace{0.1cm}
-\begin{block}{}
-So who pays is an \textbf{empirical} question: how much of the tariff is \textbf{passed through} to domestic prices? We test it in Part 3
+\vspace{0.05cm}
+\begin{block}{Case: the ``Chicken Tax''}
+Early 1960s: Western Europe taxes US chicken; the US retaliates with a \textbf{25\% tariff on light trucks}, aimed at Volkswagen. The truck tariff survives, because US truck makers lobby to keep it. In 2009 Ford imports its European van with rear seats and windows, as a \textbf{passenger} vehicle paying 2.5\%; in Baltimore the seats are removed and the windows replaced by metal panels
 \end{block}
-\end{column}
-\begin{column}{0.46\textwidth}
+\pelTableNote{KOM, chapter 9 (small country; box ``Tariffs for the long haul'') and chapter 10 (optimum tariff).}
+\end{frame}
+
+%=============================================================================
+\section{Subsidies}
+%=============================================================================
+
+
+
+\begin{frame}[plain]
+\begin{columns}[c]
+\begin{column}{0.36\textwidth}
 \centering
-\begin{tikzpicture}[x=0.55cm,y=0.72cm]
-  \fill[pelAccent!25] (0,2.5) -- (3,2.5) -- (4,3) -- (0,3) -- cycle;
-  \fill[pelSlate!55] (3,2.5) -- (4,3) -- (4,2.5) -- cycle;
-  \fill[pelAccentLight] (4,2.5) rectangle (6,3);
-  \fill[pelSlate!55] (6,2.5) -- (6,3) -- (7,2.5) -- cycle;
-  \draw[ax] (0,0) -- (9.6,0) node[below left, lbl] {quantity};
-  \draw[ax] (0,0) -- (0,6.4) node[right, lbl] {price};
-  \draw[very thick, pelAccent] (0,1) -- (9,5.5) node[right, lbl] {$S$};
-  \draw[very thick, pelSlate] (0,6) -- (9.6,1.2) node[right, lbl] {$D$};
-  \draw[guide] (0,3) node[left, lbl] {$P_W + t$} -- (6,3);
-  \draw[guide] (0,2.5) node[left, lbl] {$P_W$} -- (7,2.5);
-  \node[lbl] at (1.6,2.75) {$a$};
-  \node[lbl] at (3.7,2.65) {$b$};
-  \node[lbl] at (5,2.75) {$c$};
-  \node[lbl] at (6.3,2.65) {$d$};
+\includegraphics[height=0.82\textheight]{figures/lecture-13/xi-jinping-2017-03-19.jpg}
+\end{column}
+\begin{column}{0.58\textwidth}
+\raggedright
+{\Large\textbf{\color{pelAccent}Subsidies}}
+\vspace{0.3cm}
+
+\normalsize
+Xi Jinping, President of China and General Secretary of the Communist Party of China
+\vspace{0.3cm}
+
+\small Why would a government pay its own firms to sell abroad? And who gains from it?
+\end{column}
+\end{columns}
+\vspace{0.2cm}
+\pelTableNote{Photo: US Department of State, Beijing, 19 March 2017, public domain, via Wikimedia Commons (cropped).}
+\end{frame}
+
+\begin{frame}{Subsidies: what they are and why governments use them}
+\footnotesize
+\textbf{What}: an \textbf{export subsidy} is a payment to a firm or individual that ships a good abroad
+\bi
+  \item Specific (a fixed sum per unit) or ad valorem (a share of the value exported)
+  \item A variant: \textbf{export credit subsidies}, subsidised loans to foreign buyers (in the US, the Export-Import Bank)
+\ei
+\vspace{0.05cm}
+\textbf{Why}
+\bi
+  \item To \textbf{support domestic producers}, above all farmers: few in number, but well organised and politically powerful
+  \item \textbf{Market failures}: if producing a good creates benefits the firm cannot capture (e.g.\ technological spillovers), producer surplus understates the social benefit, and supporting production can raise welfare (\textbf{second best})
+  \item KOM's caveat: such failures are hard to measure, and a policy aimed \textbf{directly} at the failure usually does better
+\ei
+\pelTableNote{KOM, chapter 9 (export subsidies; other instruments) and chapter 10 (domestic market failure argument; who gets protected).}
+\end{frame}
+
+\begin{frame}{Subsidies: the expected effect}
+\begin{columns}[c]
+\begin{column}{0.46\textwidth}
+\scriptsize
+The \textbf{reverse of a tariff}: exporters sell abroad until the home price exceeds the foreign price by the subsidy. The home price rises to $P_S$; the foreign price falls to $P^*_S$
+\vspace{0.05cm}
+\bi
+  \item Producers gain $a+b+c$
+  \item Consumers lose $a+b$
+  \item The subsidy costs the government $b+c+d+e+f+g$
+\ei
+\vspace{0.05cm}
+\textbf{Net effect} $= -(b + d + e + f + g)$
+\bi
+  \item $b$, $d$: the same \textbf{efficiency losses} as a tariff
+  \item $e+f+g$: a \textbf{terms of trade loss}: the country sells its exports \textbf{more cheaply} abroad
+\ei
+\vspace{0.05cm}
+\textbf{Expected}: an export subsidy \textbf{always} costs the country more than it gains
+\end{column}
+\begin{column}{0.52\textwidth}
+\centering
+\begin{tikzpicture}[x=0.6cm,y=0.72cm]
+  % S: p = 0.5 + 0.5 q ; D: p = 6 - 0.5 q (autarky q = 5.5, p = 3.25) ; PW = 4 -> D1 = 4, S1 = 7 ; PS = 4.6 -> D2 = 2.8, S2 = 8.2 ; P*S = 3.4
+  \fill[pelAccent!25] (0,4) rectangle (2.8,4.6);
+  \fill[pelSlate!55] (2.8,4.6) -- (4,4) -- (2.8,4) -- cycle;
+  \fill[pelAccent!25] (2.8,4.6) -- (8.2,4.6) -- (7,4) -- (4,4) -- cycle;
+  \fill[pelSlate!55] (7,4) -- (8.2,4.6) -- (8.2,4) -- cycle;
+  \fill[pelDanger!35] (2.8,3.4) rectangle (8.2,4);
+  \draw[pelDanger!60] (4,3.4) -- (4,4) (7,3.4) -- (7,4);
+  \draw[ax] (0,0) -- (10.8,0) node[below left, lbl] {quantity};
+  \draw[ax] (0,0) -- (0,6.8) node[right, lbl] {price};
+  \draw[very thick, pelAccent] (0,0.5) -- (10.4,5.7) node[right, lbl] {$S$};
+  \draw[very thick, pelSlate] (0,6) -- (10.4,0.8) node[right, lbl] {$D$};
+  \draw[guide] (0,4.6) node[left, lbl] {$P_S$} -- (8.2,4.6);
+  \draw[guide] (0,4) node[left, lbl] {$P_W$} -- (2.8,4);
+  \draw[guide] (0,3.4) node[left, lbl] {$P^*_S$} -- (2.8,3.4);
+  \foreach \x/\n in {2.8/D_2,4/D_1,7/S_1,8.2/S_2} \draw[guide] (\x,0) node[below, lbl] {$\n$} -- (\x,3.4);
+  \node[lbl] at (1.4,4.3) {$a$};
+  \node[lbl] at (3.15,4.2) {$b$};
+  \node[lbl] at (5.6,4.3) {$c$};
+  \node[lbl] at (7.85,4.2) {$d$};
+  \node[lbl] at (3.4,3.7) {$e$};
+  \node[lbl] at (5.5,3.7) {$f$};
+  \node[lbl] at (7.6,3.7) {$g$};
 \end{tikzpicture}
-\pelTableNote{Small country: our redrawing of KOM, Figure 9-5. No area $e$.}
+\pelTableNote{Our redrawing of KOM, Figure 9-11 (an exporting country).}
 \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}{How much protection? The effective rate}
-\footnotesize
-A tariff on a final good protects the \textbf{domestic value added}, not the whole price. KOM's example: a car sells for \$8,000 on world markets; its parts cost \$6,000
-\vspace{0.1cm}
-
-\centering
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{L{4.4cm}ccc}
-\toprule
- & \textbf{Car price} & \textbf{Parts} & \textbf{Room for assembly} \\
-\midrule
-Free trade & \$8,000 & \$6,000 & \$2,000 \\
-25\% tariff on cars & \$10,000 & \$6,000 & \$4,000: \textbf{+100\%} \\
-10\% tariff on parts only & \$8,000 & \$6,600 & \$1,400: \textbf{$-$30\%} \\
-\bottomrule
-\end{tabular}
-\vspace{0.15cm}
-
-\raggedright
+\begin{frame}{Subsidies: the real effect}
+\scriptsize
+\textbf{Case: Europe's Common Agricultural Policy (CAP)}
 \bi
-  \item A 25\% tariff gives assemblers an \textbf{effective rate of protection} of 100\%
-  \item A tariff on parts protects parts makers but gives \textbf{negative} protection to assemblers
-\ei
-\begin{block}{}
-For evaluation: the nominal tariff rate can badly understate, or even reverse, the protection an industry actually gets
-\end{block}
-\pelTableNote{KOM, chapter 9, ``Measuring the amount of protection''.}
-\end{frame}
-
-\begin{frame}{Case: the ``Chicken Tax''}
-\footnotesize
-\bi
-  \item Early 1960s: Western Europe puts a tariff on US chicken. The US retaliates, aiming at Germany: a \textbf{25\% tariff on light commercial trucks}, when Volkswagen exported many of them
-  \item Most of the other retaliatory tariffs were later dropped; the truck tariff stayed, because US truck makers, now worried about \textbf{Japanese} competition, lobbied to keep it
-  \item Japanese firms responded by building light trucks \textbf{in the US}
-  \item 2009: Ford imports its European ``Transit Connect'' van. To pay 2.5\% instead of 25\%, it ships them with rear seats and windows as \textbf{passenger} vehicles; in Baltimore the seats come out and the windows are replaced by metal panels
-\ei
-\vspace{0.1cm}
-\begin{block}{}
-The indirect costs of tariffs: \textbf{retaliation}, tariffs that are very hard to remove once a group is organised around them, and \textbf{wasteful} ways to get around them
-\end{block}
-\pelTableNote{KOM, chapter 9, box ``Tariffs for the long haul''.}
-\end{frame}
-
-\begin{frame}{Export subsidies: Europe's Common Agricultural Policy}
-\footnotesize
-\bi
-  \item An \textbf{export subsidy} is a payment to a firm that ships a good abroad: the reverse of a tariff. Prices rise at home and fall abroad
-  \item The net loss is \textbf{larger} than for a tariff: the same efficiency losses, plus a \textbf{terms of trade loss}, because the country sells its exports more cheaply abroad
+  \item Began as a guarantee of high prices to farmers, backed by tariffs. From the 1970s the support prices were so high that Europe, an importer under free trade, produced more than it consumed
+  \item End of 1985: stocks of 780,000 tons of beef, 1.2 million tons of butter, 12 million tons of wheat. To get rid of them: \textbf{export subsidies}, which also pushed down world prices
+  \item 2007: the cost to consumers exceeded the benefit to farmers by nearly \textbf{\$30 bn} (EUR 21.5 bn). 2009: the CAP cost taxpayers \$76 bn (EUR 55 bn); subsidies were about 36\% of the value of farm output, twice the US figure
+  \item Pressure from the US and other food exporters, and from the budget, led to reform: payments \textbf{not tied} to how much farmers produce
 \ei
 \vspace{0.05cm}
-\textbf{The CAP}
-\bi
-  \item Began as a guarantee of high prices to European farmers, backed by tariffs. Since the 1970s support prices were so high that Europe, an importer under free trade, produced more than it consumed
-  \item End of 1985: stocks of 780,000 tons of beef, 1.2 million tons of butter, 12 million tons of wheat. To dispose of them: \textbf{export subsidies}
-  \item 2007: the cost to consumers exceeded the benefit to farmers by nearly \$30 bn (EUR 21.5 bn). 2009: the CAP cost taxpayers \$76 bn (EUR 55 bn); subsidies about 36\% of the value of farm output
-  \item Reforms: payments to farmers \textbf{not tied} to how much they produce
-\ei
-\pelTableNote{KOM, chapter 9 and case study. The figures are those of the 2012 edition: the CAP has been reformed since.}
+\begin{block}{}
+The US subsidises too: in 2005 the WTO ruled that US \textbf{cotton} subsidies were illegal, on a complaint by Brazil; by 2009 Brazil was authorised to retaliate
+\end{block}
+\pelTableNote{KOM, chapter 9 (case study) and chapter 10 (case study ``Testing the WTO's mettle''). The figures are those of the 2012 edition: the CAP has been reformed since.}
 \end{frame}
 
-\begin{frame}{Import quotas: US sugar}
+%=============================================================================
+\section{Quotas}
+%=============================================================================
+
+\begin{frame}{Quotas: what they are and why governments use them}
 \scriptsize
+\textbf{What}: a direct limit on the quantity of a good that may be imported, usually enforced with \textbf{import licences}
+\bi
+  \item The US cheese quota: only certain trading companies may import, each up to a maximum based on its past imports
+  \item For sugar and apparel, the US gives the right to sell directly to the \textbf{governments of exporting countries}
+  \item A variant: the \textbf{voluntary export restraint} (VER), a quota set by the exporter at the importer's request, ``to forestall other trade restrictions''
+\ei
+\vspace{0.05cm}
+\textbf{Why}
+\bi
+  \item To protect domestic producers with a \textbf{certain} limit on imports
+  \item VERs have political and legal advantages: they avoid an open trade war. In 1981, rather than act alone, the US asked Japan to limit its car exports
+\ei
+\vspace{0.05cm}
+\begin{block}{}
+A common misconception: quotas limit imports \textbf{without} raising prices. They always raise the domestic price
+\end{block}
+\pelTableNote{KOM, chapter 9 (import quotas; voluntary export restraints).}
+\end{frame}
+
+\begin{frame}{Quotas: the expected effect}
+\begin{columns}[c]
+\begin{column}{0.44\textwidth}
+\scriptsize
+A quota raises the domestic price \textbf{as much as} the tariff that would limit imports to the same level
+\vspace{0.05cm}
+\bi
+  \item Producers gain $a$; consumers lose $a+b+c+d$; $b$ and $d$ are efficiency losses, as with a tariff
+  \item But the government collects \textbf{nothing}: area $c$ becomes \textbf{quota rents} for whoever holds the licences
+  \item If the licences go to \textbf{foreign} governments or firms (as with US sugar, or a VER), $c$ is lost to the country too
+\ei
+\vspace{0.05cm}
+\textbf{Expected}: always worse for the importer than the equivalent tariff when the rents go abroad
+\end{column}
+\begin{column}{0.54\textwidth}
+\centering
+\begin{tikzpicture}[x=0.74cm,y=0.85cm]
+  % sugar, KOM Fig 9-13: supply through (1.8, 2.75) and (2.7, 4.26); demand through (5.7, 4.26) and (6.9, 2.75); price in $100 per ton
+  \fill[pelAccent!25] (0,2.75) -- (1.8,2.75) -- (2.7,4.26) -- (0,4.26) -- cycle;
+  \fill[pelSlate!55] (1.8,2.75) -- (2.7,4.26) -- (2.7,2.75) -- cycle;
+  \fill[pelDanger!35] (2.7,2.75) rectangle (5.7,4.26);
+  \fill[pelSlate!55] (5.7,4.26) -- (5.7,2.75) -- (6.9,2.75) -- cycle;
+  \draw[ax] (0,0) -- (8.4,0) node[above left, lbl] {million tons};
+  \draw[ax] (0,0) -- (0,5.8) node[right, lbl] {\$ per ton};
+  \draw[very thick, pelAccent] (1.1,1.58) -- (3.4,5.44) node[left, lbl] {$S$};
+  \draw[very thick, pelSlate] (4.6,5.65) node[right, lbl] {$D$} -- (8.1,1.24);
+  \draw[guide] (0,4.26) node[left, lbl] {\$426} -- (5.7,4.26);
+  \draw[guide] (0,2.75) node[left, lbl] {\$275} -- (6.9,2.75);
+  \foreach \x in {1.8,2.7,5.7,6.9} \draw[guide] (\x,0) node[below, lbl] {\x} -- (\x,2.75);
+  \node[lbl] at (1.1,3.5) {$a$};
+  \node[lbl] at (2.45,3.1) {$b$};
+  \node[lbl, align=center] at (4.2,3.5) {$c$: quota rents\\(imports\\= 3 m tons)};
+  \node[lbl] at (6.0,3.05) {$d$};
+\end{tikzpicture}
+\pelTableNote{Our redrawing of KOM, Figure 9-13: the US raw sugar quota (forecast for 2013).}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Quotas: the real effect}
 \begin{columns}[T]
 \begin{column}{0.47\textwidth}
-\bi
-  \item A \textbf{quota} limits the quantity imported. It raises the domestic price as much as the tariff that would limit imports to the same level
-  \item But the government collects \textbf{no revenue}: the area $c$ becomes \textbf{quota rents} for whoever holds the import licences
-  \item US sugar: the licences go to \textbf{foreign governments}, so the rents go abroad
-\ei
-\end{column}
-\begin{column}{0.5\textwidth}
 \scriptsize
+\textbf{US sugar} (forecast for 2013)
+\vspace{0.05cm}
+
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{L{4.4cm}r}
+\begin{tabular}{L{3.5cm}r}
 \toprule
-\multicolumn{2}{l}{\textbf{US raw sugar quota, forecast for 2013}} \\
-\midrule
-Imports & 3 m tons \\
-US price vs world price, per ton & \$426 vs \$275 \\
 Consumer loss ($a+b+c+d$) & \$884 m \\
 Producer gain ($a$) & \$272 m \\
 Efficiency losses ($b$, $d$) & \$68 m, \$91 m \\
-Quota rents to foreigners ($c$) & \$453 m \\
-\textbf{Net loss for the US} ($b+c+d$) & \textbf{\$612 m} \\
+Rents to foreign governments ($c$) & \$453 m \\
+\textbf{Net loss for the US} & \textbf{\$612 m} \\
 \bottomrule
 \end{tabular}
-\end{column}
-\end{columns}
 \vspace{0.1cm}
 \bi
-  \item About \$11 a year for a typical family; for the 6,500 workers in the industry, about \$42,000 each. Cost per job ``saved'': \textbf{\$432,000}
-  \item For every sugar job saved, about three jobs lost in confectionery (US Department of Commerce)
+  \item About \textbf{\$11} a year for a family: nobody notices. About \textbf{\$42,000} for each of the 6,500 workers: they lobby
+  \item Cost per job ``saved'': \textbf{\$432,000}; and about three confectionery jobs lost for each sugar job saved
 \ei
-\pelTableNote{KOM, chapter 9, case study and Figure 9-13 (based on US International Trade Commission estimates).}
-\end{frame}
-
-\begin{frame}{Voluntary export restraints: Japanese cars}
+\end{column}
+\begin{column}{0.5\textwidth}
 \scriptsize
+\textbf{Japanese cars} (a VER)
 \bi
-  \item A \textbf{VER} is a quota imposed by the \textbf{exporting} country, at the importer's request, to avoid harsher measures
-  \item Economically, it is a quota whose rents go to foreigners: always \textbf{more costly} for the importer than the equivalent tariff
+  \item Limit of 1.68 million cars in 1981, 1.85 million in 1984
+  \item Japanese firms sold larger, better-equipped cars at higher prices: the \textbf{rents went to Japan}
+  \item Cost to the US: \textbf{\$3.2 bn} in 1984, mostly transfers to Japan
+  \item The three big US restraints of the 1980s (textiles and apparel, steel, cars): about \textbf{two-thirds} of the cost to consumers were rents earned by foreigners
 \ei
 \vspace{0.05cm}
-\textbf{The case}
-\bi
-  \item 1979: oil shock, US buyers shift to small cars; Japanese producers fill the demand; pressure for protection
-  \item Rather than act alone and risk a trade war, the US asks Japan to limit exports: 1.68 million cars in 1981, 1.85 million in 1984
-  \item Japanese firms upgraded to larger, better-equipped cars; prices of Japanese cars in the US rose, and \textbf{the rents went to Japanese firms}
-  \item US government estimate: a cost of \textbf{\$3.2 bn} in 1984, mostly transfers to Japan
-\ei
-\begin{block}{}
-The three big US restraints of the 1980s (textiles and apparel, steel, cars): about \textbf{two-thirds} of the cost to consumers were rents earned by foreigners
-\end{block}
-\pelTableNote{KOM, chapter 9 and case study.}
-\end{frame}
-
-\begin{frame}{Other instruments}
-\scriptsize
-\bi
-  \item \textbf{Local content requirements}: a share of the final good must be produced at home. If imported parts cost \$6,000, domestic parts \$10,000, and half must be domestic, parts cost \$8,000 on average: no revenue, no rents, the extra cost goes into the final price
-  \item \textbf{National procurement}: governments, or firms they control, buy domestic goods even when they are dearer (European telecoms equipment)
-  \item \textbf{Red tape}: in 1982, France required all Japanese video recorders to pass through the tiny customs house at Poitiers
-  \item \textbf{Export credit subsidies}: subsidised loans to foreign buyers (the US Export-Import Bank)
-\ei
-\vspace{0.05cm}
-\begin{block}{Case: American buses, made in Hungary}
-The Buy American Act (1933) favours domestic firms in public purchases, and ``American'' means at least 51\% domestic materials. In 1995 Hungarian investors built bus shells in Hungary, fitted with US axles and tyres, and finished them in Georgia with US engines: just over 51\% American, with Hungarian labour at \$4 an hour
-\end{block}
-\pelTableNote{KOM, chapter 9 and box ``American buses, made in Hungary''.}
+\textbf{Chinese socks}: in November 2005, under US pressure, China agreed to export at most 772.8 million pairs of socks to the US in 2006; prices for US consumers rose
+\end{column}
+\end{columns}
+\pelTableNote{KOM, chapter 9 (case studies) and chapter 10 (opening).}
 \end{frame}
 
 \begin{frame}{The instruments compared}
@@ -344,49 +440,15 @@ National welfare & Ambiguous & Falls & Ambiguous & Falls \\
 \vspace{0.2cm}
 
 \raggedright\footnotesize
-All four help producers and hurt consumers. ``This table certainly does not look like an advertisement for interventionist trade policy'' (KOM). \textbf{So why do governments use them?}
+All four help producers and hurt consumers. ``This table certainly does not look like an advertisement for interventionist trade policy'' (KOM). The reasons governments use them anyway are \textbf{political}: concentrated gains, dispersed losses
 \pelTableNote{KOM, Table 9-1.}
 \end{frame}
 
 %=============================================================================
-\section{Why protect?}
+\section{The GATT and the WTO}
 %=============================================================================
 
-\begin{frame}{The case for free trade, and two arguments against}
-\scriptsize
-\textbf{For}: no production and consumption distortions; plus economies of scale, competition, learning. Estimated gains from moving to worldwide free trade: 0.57\% of GDP for the US, 0.61\% for the EU, 1.4\% for developing countries (Cline, 2004). Example of protection gone wrong: in 1964 Argentina had \textbf{13} car firms producing 166,000 cars in total, when an efficient plant makes 80,000--200,000
-\vspace{0.1cm}
-
-\textbf{Against, 1: the terms of trade}
-\bi
-  \item A large country has an \textbf{optimum tariff}: small enough that the terms of trade gain ($e$) beats the distortions ($b+d$)
-  \item But it means using monopoly power at others' expense, and invites \textbf{retaliation}. ``Intellectually impeccable but of doubtful usefulness''
-\ei
-\textbf{Against, 2: domestic market failures}
-\bi
-  \item Unemployed workers, imperfect capital markets, technological spillovers: producer surplus understates the social benefit of production (\textbf{second best})
-  \item But it is hard to measure these failures, and a policy aimed \textbf{directly} at the failure usually does better than a tariff
-\ei
-\pelTableNote{KOM, chapter 10, Table 10-1, Figures 10-2 and 10-3. The last point summarises KOM's discussion of how convincing the market failure argument is.}
-\end{frame}
-
-\begin{frame}{Why do the few beat the many?}
-\scriptsize
-\bi
-  \item The \textbf{median voter} model predicts policies that please many voters. In trade policy it predicts almost exactly the \textbf{wrong} thing: protection usually helps a few and costs many
-  \item Olson's \textbf{collective action} problem: lobbying is a public good for the group. No single sugar consumer will write to Congress over \$11 a year; sugar producers, few and well organised, know exactly what they gain
-  \item So policies with large total costs, but small costs for each individual, face little opposition
-  \item Evidence that \textbf{politicians are for sale}: Baldwin and Magee (1998) find that campaign contributions from business and labour predict US Congress votes on NAFTA (1993) and the GATT (1994)
-\ei
-\vspace{0.1cm}
-\textbf{Who gets protected?} In rich countries, mostly \textbf{agriculture} and \textbf{clothing}. Japan: a 1,000\% tariff on rice imports (1998). US: until 2005, clothing quotas (Multi-Fiber Arrangement) caused more than 80\% of the welfare cost of US protection
-\begin{block}{}
-Link to Lecture 11: policy makers respond to incentives, not only to national welfare
-\end{block}
-\pelTableNote{KOM, chapter 10 and box ``Politicians for sale''. The link to Lecture 11 is ours.}
-\end{frame}
-
-\begin{frame}{Trade wars are a prisoner's dilemma}
+\begin{frame}{Why countries need an agreement}
 \begin{columns}[c]
 \begin{column}{0.48\textwidth}
 \centering\footnotesize
@@ -408,229 +470,134 @@ Payoffs (\textbf{US}, Japan)
 \scriptsize
 \bi
   \item Whatever the other does, each government prefers to \textbf{protect} (for political reasons)
-  \item Both protect: ($-$5, $-$5). Both would be better off with free trade: (10, 10)
+  \item Both protect: ($-$5, $-$5); both would be better off with free trade: (10, 10). A \textbf{prisoner's dilemma}: a trade war
   \item The way out: an \textbf{agreement} in which each limits its own freedom, provided the other does too
   \item Negotiations also help at home: \textbf{exporters} who want access abroad become a counterweight to import-competing lobbies
 \ei
 \vspace{0.05cm}
 \begin{block}{}
-Monday's coordination game and Lab 6's games, applied to trade
+Monday's coordination game, and Lab 6's games, applied to trade
 \end{block}
 \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}{The rules of the game: from Smoot-Hawley to the WTO}
-\footnotesize
+\begin{frame}{From Smoot-Hawley to the WTO}
+\centering
+{\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{tikzpicture}[x=0.15cm,y=1cm]
+  \draw[very thick, pelSlate, -{Stealth[length=2mm]}] (1928,0) -- (2012,0);
+  \foreach \y in {1930,1947,1967,1979,1994,1995,2001} { \fill[pelAccent] (\y,0) circle (2.2pt); }
+  \node[lbl, above, align=left, text width=3.0cm] at (1932,0.15) {\textbf{1930} Smoot-Hawley Act: US tariffs rise steeply};
+  \node[lbl, below, align=left, text width=2.8cm] at (1948,-0.15) {\textbf{1947} GATT: 23 countries, a ``provisional'' agreement};
+  \node[lbl, above, align=left, text width=2.4cm] at (1967,0.15) {\textbf{1967} Kennedy Round: average tariffs $-$35\%};
+  \node[lbl, below, align=left, text width=2.4cm] at (1979,-0.15) {\textbf{1979} Tokyo Round: codes on non-tariff barriers};
+  \node[lbl, above, align=left, text width=2.4cm] at (1991,0.15) {\textbf{1986--94} Uruguay Round, signed in Marrakesh};
+  \node[lbl, below, align=left, text width=1.9cm] at (1997,-0.15) {\textbf{1995} the WTO is created};
+  \node[lbl, above, align=left, text width=1.8cm] at (2007,0.15) {\textbf{2001} Doha Round: no deal by 2010};
+\end{tikzpicture}}
+\vspace{0.05cm}
+
+\raggedright\scriptsize
 \bi
-  \item \textbf{1930}: the Smoot-Hawley Act raises US tariffs steeply; US trade falls sharply, and it may have deepened the Great Depression
-  \item Bilateral deals then cut the average US duty from \textbf{59\%} (1932) to \textbf{25\%} after the war
-  \item \textbf{1947}: 23 countries start negotiating under the \textbf{GATT}, a provisional agreement that governed trade for 48 years; the \textbf{WTO} is created in 1995
-  \item \textbf{Levers and ratchets}: trade \textbf{rounds} cut tariffs (eight completed: Kennedy 1967, Tokyo 1979, Uruguay 1994); \textbf{binding} stops countries from raising them again
-  \item \textbf{Most favoured nation}: a tariff cut for one member applies to all. New export subsidies and import quotas are generally not allowed (with exceptions, notably agriculture)
-  \item The Doha round, launched in 2001, had failed to reach an agreement by 2010
+  \item After Smoot-Hawley, bilateral deals cut the average US duty from \textbf{59\%} (1932) to \textbf{25\%} after the war
+  \item 1947: the planned International Trade Organization never came; the provisional GATT governed world trade for \textbf{48 years}
+  \item The Uruguay Round: advanced countries' average tariff from 6.3\% to 3.9\%; farm export subsidies cut by 36\% in value; farm quotas turned into tariffs; textile and clothing quotas (the Multi-Fiber Arrangement) ended by 2005
 \ei
-\pelTableNote{KOM, chapter 10. 2018 showed that the system can be pushed aside by large countries: Part 3.}
+\pelTableNote{KOM, chapter 10, ``International trade agreements: a brief history'' and ``The Uruguay Round''.}
 \end{frame}
 
-\begin{frame}{Free trade areas, customs unions, and trade diversion}
-\footnotesize
+\begin{frame}{How the system works}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{The rules}
 \bi
-  \item The GATT forbids preferences, unless they lead to \textbf{free trade} between the members
-  \item \textbf{Free trade area} (NAFTA): each member keeps its own external tariffs. Needs \textbf{rules of origin}: is a shirt from Bangladesh with Mexican buttons ``Mexican''? \textbf{Customs union} (EU): a common external tariff; easy to administer, but members give up control over tariffs
+  \item \textbf{Levers}: trade rounds, where many countries cut tariffs together
+  \item \textbf{Ratchets}: \textbf{bound} tariffs cannot be raised again without compensating partners
+  \item \textbf{Most favoured nation}: a tariff cut for one member applies to all
+  \item Export subsidies are banned (except in agriculture); new import quotas generally forbidden
+\ei
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Dispute settlement}: the WTO's main novelty
+\bi
+  \item A panel of experts decides, usually within a year (15 months with appeals)
+  \item The WTO cannot enforce its rulings: it \textbf{authorises the complaining country to retaliate}
+\ei
+\end{column}
+\end{columns}
+\vspace{0.02cm}
+\begin{block}{Case: US steel, 2002}
+\tiny
+March 2002: 30\% US tariffs on steel, officially to let the industry restructure; in reality, KOM argues, \textbf{politics} (the steel states were swing states for 2004). The EU, Japan, China and South Korea sue; the WTO rules against the US (July 2003). The EU prepares retaliation on over \$2 bn of US exports, aimed at swing states; the US lifts the tariffs (December 2003)
+\end{block}
+\pelTableNote{KOM, chapter 10 (``Administrative reforms: from the GATT to the WTO''; case study ``Testing the WTO's mettle'').}
+\end{frame}
+
+%=============================================================================
+\section{The European Union}
+%=============================================================================
+
+\begin{frame}{The EU: a customs union}
+\scriptsize
+\bi
+  \item 1957: Germany, France, Italy, Belgium, the Netherlands and Luxembourg form the European Economic Community, today's EU
+  \item KOM: the EU's two biggest effects on trade policy are the \textbf{customs union} and the \textbf{CAP}
+  \item The GATT forbids preferences between members, with one exception: agreements that lead to \textbf{free trade} among the partners
 \ei
 \vspace{0.05cm}
-\textbf{Can joining hurt?} Wheat costs \$4 in the US, \$6 in France, \$8 in Britain. Britain joins a customs union with France
-\vspace{0.05cm}
+\centering
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{L{2.6cm}L{5.0cm}L{5.0cm}}
+\toprule
+ & \textbf{Free trade area} (e.g.\ NAFTA) & \textbf{Customs union} (the EU) \\
+\midrule
+Internal trade & No tariffs & No tariffs \\
+External tariff & Each country sets its own & \textbf{Common}: a cargo unloaded in Rotterdam pays once, then travels free to Munich \\
+Pros and cons & Politically easy, but needs \textbf{rules of origin} and border checks: is a shirt from Bangladesh with Mexican buttons ``Mexican''? & Easy to administer, but countries give up \textbf{control over tariffs} to a supranational body \\
+\bottomrule
+\end{tabular}
+\pelTableNote{KOM, chapter 9 (CAP case study) and chapter 10 (``Preferential trading agreements''; box ``Free trade area versus customs union'').}
+\end{frame}
 
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{L{2.8cm}L{4.1cm}L{4.1cm}L{2.0cm}}
+\begin{frame}{Can a customs union make a country worse off?}
+\scriptsize
+KOM's example: wheat costs \textbf{\$4} in the US, \textbf{\$6} in France, \textbf{\$8} in Britain. Britain forms a customs union with France: no tariff on French wheat, the tariff stays on US wheat
+\vspace{0.1cm}
+
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{L{2.4cm}L{4.4cm}L{4.0cm}L{2.4cm}}
 \toprule
 \textbf{British tariff} & \textbf{Before} & \textbf{After} & \textbf{Effect} \\
 \midrule
-\$5 & British wheat at \$8 (imports cost \$9, \$11) & French wheat at \$6 & Trade \textbf{creation}: gain \\
-\$3 & US wheat at \$7 (the \$3 stays in Britain) & French wheat at \$6, really costing \$6 instead of \$4 & Trade \textbf{diversion}: loss \\
-\bottomrule
-\end{tabular}
-
-\raggedright\footnotesize
-\vspace{0.05cm}
-Mercosur (1991): trade among members tripled in four years; a World Bank study argued it was mostly \textbf{diversion}, e.g.\ Brazil's protected car industry gaining a captive market in Argentina
-\pelTableNote{KOM, chapter 10, box and case study.}
-\end{frame}
-
-%=============================================================================
-\section{The test: the 2018 US trade war}
-%=============================================================================
-
-\begin{frame}{The 2018 US trade war}
-\footnotesize
-\centering
-\renewcommand{\arraystretch}{1.05}
-\begin{tabular}{L{2.2cm}L{10.4cm}}
-\toprule
-\textbf{When} & \textbf{US tariffs} \\
-\midrule
-January & Solar panels (30\%) and washing machines (20--50\%): about \$10 bn of imports \\
-March & Steel (25\%) and aluminium (10\%): \$18 bn; Canada, Mexico and the EU initially exempt \\
-June & The exemptions end: another \$22 bn \\
-July, August & China: 25\% on \$34 bn, then 25\% on another \$16 bn \\
-September & China: 10\% on another \$200 bn \\
+\$5 & British wheat at \$8 (imports would cost \$9 and \$11) & French wheat at \$6 & Trade \textbf{creation}: gain \\
+\$3 & US wheat at \$7; the \$3 goes to the British government & French wheat at \$6, which really costs \$6 instead of \$4 & Trade \textbf{diversion}: loss \\
 \bottomrule
 \end{tabular}
 \vspace{0.15cm}
 
 \raggedright
 \bi
-  \item In total, about \textbf{\$283 bn} of imports, about 12\% of the total [ARW]. Measured differently: average tariffs from 2.6\% to \textbf{16.6\%} on \$303 bn (12.7\%) of imports [FGKK]
-  \item \textbf{Retaliation} by China, the EU, Canada, Mexico, Russia and Turkey: tariffs from 7.3\% to 20.4\% on \$127 bn (8.2\%) of US exports [FGKK]
-  \item The first large-scale tit-for-tat round of tariffs since the 1930s [ARW]
+  \item A customs union is good if it mainly \textbf{creates} trade, bad if it mainly \textbf{diverts} it from cheaper producers outside
+  \item Beyond tariffs: the \textbf{1992} single market programme (Single European Act, 1987) removed border formalities and harmonised standards. Hard politics: Britain fought for its pink sausages; Germany had to accept beer outside its purity laws, Italy pasta made from the ``wrong'' wheat
 \ei
-\pelTableNote{ARW, section 2; FGKK, introduction. The two papers count slightly different sets of products, hence the different totals.}
-\end{frame}
-
-\begin{frame}{Why it is a natural experiment}
-\footnotesize
-ARW and FGKK use the trade war exactly like the designs of Part I:
-\bi
-  \item \textbf{Unexpected}: Trump's election surprised most observers, so firms are unlikely to have anticipated the tariffs [ARW]
-  \item \textbf{Large and uneven}: big tariffs on some products and countries, none on others, introduced at different dates
-  \item So: \textbf{treated} varieties (a product from a targeted country) against \textbf{untreated} ones, before and after each wave: a difference-in-differences with staggered timing (Lecture 6)
-  \item \textbf{Event studies} and tests for \textbf{pre-trends} and \textbf{anticipation} check that treated and untreated goods were moving together before [FGKK]
-\ei
-\vspace{0.1cm}
-\textbf{The data}: US customs records for about 16,000 product categories by country, every month. Values divided by quantities give \textbf{unit values}, the price charged by the foreign exporter before the tariff [ARW]
-\textbf{The macro question ``who pays for tariffs?'' answered with micro data and Part I's methods}
-\end{frame}
-
-
-\begin{frame}{Evidence 1: prices. Did foreign exporters cut their prices?}
-\footnotesize
-\bi
-  \item Tariff-inclusive import prices of targeted goods rose by \textbf{10 to 30\%} after the tariffs, about as much as the tariffs themselves; prices of untargeted goods stayed flat [ARW]
-  \item Effect of the tariff on the foreign exporter's price: $-0.003$, with a standard error of $0.024$. Precisely estimated, and \textbf{zero} [ARW]
-  \item FGKK, with a different method: no change in before-duty prices of targeted relative to untargeted countries exporting the \textbf{same product}
-  \item Same on the other side: US exporters did not cut their prices either; \textbf{foreign} buyers paid the retaliatory tariffs [ARW, FGKK]
-  \item Example: the consumer price index for major appliances had been falling for years; after the tariffs on washing machines it rose sharply [ARW]
-\ei
-\begin{block}{}
-\textbf{Complete pass-through}: the small-country case, even for the US. In the short run, buyers in the country imposing the tariff paid the whole tariff
-\end{block}
-\end{frame}
-
-\begin{frame}{Evidence 2: quantities. Trade fell, and moved}
-\footnotesize
-\textbf{Imports}
-\bi
-  \item Import values of targeted goods fell by \textbf{25--30\%} after the tariffs, while imports of untargeted goods rose by about 10\% [ARW]
-  \item Imports of targeted \textbf{varieties} fell by 31.7\%, of targeted \textbf{products} by only 2.5\%, of targeted \textbf{sectors} by 0.2\% [FGKK]
-  \item Buyers \textbf{switched} to the same products from untargeted countries
-\ei
-\textbf{Exports}
-\bi
-  \item Retaliation cut US exports by 9.9\% within products [FGKK], about \$2.4 bn a month by the end of 2018 [ARW]
-\ei
-\textbf{Supply chains}
-\bi
-  \item About \textbf{\$165 bn a year} of trade lost or redirected (\$136 bn of imports, \$29 bn of exports): costly for firms that had invested in plants in China [ARW]
-\ei
-\pelTableNote{ARW, sections 3 and 5; FGKK, introduction.}
-\end{frame}
-
-\begin{frame}{Who paid, who gained?}
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-\scriptsize
-\textbf{ARW} (by the end of 2018)
-\bi
-  \item Buyers of imports paid about \textbf{\$3 bn a month} in extra tariffs
-  \item Plus a deadweight loss of \textbf{\$1.4 bn a month}
-  \item First 11 months: deadweight loss \$6.9 bn, tariff revenue \$12.3 bn
-  \item Benchmark: \$195,000 of deadweight loss per steel and aluminium job ``saved'', almost four times a steel worker's annual wage (\$52,500)
-\ei
-\end{column}
-\begin{column}{0.48\textwidth}
-\scriptsize
-\textbf{FGKK} (model of the whole US economy)
-\bi
-  \item Loss for buyers of imports: \textbf{\$51 bn}, 0.27\% of GDP
-  \item Gains for US producers: \$9.4 bn
-  \item Plus tariff revenue: net loss \textbf{\$7.2 bn}, 0.04\% of GDP, not statistically different from zero
-  \item Without retaliation: a small gain of \$0.5 bn, also not significant
-\ei
-\end{column}
-\end{columns}
-\vspace{0.05cm}
-\begin{block}{}
-A small net effect hides a large \textbf{redistribution}: from buyers of foreign goods to domestic producers and to the government
-\end{block}
-\pelTableNote{ARW, section 5; FGKK, introduction. ARW's jobs benchmark assumes 35,400 jobs, the steel and aluminium jobs lost in the previous ten years.}
-\end{frame}
-
-\begin{frame}{Domestic producers raised their prices too}
-\footnotesize
-Two channels, both pushing US producer prices up [ARW]:
-\bi
-  \item \textbf{Input costs}: tariffs on imported parts and materials raise production costs. A firm importing 15\% of its costs faces 2.7\% higher prices after a 10\% input tariff
-  \item \textbf{Less competition}: when foreign competitors must raise prices, domestic producers raise theirs. Where foreign firms have a quarter of the market, a 10\% tariff raises domestic prices by 1.3\%
-\ei
-\vspace{0.1cm}
-Result: US manufacturing prices about \textbf{1.1\%} higher in 2018 because of the tariffs, compared with average producer price inflation of just over 2\% a year from 1990 to 2018
-\vspace{0.1cm}
-\begin{block}{}
-Back to Monday: a tariff is like the import side of a depreciation. It makes foreign goods dearer, and domestic buyers poorer
-\end{block}
-\pelTableNote{ARW, section 7. A partial equilibrium calculation: it assumes no effect on sectors that do not use or compete with the targeted imports.}
-\end{frame}
-
-
-\begin{frame}{The politics of tariffs}
-\scriptsize
-FGKK look at \textbf{where} the tariffs hit, county by county:
-\bi
-  \item US protection favoured products made in \textbf{electorally competitive} counties (by the 2016 presidential vote): consistent with theories in which trade policy favours voters close to indifferent between candidates
-  \item Retaliation targeted \textbf{agriculture}, concentrated in \textbf{Republican-leaning} counties: tradeable-sector workers there were the most negatively affected
-  \item All counties saw lower real wages in tradeable sectors, on average by 1\%
-\ei
-\begin{block}{Links with KOM, chapter 10, and Lectures 11--12}
-\scriptsize
-\bi
-  \item Politics shapes \textbf{who} gets protection (political business cycle, games between policy makers and voters)
-  \item Retaliation fell disproportionately on the government's \textbf{electoral base} (agriculture, Republican-leaning counties): a question for the strategy of trade wars
-  \item The prisoner's dilemma: tit-for-tat leaves everyone with less trade
-\ei
-\end{block}
-\pelTableNote{FGKK, introduction.}
-\end{frame}
-
-
-\begin{frame}{The limits of the evidence}
-\footnotesize
-\bi
-  \item \textbf{Short run}: both papers look at months, not years. Foreign exporters may cut prices later; ARW note that earlier work at annual frequency found rising export supply curves
-  \item \textbf{Relative, not total effects}: comparing targeted with untargeted goods captures \textbf{differences}; effects common to all goods are not measured, and substitution towards untargeted countries makes the gap look larger [ARW]
-  \item \textbf{Terms of trade through wages}: FGKK cannot capture price changes working through wages across countries or sectors
-  \item \textbf{Not included}: the cost of \textbf{policy uncertainty} for firms' investment and trade, likely ``considerable'' [ARW]
-  \item \textbf{Models matter}: the aggregate numbers (\$7.2 bn) come from a general equilibrium model with its own assumptions; the direct evidence is on prices and quantities
-\ei
-\begin{block}{}
-\centering The same questions as in Part I: what is the counterfactual, what is relative, how long is the horizon?
-\end{block}
+\pelTableNote{KOM, chapter 10 (trade creation and trade diversion; case study ``The gains from 1992'').}
 \end{frame}
 
 \begin{frame}{To remember}
 \footnotesize
 \bi
-  \item A tariff helps producers and the government and hurts consumers. Net: terms of trade gain minus efficiency losses; for a small country, a pure loss
-  \item Quotas and export restraints raise prices like tariffs, but the revenue becomes \textbf{rents}, often for foreigners; export subsidies always lose
-  \item Nominal tariffs can mislead: look at \textbf{effective} protection and at how firms get around the rules
-  \item Protection survives because the few gain a lot and the many lose a little (\textbf{collective action}); trade wars are a \textbf{prisoner's dilemma}, agreements the way out
-  \item 2018: \textbf{complete pass-through}. Buyers in the country imposing the tariff paid it; small net effect, large redistribution; politics shaped who was protected and who was hit
-  \item The evidence is short-run and relative: the long run and the cost of uncertainty are not measured
+  \item \textbf{Tariffs}: a tax on imports. Producers and the government gain, consumers lose; the country gains only if it can push down foreign prices. For a small country, a pure loss
+  \item \textbf{Export subsidies}: the reverse of a tariff, plus a terms of trade loss: always a net cost (the CAP)
+  \item \textbf{Quotas}: raise prices like a tariff, but the revenue becomes \textbf{rents}, often for foreigners (US sugar, Japanese cars)
+  \item Governments use them anyway for \textbf{political} reasons: concentrated gains, dispersed losses
+  \item Trade wars are a prisoner's dilemma: the \textbf{GATT} (1947) and the \textbf{WTO} (1995) are the agreement that gets countries out of it, with rounds, binding, MFN and dispute settlement
+  \item The \textbf{EU} is a customs union with a common external tariff; customs unions can create or divert trade
 \ei
 \vspace{0.1cm}
-\textbf{Readings}: KOM, chapters 9 and 10; Amiti, Redding and Weinstein (2019), \textit{Journal of Economic Perspectives} 33(4); Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020), \textit{Quarterly Journal of Economics} 135(1): introduction and conclusion
+\textbf{Reading}: KOM, chapters 9 and 10
 \end{frame}
 
 \pelQuestions
