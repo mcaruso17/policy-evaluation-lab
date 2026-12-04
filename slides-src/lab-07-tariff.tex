@@ -2,28 +2,23 @@
 %  Policy Evaluation Lab -- Lab 7: A case study, a tariff on Peroni
 %  Friday 4 December 2026. Same format as Labs 2-6: the case, Table 1 and
 %  the questions; groups of 2-3 discuss; review together at the end.
-%  Source of the exercise: Krugman, Obstfeld and Melitz, International
-%  Economics: Theory and Policy, 9th ed., 2012, chapter 9, Problems 1-4
-%  (Home: D = 100 - 20P, S = 20 + 20P; Foreign: D* = 80 - 20P,
-%  S* = 40 + 20P; specific tariff 0.5; large Foreign: D* = 800 - 200P,
-%  S* = 400 + 200P) and Problem 8(a) (tariffs and unemployment).
-%  Good changed from KOM's wheat to beer (Peroni, imported from Italy) at the
-%  course leader's request: Country A = KOM's Home, Italy = Foreign. Prices
-%  in EUR per bottle, quantities in million bottles, welfare in EUR million.
-%  All numbers are KOM's, i.e. invented: nothing about the real beer market.
-%  The model assumes A's beer and Peroni are the same good.
-%  Our solutions (checked):
-%   MD = 80 - 40P; XS = -40 + 40P; autarky P = 2 (A), 1 (B).
-%   Free trade: P = 1.5, trade 20; A: D 70, S 50; B: D* 50, S* 70.
-%   Tariff 0.5: P_A = 1.75, P_B = 1.25, trade 10; A: D 65, S 55.
-%   Welfare A: producers +13.125, consumers -16.875, government +5,
-%   terms of trade gain e = 2.5, efficiency loss b + d = 0.625 + 0.625,
-%   net +1.25.
-%   Large B: XS = -400 + 400P; free trade P = 12/11 = 1.09, trade 400/11 =
-%   36.4; tariff: P_A = 17/11 = 1.55, P_B = 23/22 = 1.05, trade 200/11 =
-%   18.2; A: producers +21.07, consumers -33.47, government +9.09,
-%   e = 0.83, b = d = 2.07, net -3.31. Home price rises by 91% of the tariff.
-%   Jobs: KOM ch. 9 sugar case (3 confectionery jobs lost per job saved).
+%  Qualitative version, at the course leader's request: no formulas; students
+%  argue what theory predicts and what is likely in practice, using the
+%  tools of Lecture 13. Country A and the proposal are invented; nothing
+%  here describes the real beer market or the company.
+%  Everything in the review is backed by Krugman, Obstfeld and Melitz [KOM],
+%  International Economics: Theory and Policy, 9th ed., 2012, ch. 9-10, as
+%  presented in Lecture 13: costs and benefits of a tariff (Fig 9-9/9-10);
+%  small country (Fig 9-5, "often very small in practice"); retaliation,
+%  hard to remove, evasion (Chicken Tax box; Japanese firms building trucks
+%  in the US); collective action (Olson; sugar: $11 per family, $42,000 per
+%  worker, $432,000 per job saved, 3 confectionery jobs lost per job saved);
+%  prisoner's dilemma (Table 10-3); MFN, binding, dispute settlement and
+%  authorised retaliation; US steel 2002 (EU retaliation aimed at swing
+%  states); EU customs union with a common external tariff; quotas and
+%  quota rents (Table 9-1).
+%  Marked as ours on the slides: brand loyalty and incidence; licensed local
+%  brewing as a way around the tariff; the ex post evaluation design.
 %  Two PDFs are built from this file:
 %   - students:  pdflatex lab-07-tariff.tex           (case only)
 %   - full:      pdflatex -jobname=lab-07-tariff-full "\def\pelReview{}\input{lab-07-tariff.tex}"
@@ -50,237 +45,237 @@
 
 \begin{frame}{So, today we are going to evaluate a case study}
 \be
-  \item Country A imports Italian beer, and is thinking about a tariff
+  \item Country A imports Italian beer, and its government is thinking about a tariff
   \item Form groups of \textbf{2--3 people} at most
-  \item Study what the questions are asking, and look at the data
-  \item Compute the effects, and formulate your opinion on the policy
+  \item Study what the questions are asking: no calculations, use the tools of Lecture 13
+  \item Argue what \textbf{theory} predicts, and what is \textbf{likely} to happen in real life
   \item Present your results; at the end we review the case together
 \ee
 \end{frame}
 
 \begin{frame}{Today's lab: a case study}
 \footnotesize
-\textbf{Country A} brews its own beer, but also imports \textbf{Peroni} from \textbf{Italy}. A's brewers complain about cheap Italian beer, and the Minister of Industry proposes a tariff of \textbf{\euro0.50 per bottle} of imported beer. ``The Italians will pay for it,'' she says.
+\textbf{Country A} is a medium-sized country outside the EU. It brews its own beer, but also imports a lot of \textbf{Peroni} from \textbf{Italy}. A's brewers complain that Italian beer is taking their market, and say that jobs in their breweries are at risk.
 \vspace{0.15cm}
 
-You are the economic adviser of the Prime Minister. Beer can be shipped between the two countries at no cost, and consumers see A's beer and Peroni as the same good. Demand and supply of beer (million bottles) at price $P$ (\euro\ per bottle):
+The Minister of Industry proposes a \textbf{tariff of \euro0.50 per bottle} on beer imported from Italy:
+\begin{block}{}
+``This tariff will protect our brewers and save jobs. And it costs us nothing: \textbf{the Italians will pay for it}.''
+\end{block}
 \vspace{0.1cm}
 
-\centering
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lcc}
-\toprule
- & \textbf{Demand} & \textbf{Supply} \\
-\midrule
-Country A & $D = 100 - 20P$ & $S = 20 + 20P$ \\
-Italy & $D^* = 80 - 20P$ & $S^* = 40 + 20P$ \\
-\bottomrule
-\end{tabular}
-\vspace{0.15cm}
+You are the economic adviser of the Prime Minister, who has to decide by next week. Country A is a member of the \textbf{WTO}; so is Italy, which is part of the \textbf{EU}.
+\vspace{0.1cm}
 
-\raggedright
-Your task: tell the Prime Minister \textbf{who gains, who loses}, and whether the Minister is right that foreigners will pay
-\pelTableNote{Country A and all numbers are invented: nothing here describes the real beer market. The exercise follows Krugman, Obstfeld and Melitz, \textit{International Economics}, 9th ed., chapter 9, Problems 1--4 and 8 (with wheat in the original).}
+Your task: tell the Prime Minister \textbf{who gains, who loses}, whether the Minister is right, and what you recommend
+\pelTableNote{Country A and the proposal are invented: nothing here describes the real beer market or the company.}
 \end{frame}
 
-\begin{frame}{Table 1: fill in the effects}
+\begin{frame}{Table 1: who gains, who loses?}
 \centering\small
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{lcc}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{L{4.2cm}L{2.6cm}L{5.6cm}}
 \toprule
- & \textbf{Free trade} & \textbf{With the tariff of \euro0.50} \\
+\textbf{Who} & \textbf{Gains or loses?} & \textbf{Why? What could change it?} \\
 \midrule
-Price of beer in Country A (\euro) & \ldots & \ldots \\
-Price of beer in Italy (\euro) & \ldots & \ldots \\
-Beer drunk in Country A & \ldots & \ldots \\
-Beer brewed in Country A & \ldots & \ldots \\
-Imports of Peroni & \ldots & \ldots \\
+A's brewers & \ldots & \ldots \\
+A's beer drinkers & \ldots & \ldots \\
+A's government & \ldots & \ldots \\
+A's bars and restaurants & \ldots & \ldots \\
+A's exporters (other sectors) & \ldots & \ldots \\
+Italian brewers & \ldots & \ldots \\
+Country A as a whole & \ldots & \ldots \\
 \bottomrule
 \end{tabular}
-\vspace{0.15cm}
+\vspace{0.2cm}
 
 \raggedright\footnotesize
-\textbf{Hints}
-\bi
-  \item Country A's \textbf{import demand} is $D - S$; Italy's \textbf{export supply} is $S^* - D^*$
-  \item Under free trade the two prices are equal, and import demand equals export supply
-  \item With the tariff, beer is shipped only if the price in A exceeds the price in Italy by the tariff: $P_A - P_I = 0.5$
-\ei
+Use the tariff graph of Lecture 13: no numbers needed, only the direction of the effects and the reasons
 \end{frame}
 
 \begin{frame}{The questions (1/2)}
 \small
 \begin{block}{}
-(a) What would the price of beer be in each country without trade? Under \textbf{free trade}, what are the world price and the volume of trade?
+(a) In \textbf{theory}: what happens to the price of beer in A, to beer brewed and drunk in A, and to imports from Italy? Who gains and who loses? Fill in Table 1.
 \end{block}
 \vspace{0.05cm}
 \begin{block}{}
-(b) Country A imposes the tariff of \euro0.50 a bottle. What happens to the price in each country, to brewing and drinking in A, and to imports? Fill in Table 1.
+(b) ``\textbf{The Italians will pay for it}.'' Under which conditions is the Minister right? What could make her wrong? Which situation is more likely for Country A?
 \end{block}
 \vspace{0.05cm}
 \begin{block}{}
-(c) Who gains and who loses in Country A: brewers, beer drinkers, the government? Compute the \textbf{terms of trade gain}, the \textbf{efficiency loss}, and the net effect on Country A. Is the Minister right?
+(c) ``\textbf{It will save jobs}.'' Which jobs could be saved, and which could be lost?
 \end{block}
 \end{frame}
 
 \begin{frame}{The questions (2/2)}
 \small
 \begin{block}{}
-(d) Now suppose Italy's beer market is much \textbf{larger}: $D^* = 800 - 200P$ and $S^* = 400 + 200P$ (its price without trade is the same as before). Redo (a)--(c). Who pays the tariff now?
+(d) In \textbf{real life}: how could Italy and the EU react? What do the WTO rules say? How could firms get around the tariff?
 \end{block}
 \vspace{0.05cm}
 \begin{block}{}
-(e) The Minister adds: ``An excellent way to reduce unemployment is to put tariffs on imported goods.'' What would you answer?
+(e) If the tariff is a bad idea for the country, why might the government adopt it anyway? What do you recommend to the Prime Minister?
 \end{block}
-\pelTableNote{(a)--(d): KOM, chapter 9, Problems 1--4. (e): Problem 8(a).}
+\vspace{0.05cm}
+\begin{block}{}
+(f) If the tariff is adopted, how would you check, a year later, \textbf{who actually paid} for it?
+\end{block}
 \end{frame}
 
 \ifdefined\pelReview
 
 \section{Let's review it together}
 
-\begin{frame}{(a) Without trade, and with free trade}
-\small
-\bi
-  \item Without trade, demand equals supply. In A: $100 - 20P = 20 + 20P \Rightarrow P = $ \euro2.00. In Italy: $80 - 20P = 40 + 20P \Rightarrow P = $ \euro1.00
-  \item Beer is cheaper in Italy, so A imports Peroni
-  \item Import demand of A: $MD = 80 - 40P$. Export supply of Italy: $XS = -40 + 40P$
-  \item Free trade: $80 - 40P = -40 + 40P \Rightarrow$ \textbf{price \euro1.50}, \textbf{trade 20 million bottles}
-  \item In A at \euro1.50: 70 million bottles drunk, 50 brewed, 20 imported
-\ei
-\pelTableNote{Our solution of KOM, chapter 9, Problems 1--2.}
-\end{frame}
-
-\begin{frame}{(b) The tariff raises the price in A and lowers it in Italy}
-\small
-With the tariff, $P_A = P_I + 0.5$, and A's import demand must equal Italy's export supply:
-\[
-80 - 40P_A = -40 + 40(P_A - 0.5) \;\Rightarrow\; P_A = 1.75, \quad P_I = 1.25
-\]
-\centering
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{lcc}
-\toprule
- & \textbf{Free trade} & \textbf{With the tariff} \\
-\midrule
-Price in A (\euro) & 1.50 & \textbf{1.75} \\
-Price in Italy (\euro) & 1.50 & \textbf{1.25} \\
-Beer drunk in A & 70 & 65 \\
-Beer brewed in A & 50 & 55 \\
-Imports of Peroni & 20 & \textbf{10} \\
-\bottomrule
-\end{tabular}
-\vspace{0.1cm}
-
-\raggedright
-The tariff is 50 cents, but the price in A rises by only \textbf{25 cents}: the other 25 cents is a fall in the price Italian brewers receive
-\pelTableNote{Our solution of KOM, chapter 9, Problem 3(a).}
-\end{frame}
-
-\begin{frame}{(c) Who gains, who loses in Country A}
+\begin{frame}{(a) In theory: the tariff graph}
 \begin{columns}[c]
 \begin{column}{0.46\textwidth}
 \scriptsize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{lr}
+\bi
+  \item The price of beer in A \textbf{rises}; the price Italian brewers receive may \textbf{fall}
+  \item A's brewers brew \textbf{more}, A's drinkers drink \textbf{less}, imports of Peroni \textbf{fall}
+\ei
+\vspace{0.05cm}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{L{2.4cm}L{2.9cm}}
 \toprule
-Brewers ($a$) & $+13.1$ \\
-Beer drinkers ($a+b+c+d$) & $-16.9$ \\
-Government ($c+e$: $0.5 \times 10$) & $+5$ \\
-\midrule
-Terms of trade gain ($e$) & $+2.5$ \\
-Efficiency loss ($b+d$) & $-1.25$ \\
-\textbf{Net effect for A} & $\mathbf{+1.25}$ \\
+A's brewers & \textbf{gain} ($a$) \\
+A's beer drinkers & \textbf{lose} ($a+b+c+d$) \\
+A's government & \textbf{gains} revenue ($c+e$) \\
+Italian brewers & \textbf{lose}: lower sales, maybe a lower price ($e$) \\
+Country A & \textbf{depends}: gain $e$ against losses $b+d$ \\
 \bottomrule
 \end{tabular}
-\vspace{0.15cm}
+\vspace{0.05cm}
 
-In \euro\ million. A gains a little, because Italian brewers pay \textbf{half} the tariff ($e$). The Minister is \textbf{partly} right: the Italians pay part of it, but A's beer drinkers lose more than its brewers gain
+Bars, restaurants and exporters: not in the graph. See (c) and (d)
 \end{column}
 \begin{column}{0.52\textwidth}
 \centering
-\begin{tikzpicture}[x=0.066cm,y=1.6cm]
-  % A: S: P = (Q - 20)/20 ; D: P = (100 - Q)/20 ; PW 1.5 -> S 50, D 70 ; PA 1.75 -> S 55, D 65 ; PB 1.25
-  \fill[pelAccent!25] (0,1.5) -- (50,1.5) -- (55,1.75) -- (0,1.75) -- cycle;
-  \fill[pelSlate!55] (50,1.5) -- (55,1.75) -- (55,1.5) -- cycle;
-  \fill[pelAccentLight] (55,1.5) rectangle (65,1.75);
-  \fill[pelSlate!55] (65,1.5) -- (65,1.75) -- (70,1.5) -- cycle;
-  \fill[pelAccent!55] (55,1.25) rectangle (65,1.5);
-  \draw[ax] (0,0) -- (98,0) node[above left, lbl] {bottles};
-  \draw[ax] (0,0) -- (0,3.2) node[right, lbl] {price};
-  \draw[very thick, pelAccent] (20,0) -- (78,2.9) node[right, lbl] {$S$};
-  \draw[very thick, pelSlate] (40,3) -- (96,0.2) node[right, lbl] {$D$};
-  \draw[guide] (0,1.75) node[left, lbl] {1.75} -- (65,1.75);
-  \draw[guide] (0,1.5) node[left, lbl] {1.5} -- (70,1.5);
-  \draw[guide] (0,1.25) node[left, lbl] {1.25} -- (65,1.25);
-  \foreach \x in {50,55,65,70} \draw[guide] (\x,0) -- (\x,1.25);
-  \node[lbl] at (47,-0.18) {50}; \node[lbl] at (56,-0.18) {55};
-  \node[lbl] at (64,-0.18) {65}; \node[lbl] at (72,-0.18) {70};
-  \node[lbl] at (25,1.62) {$a$};
-  \node[lbl] at (53.3,1.58) {$b$};
-  \node[lbl] at (60,1.62) {$c$};
-  \node[lbl] at (66.6,1.58) {$d$};
-  \node[lbl] at (60,1.37) {$e$};
+\begin{tikzpicture}[x=0.52cm,y=0.68cm]
+  \fill[pelAccent!25] (0,2.5) -- (3,2.5) -- (4,3) -- (0,3) -- cycle;
+  \fill[pelSlate!55] (3,2.5) -- (4,3) -- (4,2.5) -- cycle;
+  \fill[pelAccentLight] (4,2.5) rectangle (6,3);
+  \fill[pelSlate!55] (6,2.5) -- (6,3) -- (7,2.5) -- cycle;
+  \fill[pelAccent!55] (4,1.9) rectangle (6,2.5);
+  \draw[ax] (0,0) -- (9.6,0) node[below left, lbl] {beer};
+  \draw[ax] (0,0) -- (0,6.4) node[right, lbl] {price};
+  \draw[very thick, pelAccent] (0,1) -- (9,5.5) node[above, lbl] {$S$};
+  \draw[very thick, pelSlate] (0,6) node[right, lbl] {$D$} -- (9.6,1.2);
+  \draw[guide] (0,3) node[left, lbl] {with tariff} -- (6,3);
+  \draw[guide] (0,2.5) node[left, lbl] {free trade} -- (7,2.5);
+  \draw[guide] (0,1.9) node[left, lbl] {Italian price} -- (6,1.9);
+  \foreach \x in {3,4,6,7} \draw[guide] (\x,0) -- (\x,2.5);
+  \node[lbl] at (1.6,2.75) {$a$};
+  \node[lbl] at (3.7,2.65) {$b$};
+  \node[lbl] at (5,2.75) {$c$};
+  \node[lbl] at (6.3,2.65) {$d$};
+  \node[lbl] at (5,2.2) {$e$};
+  \draw[decorate, decoration={brace, mirror, amplitude=3pt}, pelText] (4,-0.15) -- (6,-0.15) node[midway, below=2pt, lbl] {imports};
 \end{tikzpicture}
-\pelTableNote{Country A's market. Our solution of KOM, chapter 9, Problem 3(b)--(c).}
+\pelTableNote{Beer in Country A: $S$ is A's brewers, $D$ A's drinkers. Lecture 13, ``Tariffs: the expected effect'' (KOM, Figures 9-9 and 9-10).}
 \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}{(d) If Italy's market is much larger, A pays almost all of it}
+\begin{frame}{(b) Who pays? It depends}
 \scriptsize
-Italy's export supply is now $XS = -400 + 400P$: Italian brewers can easily sell elsewhere, so they barely cut their price
-\vspace{0.1cm}
+The Minister is right only if Italian brewers \textbf{cut their price} (area $e$). What pushes the result one way or the other:
+\vspace{0.05cm}
 
 \centering
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{lcc}
+\begin{tabular}{L{3.4cm}L{4.6cm}L{4.6cm}}
 \toprule
- & \textbf{Italy as large as A} & \textbf{Italy much larger} \\
+\textbf{Determinant} & \textbf{Italians pay more, A may gain} & \textbf{A's drinkers pay more, A loses} \\
 \midrule
-Free trade price & 1.50 & 1.09 \\
-Price in A with the tariff & 1.75 ($+0.25$) & 1.55 ($+$\textbf{0.45}) \\
-Price in Italy with the tariff & 1.25 ($-0.25$) & 1.05 ($-$\textbf{0.05}) \\
-Imports of Peroni: before, after & 20, 10 & 36.4, 18.2 \\
-Terms of trade gain ($e$) & $+2.5$ & $+0.8$ \\
-Efficiency loss ($b+d$) & $-1.25$ & $-4.1$ \\
-\textbf{Net effect for A} & $\mathbf{+1.25}$ & $\mathbf{-3.3}$ \\
+Size of A's market for Italian brewers & A is a \textbf{large} buyer & A is a \textbf{small} buyer (the small country case) \\
+Italian brewers' alternatives & Few other markets & They can \textbf{sell elsewhere} at the same price \\
+Drinkers' loyalty to Peroni & Drinkers switch easily to A's beer & Drinkers stick to Peroni and pay more \\
+Reaction of Italy and the EU & No retaliation & \textbf{Retaliation} against A's exports \\
 \bottomrule
 \end{tabular}
 \vspace{0.1cm}
 
 \raggedright
-\bi
-  \item A's beer drinkers now pay about \textbf{90\%} of the tariff, and A as a whole \textbf{loses}
-  \item This is the \textbf{small country} case of the lecture: when you are small relative to the market, foreign producers do not need to cut their prices
-\ei
-\pelTableNote{Prices in \euro\ per bottle, quantities in million bottles, welfare in \euro\ million. Our solution of KOM, chapter 9, Problem 4 (rounded).}
+\textbf{Likely for Country A}: a medium-sized country is a small buyer for a brewer that sells across the world. Theory says that the effect on foreign prices ``is often very small in practice'' (KOM). So A's drinkers would pay most of the tariff, and the country would lose
+\pelTableNote{Lecture 13, ``Tariffs: the real effect''. The drinkers' loyalty row is our addition: the less buyers react to the price, the more of the tariff they pay.}
 \end{frame}
 
-\begin{frame}{(e) Tariffs and unemployment}
+\begin{frame}{(c) Jobs: saved here, lost there}
 \footnotesize
 \bi
-  \item The tariff raises brewing in A, from 50 to 55 million bottles: some jobs in A's breweries may be \textbf{saved}
-  \item But beer drinkers pay more, and every business that \textbf{sells} beer (bars, restaurants) faces higher costs
-  \item Italy, and the EU behind it, can \textbf{retaliate} against A's exports
+  \item \textbf{Saved}: A's breweries brew more, so some brewery jobs are protected, at least for a while
+  \item \textbf{At risk}: bars and restaurants pay more for beer and may sell less; A's \textbf{exporters} lose if the EU retaliates against them
+  \item The cost per job saved is paid by \textbf{all} beer drinkers, and it can be very high
 \ei
 \vspace{0.1cm}
-\begin{block}{The textbook's example: the US sugar quota}
-Each sugar job saved cost US consumers about \textbf{\$432,000}; and for every sugar job saved, about \textbf{three} jobs were lost in industries that use sugar (US Department of Commerce)
+\begin{block}{Lecture 13: the US sugar quota}
+About \textbf{\$432,000} per job saved, paid by US consumers; and about \textbf{three} jobs lost in industries that use sugar for every sugar job saved
 \end{block}
 \vspace{0.1cm}
-A tariff can move jobs between sectors; it is not a good tool to reduce unemployment overall
-\pelTableNote{KOM, chapter 9, Problem 8(a) and the sugar case study.}
+A tariff \textbf{moves} jobs from some sectors to others: it is a poor tool to increase employment overall
+\pelTableNote{Lecture 13, ``Quotas: the real effect'' (KOM, chapter 9, case study).}
+\end{frame}
+
+\begin{frame}{(d) In real life: rules, retaliation, and ways around the tariff}
+\scriptsize
+\bi
+  \item \textbf{WTO rules}: under \textbf{most favoured nation} treatment, A cannot tax Italian beer more than beer from other WTO members; and if its beer tariff is \textbf{bound}, it cannot raise it without compensating its partners
+  \item \textbf{Dispute settlement}: the EU can take A to the WTO; if A loses and does not comply, the WTO \textbf{authorises the EU to retaliate}
+  \item \textbf{The EU acts as one}: trade policy is common in a customs union, so A faces the whole EU, not only Italy. Remember the steel case (2002): the EU prepared retaliation aimed at politically sensitive US states
+  \item \textbf{A trade war} is a prisoner's dilemma: if both sides protect, both lose
+  \item \textbf{Ways around it}: firms find creative and wasteful ways to avoid tariffs (the Chicken Tax vans); foreign firms may produce \textbf{inside} the country, as Japanese car makers did in the US. For beer: brewing Italian beer in A under licence?
+\ei
+\vspace{0.05cm}
+\begin{block}{}
+In practice, the tariff is likely to be \textbf{challenged, answered, or avoided}: the gains in theory shrink further
+\end{block}
+\pelTableNote{Lecture 13: ``How the system works'', ``The EU: a customs union'', ``Why countries need an agreement'', ``Tariffs: the real effect''. The licence example is ours.}
+\end{frame}
+
+\begin{frame}{(e) Why adopt it anyway? And what to recommend}
+\footnotesize
+\textbf{Politics} (Lecture 13, ``Why do the few beat the many?'')
+\bi
+  \item A's brewers are \textbf{few, organised} and know exactly what they gain; beer drinkers are \textbf{many} and lose a few cents a bottle each: a collective action problem
+  \item Protection is \textbf{hard to remove} once a group is organised around it (the Chicken Tax)
+\ei
+\vspace{0.05cm}
+\textbf{A recommendation} (one possible answer)
+\bi
+  \item Do not adopt the tariff: A is likely a small buyer, so its drinkers would pay; it may break WTO rules; and it invites EU retaliation against A's exporters
+  \item If the goal is to help workers in breweries, help them \textbf{directly} (training, support to move to other jobs): a policy aimed directly at the problem usually does better than a trade restriction (KOM)
+  \item A \textbf{quota} instead would be no better: same higher price, no revenue, and the rents go to whoever holds the import licences
+\ei
+\pelTableNote{Lecture 13 and KOM, chapters 9 and 10. The specific support measures are our example.}
+\end{frame}
+
+\begin{frame}{(f) A year later: who actually paid?}
+\footnotesize
+An ex post evaluation, with the methods of Part I:
+\bi
+  \item \textbf{Prices}: did the price of Peroni in A rise by the whole tariff, or by less? Did the price Italian brewers charge (before the tariff) fall?
+  \item \textbf{Comparison group}: beers from countries \textbf{not} hit by the tariff, or Peroni in similar countries without the tariff: a difference-in-differences, before and after
+  \item \textbf{Quantities}: how much did imports fall? Did drinkers switch to A's beer, or to other imported beers?
+  \item \textbf{Jobs}: employment in A's breweries, and in bars and restaurants
+  \item \textbf{Reactions}: retaliation, WTO cases, licensed local brewing
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+This is how the 2018 US tariffs were evaluated: the studies found that US buyers paid almost the whole tariff
+\end{block}
+\pelTableNote{Our evaluation design. The 2018 result: Amiti, Redding and Weinstein (2019); Fajgelbaum, Goldberg, Kennedy and Khandelwal (2020).}
 \end{frame}
 
 \begin{frame}{What we conclude}
 \begin{block}{}
 \bi
-  \item A tariff raises the price at home by \textbf{less} than the tariff: part of it is paid by foreign producers, \textbf{if} they cannot easily sell elsewhere
-  \item Producers and the government gain, consumers lose; the net effect is the terms of trade gain minus the efficiency loss
-  \item ``The Italians will pay'' is true only if A is large compared with Italy's market, and even then they pay only part
-  \item For a country that is small compared with the market, its own consumers pay almost all of the tariff, and the country loses
-  \item Tariffs move jobs from some sectors to others; they are a poor tool against unemployment
+  \item In theory, a tariff helps A's brewers and the government and hurts A's drinkers; the country gains only if Italian brewers cut their price
+  \item Who pays depends on \textbf{size}, on the foreign brewers' \textbf{alternatives}, on drinkers' \textbf{loyalty}, and on \textbf{retaliation}
+  \item For a medium-sized country, ``the Italians will pay'' is unlikely: A's drinkers would pay most of it
+  \item In real life the tariff meets \textbf{WTO rules}, \textbf{EU retaliation} and \textbf{ways around it}
+  \item It moves jobs rather than creating them; it survives because of \textbf{politics}, not economics
 \ei
 \end{block}
 \end{frame}

@@ -60,10 +60,9 @@ written outside Overleaf are kept here. They use the course preamble
   Final section on US export controls on Nvidia chips from official US
   sources (DOJ, BIS, Proclamation 11002), listed in the .tex header.
 - `lab-07-tariff.tex`: Lab 7 (Friday 4 December 2026), group case study on a
-  tariff on imported Peroni beer, adapted from Krugman, Obstfeld and Melitz, 9th
-  ed., chapter 9, Problems 1-4 and 8(a) (wheat in the original; all numbers
-  invented); Country A, the beer framing and the worked solutions are ours
-  (checked numbers in the .tex header). Students: `pdflatex lab-07-tariff.tex`;
+  tariff on imported Peroni beer, discussed without formulas with the tools
+  of Lecture 13 (Krugman, Obstfeld and Melitz, 9th ed., chapters 9 and 10).
+  Country A and the proposal are invented. Students: `pdflatex lab-07-tariff.tex`;
   with the review: `pdflatex -jobname=lab-07-tariff-full "\def\pelReview{}\input{lab-07-tariff.tex}"`
   (published as `pel-lab-07-tariff-review.pdf`, released at 18:15).
 - `lab-06-political-cycle.tex`: Lab 6 (Friday 27 November 2026), group case
