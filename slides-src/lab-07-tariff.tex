@@ -1,5 +1,5 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%  Policy Evaluation Lab -- Lab 7: A case study, a tariff on wheat
+%  Policy Evaluation Lab -- Lab 7: A case study, a tariff on Peroni
 %  Friday 4 December 2026. Same format as Labs 2-6: the case, Table 1 and
 %  the questions; groups of 2-3 discuss; review together at the end.
 %  Source of the exercise: Krugman, Obstfeld and Melitz, International
@@ -7,7 +7,11 @@
 %  (Home: D = 100 - 20P, S = 20 + 20P; Foreign: D* = 80 - 20P,
 %  S* = 40 + 20P; specific tariff 0.5; large Foreign: D* = 800 - 200P,
 %  S* = 400 + 200P) and Problem 8(a) (tariffs and unemployment).
-%  Country A / Country B are our names for KOM's Home and Foreign.
+%  Good changed from KOM's wheat to beer (Peroni, imported from Italy) at the
+%  course leader's request: Country A = KOM's Home, Italy = Foreign. Prices
+%  in EUR per bottle, quantities in million bottles, welfare in EUR million.
+%  All numbers are KOM's, i.e. invented: nothing about the real beer market.
+%  The model assumes A's beer and Peroni are the same good.
 %  Our solutions (checked):
 %   MD = 80 - 40P; XS = -40 + 40P; autarky P = 2 (A), 1 (B).
 %   Free trade: P = 1.5, trade 20; A: D 70, S 50; B: D* 50, S* 70.
@@ -27,6 +31,7 @@
 
 \documentclass[aspectratio=169,xcolor=table]{beamer}
 \input{preamble-pel}
+\usepackage{eurosym}
 \usetikzlibrary{positioning,arrows.meta,calc}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \tikzset{
@@ -36,7 +41,7 @@
 }
 
 \title[Policy Evaluation Lab]{Policy Evaluation Lab}
-\subtitle[Lab 7]{Lab 7: A case study, a tariff on wheat}
+\subtitle[Lab 7]{Lab 7: A case study, a tariff on Peroni}
 \date[\pelYear]{December, 2026}
 
 \begin{document}
@@ -45,7 +50,7 @@
 
 \begin{frame}{So, today we are going to evaluate a case study}
 \be
-  \item Two countries trade wheat, and one of them is thinking about a tariff
+  \item Country A imports Italian beer, and is thinking about a tariff
   \item Form groups of \textbf{2--3 people} at most
   \item Study what the questions are asking, and look at the data
   \item Compute the effects, and formulate your opinion on the policy
@@ -55,10 +60,10 @@
 
 \begin{frame}{Today's lab: a case study}
 \footnotesize
-\textbf{Country A} produces and imports wheat. Its farmers complain about cheap imports from \textbf{Country B}, and the Minister of Agriculture proposes a tariff of \textbf{0.5 per unit} of imported wheat. ``Foreign producers will pay for it,'' she says.
+\textbf{Country A} brews its own beer, but also imports \textbf{Peroni} from \textbf{Italy}. A's brewers complain about cheap Italian beer, and the Minister of Industry proposes a tariff of \textbf{\euro0.50 per bottle} of imported beer. ``The Italians will pay for it,'' she says.
 \vspace{0.15cm}
 
-You are the economic adviser of the Prime Minister. Wheat can be shipped between the two countries at no cost. Demand and supply of wheat, at price $P$:
+You are the economic adviser of the Prime Minister. Beer can be shipped between the two countries at no cost, and consumers see A's beer and Peroni as the same good. Demand and supply of beer (million bottles) at price $P$ (\euro\ per bottle):
 \vspace{0.1cm}
 
 \centering
@@ -68,14 +73,14 @@ You are the economic adviser of the Prime Minister. Wheat can be shipped between
  & \textbf{Demand} & \textbf{Supply} \\
 \midrule
 Country A & $D = 100 - 20P$ & $S = 20 + 20P$ \\
-Country B & $D^* = 80 - 20P$ & $S^* = 40 + 20P$ \\
+Italy & $D^* = 80 - 20P$ & $S^* = 40 + 20P$ \\
 \bottomrule
 \end{tabular}
 \vspace{0.15cm}
 
 \raggedright
 Your task: tell the Prime Minister \textbf{who gains, who loses}, and whether the Minister is right that foreigners will pay
-\pelTableNote{Countries A and B are our names. The exercise is from Krugman, Obstfeld and Melitz, \textit{International Economics}, 9th ed., chapter 9, Problems 1--4 and 8.}
+\pelTableNote{Country A and all numbers are invented: nothing here describes the real beer market. The exercise follows Krugman, Obstfeld and Melitz, \textit{International Economics}, 9th ed., chapter 9, Problems 1--4 and 8 (with wheat in the original).}
 \end{frame}
 
 \begin{frame}{Table 1: fill in the effects}
@@ -83,13 +88,13 @@ Your task: tell the Prime Minister \textbf{who gains, who loses}, and whether th
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{lcc}
 \toprule
- & \textbf{Free trade} & \textbf{With the tariff of 0.5} \\
+ & \textbf{Free trade} & \textbf{With the tariff of \euro0.50} \\
 \midrule
-Price of wheat in Country A & \ldots & \ldots \\
-Price of wheat in Country B & \ldots & \ldots \\
-Demand in Country A & \ldots & \ldots \\
-Supply in Country A & \ldots & \ldots \\
-Imports of Country A & \ldots & \ldots \\
+Price of beer in Country A (\euro) & \ldots & \ldots \\
+Price of beer in Italy (\euro) & \ldots & \ldots \\
+Beer drunk in Country A & \ldots & \ldots \\
+Beer brewed in Country A & \ldots & \ldots \\
+Imports of Peroni & \ldots & \ldots \\
 \bottomrule
 \end{tabular}
 \vspace{0.15cm}
@@ -97,31 +102,31 @@ Imports of Country A & \ldots & \ldots \\
 \raggedright\footnotesize
 \textbf{Hints}
 \bi
-  \item Country A's \textbf{import demand} is $D - S$; Country B's \textbf{export supply} is $S^* - D^*$
+  \item Country A's \textbf{import demand} is $D - S$; Italy's \textbf{export supply} is $S^* - D^*$
   \item Under free trade the two prices are equal, and import demand equals export supply
-  \item With the tariff, wheat is shipped only if the price in A exceeds the price in B by the tariff: $P_A - P_B = 0.5$
+  \item With the tariff, beer is shipped only if the price in A exceeds the price in Italy by the tariff: $P_A - P_I = 0.5$
 \ei
 \end{frame}
 
 \begin{frame}{The questions (1/2)}
 \small
 \begin{block}{}
-(a) What would the price of wheat be in each country without trade? Under \textbf{free trade}, what are the world price and the volume of trade?
+(a) What would the price of beer be in each country without trade? Under \textbf{free trade}, what are the world price and the volume of trade?
 \end{block}
 \vspace{0.05cm}
 \begin{block}{}
-(b) Country A imposes the tariff of 0.5. What happens to the price in each country, to production and consumption in A, and to imports? Fill in Table 1.
+(b) Country A imposes the tariff of \euro0.50 a bottle. What happens to the price in each country, to brewing and drinking in A, and to imports? Fill in Table 1.
 \end{block}
 \vspace{0.05cm}
 \begin{block}{}
-(c) Who gains and who loses in Country A: producers, consumers, the government? Compute the \textbf{terms of trade gain}, the \textbf{efficiency loss}, and the net effect on Country A. Is the Minister right?
+(c) Who gains and who loses in Country A: brewers, beer drinkers, the government? Compute the \textbf{terms of trade gain}, the \textbf{efficiency loss}, and the net effect on Country A. Is the Minister right?
 \end{block}
 \end{frame}
 
 \begin{frame}{The questions (2/2)}
 \small
 \begin{block}{}
-(d) Now suppose Country B is a much \textbf{larger} country: $D^* = 800 - 200P$ and $S^* = 400 + 200P$ (its price without trade is the same as before). Redo (a)--(c). Who pays the tariff now?
+(d) Now suppose Italy's beer market is much \textbf{larger}: $D^* = 800 - 200P$ and $S^* = 400 + 200P$ (its price without trade is the same as before). Redo (a)--(c). Who pays the tariff now?
 \end{block}
 \vspace{0.05cm}
 \begin{block}{}
@@ -137,20 +142,20 @@ Imports of Country A & \ldots & \ldots \\
 \begin{frame}{(a) Without trade, and with free trade}
 \small
 \bi
-  \item Without trade, demand equals supply. In A: $100 - 20P = 20 + 20P \Rightarrow P = 2$. In B: $80 - 20P = 40 + 20P \Rightarrow P = 1$
-  \item Wheat is cheaper in B, so A imports from B
-  \item Import demand of A: $MD = 80 - 40P$. Export supply of B: $XS = -40 + 40P$
-  \item Free trade: $80 - 40P = -40 + 40P \Rightarrow$ \textbf{world price 1.5}, \textbf{trade 20}
-  \item In A at 1.5: demand 70, supply 50, imports 20
+  \item Without trade, demand equals supply. In A: $100 - 20P = 20 + 20P \Rightarrow P = $ \euro2.00. In Italy: $80 - 20P = 40 + 20P \Rightarrow P = $ \euro1.00
+  \item Beer is cheaper in Italy, so A imports Peroni
+  \item Import demand of A: $MD = 80 - 40P$. Export supply of Italy: $XS = -40 + 40P$
+  \item Free trade: $80 - 40P = -40 + 40P \Rightarrow$ \textbf{price \euro1.50}, \textbf{trade 20 million bottles}
+  \item In A at \euro1.50: 70 million bottles drunk, 50 brewed, 20 imported
 \ei
 \pelTableNote{Our solution of KOM, chapter 9, Problems 1--2.}
 \end{frame}
 
-\begin{frame}{(b) The tariff raises the price in A and lowers it in B}
+\begin{frame}{(b) The tariff raises the price in A and lowers it in Italy}
 \small
-With the tariff, $P_A = P_B + 0.5$, and A's import demand must equal B's export supply:
+With the tariff, $P_A = P_I + 0.5$, and A's import demand must equal Italy's export supply:
 \[
-80 - 40P_A = -40 + 40(P_A - 0.5) \;\Rightarrow\; P_A = 1.75, \quad P_B = 1.25
+80 - 40P_A = -40 + 40(P_A - 0.5) \;\Rightarrow\; P_A = 1.75, \quad P_I = 1.25
 \]
 \centering
 \renewcommand{\arraystretch}{1.2}
@@ -158,17 +163,17 @@ With the tariff, $P_A = P_B + 0.5$, and A's import demand must equal B's export 
 \toprule
  & \textbf{Free trade} & \textbf{With the tariff} \\
 \midrule
-Price in A & 1.5 & \textbf{1.75} \\
-Price in B & 1.5 & \textbf{1.25} \\
-Demand in A & 70 & 65 \\
-Supply in A & 50 & 55 \\
-Imports of A & 20 & \textbf{10} \\
+Price in A (\euro) & 1.50 & \textbf{1.75} \\
+Price in Italy (\euro) & 1.50 & \textbf{1.25} \\
+Beer drunk in A & 70 & 65 \\
+Beer brewed in A & 50 & 55 \\
+Imports of Peroni & 20 & \textbf{10} \\
 \bottomrule
 \end{tabular}
 \vspace{0.1cm}
 
 \raggedright
-The tariff is 0.5, but the price in A rises by only \textbf{0.25}: the other 0.25 is a fall in the price B's producers receive
+The tariff is 50 cents, but the price in A rises by only \textbf{25 cents}: the other 25 cents is a fall in the price Italian brewers receive
 \pelTableNote{Our solution of KOM, chapter 9, Problem 3(a).}
 \end{frame}
 
@@ -179,8 +184,8 @@ The tariff is 0.5, but the price in A rises by only \textbf{0.25}: the other 0.2
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{lr}
 \toprule
-Producers ($a$) & $+13.125$ \\
-Consumers ($a+b+c+d$) & $-16.875$ \\
+Brewers ($a$) & $+13.1$ \\
+Beer drinkers ($a+b+c+d$) & $-16.9$ \\
 Government ($c+e$: $0.5 \times 10$) & $+5$ \\
 \midrule
 Terms of trade gain ($e$) & $+2.5$ \\
@@ -190,7 +195,7 @@ Efficiency loss ($b+d$) & $-1.25$ \\
 \end{tabular}
 \vspace{0.15cm}
 
-Country A gains a little, because B's producers pay \textbf{half} the tariff ($e$). The Minister is \textbf{partly} right: foreigners pay part of it, but A's consumers lose more than its producers gain
+In \euro\ million. A gains a little, because Italian brewers pay \textbf{half} the tariff ($e$). The Minister is \textbf{partly} right: the Italians pay part of it, but A's beer drinkers lose more than its brewers gain
 \end{column}
 \begin{column}{0.52\textwidth}
 \centering
@@ -201,7 +206,7 @@ Country A gains a little, because B's producers pay \textbf{half} the tariff ($e
   \fill[pelAccentLight] (55,1.5) rectangle (65,1.75);
   \fill[pelSlate!55] (65,1.5) -- (65,1.75) -- (70,1.5) -- cycle;
   \fill[pelAccent!55] (55,1.25) rectangle (65,1.5);
-  \draw[ax] (0,0) -- (98,0) node[above left, lbl] {wheat};
+  \draw[ax] (0,0) -- (98,0) node[above left, lbl] {bottles};
   \draw[ax] (0,0) -- (0,3.2) node[right, lbl] {price};
   \draw[very thick, pelAccent] (20,0) -- (78,2.9) node[right, lbl] {$S$};
   \draw[very thick, pelSlate] (40,3) -- (96,0.2) node[right, lbl] {$D$};
@@ -222,21 +227,21 @@ Country A gains a little, because B's producers pay \textbf{half} the tariff ($e
 \end{columns}
 \end{frame}
 
-\begin{frame}{(d) If Country B is much larger, A pays almost all of it}
+\begin{frame}{(d) If Italy's market is much larger, A pays almost all of it}
 \scriptsize
-B's export supply is now $XS = -400 + 400P$: B can easily sell elsewhere, so it barely cuts its price
+Italy's export supply is now $XS = -400 + 400P$: Italian brewers can easily sell elsewhere, so they barely cut their price
 \vspace{0.1cm}
 
 \centering
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{lcc}
 \toprule
- & \textbf{B as large as A} & \textbf{B much larger} \\
+ & \textbf{Italy as large as A} & \textbf{Italy much larger} \\
 \midrule
 Free trade price & 1.50 & 1.09 \\
 Price in A with the tariff & 1.75 ($+0.25$) & 1.55 ($+$\textbf{0.45}) \\
-Price in B with the tariff & 1.25 ($-0.25$) & 1.05 ($-$\textbf{0.05}) \\
-Imports of A: before, after & 20, 10 & 36.4, 18.2 \\
+Price in Italy with the tariff & 1.25 ($-0.25$) & 1.05 ($-$\textbf{0.05}) \\
+Imports of Peroni: before, after & 20, 10 & 36.4, 18.2 \\
 Terms of trade gain ($e$) & $+2.5$ & $+0.8$ \\
 Efficiency loss ($b+d$) & $-1.25$ & $-4.1$ \\
 \textbf{Net effect for A} & $\mathbf{+1.25}$ & $\mathbf{-3.3}$ \\
@@ -246,18 +251,18 @@ Efficiency loss ($b+d$) & $-1.25$ & $-4.1$ \\
 
 \raggedright
 \bi
-  \item A's consumers now pay about \textbf{90\%} of the tariff, and A as a whole \textbf{loses}
+  \item A's beer drinkers now pay about \textbf{90\%} of the tariff, and A as a whole \textbf{loses}
   \item This is the \textbf{small country} case of the lecture: when you are small relative to the market, foreign producers do not need to cut their prices
 \ei
-\pelTableNote{Our solution of KOM, chapter 9, Problem 4 (rounded).}
+\pelTableNote{Prices in \euro\ per bottle, quantities in million bottles, welfare in \euro\ million. Our solution of KOM, chapter 9, Problem 4 (rounded).}
 \end{frame}
 
 \begin{frame}{(e) Tariffs and unemployment}
-\small
+\footnotesize
 \bi
-  \item The tariff raises production in A, from 50 to 55: some jobs in wheat farming may be \textbf{saved}
-  \item But consumers pay more, and every industry that \textbf{uses} wheat faces higher costs
-  \item Trading partners can \textbf{retaliate} against A's exports
+  \item The tariff raises brewing in A, from 50 to 55 million bottles: some jobs in A's breweries may be \textbf{saved}
+  \item But beer drinkers pay more, and every business that \textbf{sells} beer (bars, restaurants) faces higher costs
+  \item Italy, and the EU behind it, can \textbf{retaliate} against A's exports
 \ei
 \vspace{0.1cm}
 \begin{block}{The textbook's example: the US sugar quota}
@@ -273,7 +278,7 @@ A tariff can move jobs between sectors; it is not a good tool to reduce unemploy
 \bi
   \item A tariff raises the price at home by \textbf{less} than the tariff: part of it is paid by foreign producers, \textbf{if} they cannot easily sell elsewhere
   \item Producers and the government gain, consumers lose; the net effect is the terms of trade gain minus the efficiency loss
-  \item The Minister is right only for a country that is large compared with its trading partner, and even then foreigners pay only part
+  \item ``The Italians will pay'' is true only if A is large compared with Italy's market, and even then they pay only part
   \item For a country that is small compared with the market, its own consumers pay almost all of the tariff, and the country loses
   \item Tariffs move jobs from some sectors to others; they are a poor tool against unemployment
 \ei
