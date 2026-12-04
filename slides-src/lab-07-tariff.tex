@@ -1,0 +1,287 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Policy Evaluation Lab -- Lab 7: A case study, a tariff on wheat
+%  Friday 4 December 2026. Same format as Labs 2-6: the case, Table 1 and
+%  the questions; groups of 2-3 discuss; review together at the end.
+%  Source of the exercise: Krugman, Obstfeld and Melitz, International
+%  Economics: Theory and Policy, 9th ed., 2012, chapter 9, Problems 1-4
+%  (Home: D = 100 - 20P, S = 20 + 20P; Foreign: D* = 80 - 20P,
+%  S* = 40 + 20P; specific tariff 0.5; large Foreign: D* = 800 - 200P,
+%  S* = 400 + 200P) and Problem 8(a) (tariffs and unemployment).
+%  Country A / Country B are our names for KOM's Home and Foreign.
+%  Our solutions (checked):
+%   MD = 80 - 40P; XS = -40 + 40P; autarky P = 2 (A), 1 (B).
+%   Free trade: P = 1.5, trade 20; A: D 70, S 50; B: D* 50, S* 70.
+%   Tariff 0.5: P_A = 1.75, P_B = 1.25, trade 10; A: D 65, S 55.
+%   Welfare A: producers +13.125, consumers -16.875, government +5,
+%   terms of trade gain e = 2.5, efficiency loss b + d = 0.625 + 0.625,
+%   net +1.25.
+%   Large B: XS = -400 + 400P; free trade P = 12/11 = 1.09, trade 400/11 =
+%   36.4; tariff: P_A = 17/11 = 1.55, P_B = 23/22 = 1.05, trade 200/11 =
+%   18.2; A: producers +21.07, consumers -33.47, government +9.09,
+%   e = 0.83, b = d = 2.07, net -3.31. Home price rises by 91% of the tariff.
+%   Jobs: KOM ch. 9 sugar case (3 confectionery jobs lost per job saved).
+%  Two PDFs are built from this file:
+%   - students:  pdflatex lab-07-tariff.tex           (case only)
+%   - full:      pdflatex -jobname=lab-07-tariff-full "\def\pelReview{}\input{lab-07-tariff.tex}"
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\input{preamble-pel}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  ax/.style={-{Stealth[length=2mm]}, thick, pelText},
+  lbl/.style={font=\scriptsize},
+  guide/.style={densely dotted, pelMuted},
+}
+
+\title[Policy Evaluation Lab]{Policy Evaluation Lab}
+\subtitle[Lab 7]{Lab 7: A case study, a tariff on wheat}
+\date[\pelYear]{December, 2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{So, today we are going to evaluate a case study}
+\be
+  \item Two countries trade wheat, and one of them is thinking about a tariff
+  \item Form groups of \textbf{2--3 people} at most
+  \item Study what the questions are asking, and look at the data
+  \item Compute the effects, and formulate your opinion on the policy
+  \item Present your results; at the end we review the case together
+\ee
+\end{frame}
+
+\begin{frame}{Today's lab: a case study}
+\footnotesize
+\textbf{Country A} produces and imports wheat. Its farmers complain about cheap imports from \textbf{Country B}, and the Minister of Agriculture proposes a tariff of \textbf{0.5 per unit} of imported wheat. ``Foreign producers will pay for it,'' she says.
+\vspace{0.15cm}
+
+You are the economic adviser of the Prime Minister. Wheat can be shipped between the two countries at no cost. Demand and supply of wheat, at price $P$:
+\vspace{0.1cm}
+
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcc}
+\toprule
+ & \textbf{Demand} & \textbf{Supply} \\
+\midrule
+Country A & $D = 100 - 20P$ & $S = 20 + 20P$ \\
+Country B & $D^* = 80 - 20P$ & $S^* = 40 + 20P$ \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\raggedright
+Your task: tell the Prime Minister \textbf{who gains, who loses}, and whether the Minister is right that foreigners will pay
+\pelTableNote{Countries A and B are our names. The exercise is from Krugman, Obstfeld and Melitz, \textit{International Economics}, 9th ed., chapter 9, Problems 1--4 and 8.}
+\end{frame}
+
+\begin{frame}{Table 1: fill in the effects}
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lcc}
+\toprule
+ & \textbf{Free trade} & \textbf{With the tariff of 0.5} \\
+\midrule
+Price of wheat in Country A & \ldots & \ldots \\
+Price of wheat in Country B & \ldots & \ldots \\
+Demand in Country A & \ldots & \ldots \\
+Supply in Country A & \ldots & \ldots \\
+Imports of Country A & \ldots & \ldots \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\raggedright\footnotesize
+\textbf{Hints}
+\bi
+  \item Country A's \textbf{import demand} is $D - S$; Country B's \textbf{export supply} is $S^* - D^*$
+  \item Under free trade the two prices are equal, and import demand equals export supply
+  \item With the tariff, wheat is shipped only if the price in A exceeds the price in B by the tariff: $P_A - P_B = 0.5$
+\ei
+\end{frame}
+
+\begin{frame}{The questions (1/2)}
+\small
+\begin{block}{}
+(a) What would the price of wheat be in each country without trade? Under \textbf{free trade}, what are the world price and the volume of trade?
+\end{block}
+\vspace{0.05cm}
+\begin{block}{}
+(b) Country A imposes the tariff of 0.5. What happens to the price in each country, to production and consumption in A, and to imports? Fill in Table 1.
+\end{block}
+\vspace{0.05cm}
+\begin{block}{}
+(c) Who gains and who loses in Country A: producers, consumers, the government? Compute the \textbf{terms of trade gain}, the \textbf{efficiency loss}, and the net effect on Country A. Is the Minister right?
+\end{block}
+\end{frame}
+
+\begin{frame}{The questions (2/2)}
+\small
+\begin{block}{}
+(d) Now suppose Country B is a much \textbf{larger} country: $D^* = 800 - 200P$ and $S^* = 400 + 200P$ (its price without trade is the same as before). Redo (a)--(c). Who pays the tariff now?
+\end{block}
+\vspace{0.05cm}
+\begin{block}{}
+(e) The Minister adds: ``An excellent way to reduce unemployment is to put tariffs on imported goods.'' What would you answer?
+\end{block}
+\pelTableNote{(a)--(d): KOM, chapter 9, Problems 1--4. (e): Problem 8(a).}
+\end{frame}
+
+\ifdefined\pelReview
+
+\section{Let's review it together}
+
+\begin{frame}{(a) Without trade, and with free trade}
+\small
+\bi
+  \item Without trade, demand equals supply. In A: $100 - 20P = 20 + 20P \Rightarrow P = 2$. In B: $80 - 20P = 40 + 20P \Rightarrow P = 1$
+  \item Wheat is cheaper in B, so A imports from B
+  \item Import demand of A: $MD = 80 - 40P$. Export supply of B: $XS = -40 + 40P$
+  \item Free trade: $80 - 40P = -40 + 40P \Rightarrow$ \textbf{world price 1.5}, \textbf{trade 20}
+  \item In A at 1.5: demand 70, supply 50, imports 20
+\ei
+\pelTableNote{Our solution of KOM, chapter 9, Problems 1--2.}
+\end{frame}
+
+\begin{frame}{(b) The tariff raises the price in A and lowers it in B}
+\small
+With the tariff, $P_A = P_B + 0.5$, and A's import demand must equal B's export supply:
+\[
+80 - 40P_A = -40 + 40(P_A - 0.5) \;\Rightarrow\; P_A = 1.75, \quad P_B = 1.25
+\]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+ & \textbf{Free trade} & \textbf{With the tariff} \\
+\midrule
+Price in A & 1.5 & \textbf{1.75} \\
+Price in B & 1.5 & \textbf{1.25} \\
+Demand in A & 70 & 65 \\
+Supply in A & 50 & 55 \\
+Imports of A & 20 & \textbf{10} \\
+\bottomrule
+\end{tabular}
+\vspace{0.1cm}
+
+\raggedright
+The tariff is 0.5, but the price in A rises by only \textbf{0.25}: the other 0.25 is a fall in the price B's producers receive
+\pelTableNote{Our solution of KOM, chapter 9, Problem 3(a).}
+\end{frame}
+
+\begin{frame}{(c) Who gains, who loses in Country A}
+\begin{columns}[c]
+\begin{column}{0.46\textwidth}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lr}
+\toprule
+Producers ($a$) & $+13.125$ \\
+Consumers ($a+b+c+d$) & $-16.875$ \\
+Government ($c+e$: $0.5 \times 10$) & $+5$ \\
+\midrule
+Terms of trade gain ($e$) & $+2.5$ \\
+Efficiency loss ($b+d$) & $-1.25$ \\
+\textbf{Net effect for A} & $\mathbf{+1.25}$ \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+Country A gains a little, because B's producers pay \textbf{half} the tariff ($e$). The Minister is \textbf{partly} right: foreigners pay part of it, but A's consumers lose more than its producers gain
+\end{column}
+\begin{column}{0.52\textwidth}
+\centering
+\begin{tikzpicture}[x=0.066cm,y=1.6cm]
+  % A: S: P = (Q - 20)/20 ; D: P = (100 - Q)/20 ; PW 1.5 -> S 50, D 70 ; PA 1.75 -> S 55, D 65 ; PB 1.25
+  \fill[pelAccent!25] (0,1.5) -- (50,1.5) -- (55,1.75) -- (0,1.75) -- cycle;
+  \fill[pelSlate!55] (50,1.5) -- (55,1.75) -- (55,1.5) -- cycle;
+  \fill[pelAccentLight] (55,1.5) rectangle (65,1.75);
+  \fill[pelSlate!55] (65,1.5) -- (65,1.75) -- (70,1.5) -- cycle;
+  \fill[pelAccent!55] (55,1.25) rectangle (65,1.5);
+  \draw[ax] (0,0) -- (98,0) node[above left, lbl] {wheat};
+  \draw[ax] (0,0) -- (0,3.2) node[right, lbl] {price};
+  \draw[very thick, pelAccent] (20,0) -- (78,2.9) node[right, lbl] {$S$};
+  \draw[very thick, pelSlate] (40,3) -- (96,0.2) node[right, lbl] {$D$};
+  \draw[guide] (0,1.75) node[left, lbl] {1.75} -- (65,1.75);
+  \draw[guide] (0,1.5) node[left, lbl] {1.5} -- (70,1.5);
+  \draw[guide] (0,1.25) node[left, lbl] {1.25} -- (65,1.25);
+  \foreach \x in {50,55,65,70} \draw[guide] (\x,0) -- (\x,1.25);
+  \node[lbl] at (47,-0.18) {50}; \node[lbl] at (56,-0.18) {55};
+  \node[lbl] at (64,-0.18) {65}; \node[lbl] at (72,-0.18) {70};
+  \node[lbl] at (25,1.62) {$a$};
+  \node[lbl] at (53.3,1.58) {$b$};
+  \node[lbl] at (60,1.62) {$c$};
+  \node[lbl] at (66.6,1.58) {$d$};
+  \node[lbl] at (60,1.37) {$e$};
+\end{tikzpicture}
+\pelTableNote{Country A's market. Our solution of KOM, chapter 9, Problem 3(b)--(c).}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{(d) If Country B is much larger, A pays almost all of it}
+\scriptsize
+B's export supply is now $XS = -400 + 400P$: B can easily sell elsewhere, so it barely cuts its price
+\vspace{0.1cm}
+
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+ & \textbf{B as large as A} & \textbf{B much larger} \\
+\midrule
+Free trade price & 1.50 & 1.09 \\
+Price in A with the tariff & 1.75 ($+0.25$) & 1.55 ($+$\textbf{0.45}) \\
+Price in B with the tariff & 1.25 ($-0.25$) & 1.05 ($-$\textbf{0.05}) \\
+Imports of A: before, after & 20, 10 & 36.4, 18.2 \\
+Terms of trade gain ($e$) & $+2.5$ & $+0.8$ \\
+Efficiency loss ($b+d$) & $-1.25$ & $-4.1$ \\
+\textbf{Net effect for A} & $\mathbf{+1.25}$ & $\mathbf{-3.3}$ \\
+\bottomrule
+\end{tabular}
+\vspace{0.1cm}
+
+\raggedright
+\bi
+  \item A's consumers now pay about \textbf{90\%} of the tariff, and A as a whole \textbf{loses}
+  \item This is the \textbf{small country} case of the lecture: when you are small relative to the market, foreign producers do not need to cut their prices
+\ei
+\pelTableNote{Our solution of KOM, chapter 9, Problem 4 (rounded).}
+\end{frame}
+
+\begin{frame}{(e) Tariffs and unemployment}
+\small
+\bi
+  \item The tariff raises production in A, from 50 to 55: some jobs in wheat farming may be \textbf{saved}
+  \item But consumers pay more, and every industry that \textbf{uses} wheat faces higher costs
+  \item Trading partners can \textbf{retaliate} against A's exports
+\ei
+\vspace{0.1cm}
+\begin{block}{The textbook's example: the US sugar quota}
+Each sugar job saved cost US consumers about \textbf{\$432,000}; and for every sugar job saved, about \textbf{three} jobs were lost in industries that use sugar (US Department of Commerce)
+\end{block}
+\vspace{0.1cm}
+A tariff can move jobs between sectors; it is not a good tool to reduce unemployment overall
+\pelTableNote{KOM, chapter 9, Problem 8(a) and the sugar case study.}
+\end{frame}
+
+\begin{frame}{What we conclude}
+\begin{block}{}
+\bi
+  \item A tariff raises the price at home by \textbf{less} than the tariff: part of it is paid by foreign producers, \textbf{if} they cannot easily sell elsewhere
+  \item Producers and the government gain, consumers lose; the net effect is the terms of trade gain minus the efficiency loss
+  \item The Minister is right only for a country that is large compared with its trading partner, and even then foreigners pay only part
+  \item For a country that is small compared with the market, its own consumers pay almost all of the tariff, and the country loses
+  \item Tariffs move jobs from some sectors to others; they are a poor tool against unemployment
+\ei
+\end{block}
+\end{frame}
+
+\fi
+
+\pelQuestions
+
+\end{document}
