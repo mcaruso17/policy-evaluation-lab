@@ -172,9 +172,12 @@
     {
       "week": 10,
       "dates": "7–11 Dec",
-      "topic": "Part II: trade and industrial policy in the EU; wrap-up",
-      "summary": "Trade policy and tariffs; EU state aid rules and industrial policy; the recovery plan (PNRR) and incentives for firms' investment and innovation. Wrap-up: turning evidence into recommendations for policymakers and managers.",
-      "items": []
+      "topic": "Part II: environmental policy; wrap-up",
+      "summary": "<strong>Monday</strong>: environmental policy. Pollution as an externality, local and global; growth, trade and the environment (the environmental Kuznets curve, pollution havens, carbon leakage and carbon tariffs); the case for a price on carbon and its critics; and a real policy evaluation: the IMF Independent Evaluation Office's 2026 report on the IMF and climate change (Krugman, Obstfeld and Melitz, chapter 12; IEO 2026). More sessions this week to be announced.",
+      "items": [
+        { "type": "slides", "label": "Lecture 14: Environmental policy", "file": "slides/pel-14-environment.pdf" },
+        { "type": "reading", "label": "Independent Evaluation Office of the IMF (2026), The IMF and Climate Change, Evaluation Report 2026: Executive Summary and Box 3 (carbon pricing)", "url": "https://ieo.imf.org/en/evaluations/completed/2026-0605-the-imf-and-climate-change" }
+      ]
     }
   ],
 

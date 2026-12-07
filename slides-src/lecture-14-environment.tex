@@ -1,0 +1,398 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Policy Evaluation Lab -- Lecture 14: Environmental policy
+%  Monday 7 December 2026, week 10.
+%  Sources (not stored in the repo):
+%   - KOM: Krugman, Obstfeld and Melitz, International Economics: Theory and
+%     Policy, 9th ed., 2012, chapter 12, "Globalization and the Environment"
+%     (pp. 286-290); chapter 10 (market failure, second best) via Lecture 13.
+%     Checked: EKC (Grossman and Krueger; inverted U; Fig 12-3 points A-D;
+%     China A->B; US C->D for local air pollution; NAFTA and Mexico); China
+%     "minor factor" in 1980, leading emitter by 2008 (Fig 12-4, EIA data);
+%     "it's difficult to argue that China's growth ... is a bad thing";
+%     pollution havens: Alang shipbreaking, Baltimore/Rotterdam, Greenpeace;
+%     "pollution haven effect ... relatively small" (Ederington, Levinson and
+%     Minier, NBER WP 10585, 2004); low wages more of a lure; pollution "the
+%     classic example of a negative externality"; local vs international
+%     (Mexico City air; CO2 "an international externality"); 2009 House
+%     cap-and-trade bill with carbon tariffs, Senate failed; carbon leakage;
+%     carbon tariff = CO2 content x domestic licence price; critics:
+%     protectionist, WTO non-discrimination; supporters: level playing field;
+%     "hypothetical, since no major economy has yet placed a significant
+%     price on greenhouse gas emissions" (inaccurate even in 2012: the EU ETS
+%     started in 2005; flagged on the slide without further detail).
+%     WTO gasoline case (Clean Air Act, Venezuela).
+%   - IEO: Independent Evaluation Office of the IMF, "The IMF and Climate
+%     Change", Evaluation Report 2026 (June 2026), ISBN 9798229045407.
+%     Marked "Not for Redistribution": cited, not uploaded.
+%     Checked: Strategy July 2021; RST/RSF April 2022; period 2021-mid 2025;
+%     early-stage, "does not assess its final outcomes"; mixed methods
+%     (desk reviews, text analysis incl. LLMs, interviews, surveys,
+%     workshops; Theories of Change); Box 3 (externality; price = present
+%     value of social costs; carbon tax, ETS or hybrid; four reasons; critics;
+%     incidence "moderately regressive to moderately progressive"; revenue
+%     use; LIDC priorities; "trilemma"); Box 2 (60 climate-vulnerable
+%     countries; 20 largest emitters "strongly encouraged and expected");
+%     RSF: access averaged 112% of quota vs 75% norm; 14 at maximum (150% of
+%     quota or SDR 1 billion); commitments SDR 10.66 billion to end-Dec 2025,
+%     48% of estimated 2022-27 baseline demand; ~3% of MDB climate finance to
+%     LMICs (end-2024); ~0.1% of annual global climate finance needs;
+%     catalytic effect on private finance "limited and inconclusive"; RMs
+%     favour mitigation over adaptation; short duration; concurrent UCT
+%     requirement contested; findings (high value added, highest for LICs;
+%     overspending early; unclear communication, perceived overreach; staff
+%     lacked expertise; financing needs "aspirational"; carbon pricing first
+%     best but countries want feasible alternatives; members with about one
+%     third of quota share favour scaling back); three recommendations.
+%   - IMF, Statement by the Managing Director on the IEO report, published
+%     5 June 2026: supports the three recommendations "with some
+%     qualifications" (imf.org, checked).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\input{preamble-pel}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  ax/.style={-{Stealth[length=2mm]}, thick, pelText},
+  lbl/.style={font=\scriptsize},
+  guide/.style={densely dotted, pelMuted},
+}
+
+\title[Policy Evaluation Lab]{Policy Evaluation Lab}
+\subtitle[Lecture 14]{Lecture 14: Environmental policy}
+\date[\pelYear]{December, 2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{This week: environmental policy}
+\footnotesize
+\textbf{Last week}: trade policy. Tariffs, subsidies and quotas help some groups and hurt others, and are usually a net loss. One exception in the theory: \textbf{market failures} (Lecture 13)
+\vspace{0.1cm}
+
+\textbf{Today}: the most important market failure of our time
+\be
+  \item Pollution as an \textbf{externality}: local and global
+  \item Growth, trade and the environment: the environmental Kuznets curve, pollution havens, carbon tariffs
+  \item The standard prescription: a \textbf{price on carbon}, and its critics
+  \item Evaluating a policy: the IMF's own evaluation of its climate work (2026)
+\ee
+\pelTableNote{Sources: Krugman, Obstfeld and Melitz, \textit{International Economics}, 9th ed., 2012, chapter 12 [KOM]; Independent Evaluation Office of the IMF, \textit{The IMF and Climate Change}, Evaluation Report 2026 [IEO].}
+\end{frame}
+
+%=============================================================================
+\section{Pollution as an externality}
+%=============================================================================
+
+\begin{frame}{Pollution: the classic negative externality}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\scriptsize
+\bi
+  \item An \textbf{externality} is a cost that individuals impose on others but don't pay for. Pollution is ``the classic example'', and ``a valid reason for government intervention'' (KOM)
+  \item The polluter compares \textbf{its} costs with its benefits: it ignores the damage to others, so it produces \textbf{too much}
+  \item The standard prescription: make the polluter \textbf{pay} the social cost, with a \textbf{price} on emissions (IEO, Box 3)
+\ei
+\vspace{0.05cm}
+\begin{block}{}
+\scriptsize Lecture 13 in reverse: here the market produces \textbf{too much}, not too little
+\end{block}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[x=0.5cm,y=0.72cm]
+  % D: p = 6 - 0.5 q ; private MC: p = 1 + 0.4 q ; social MC: p = 2.2 + 0.4 q
+  % market: 6 - 0.5q = 1 + 0.4q -> q = 5.56, p = 3.22 ; optimum: 6 - 0.5q = 2.2 + 0.4q -> q = 4.22, p = 3.89
+  \fill[pelDanger!35] (4.22,3.89) -- (5.56,4.42) -- (5.56,3.22) -- cycle;
+  \draw[ax] (0,0) -- (9,0) node[above left, lbl] {output};
+  \draw[ax] (0,0) -- (0,6.4) node[right, lbl] {price, cost};
+  \draw[very thick, pelSlate] (0,6) -- (8.8,1.6) node[right, lbl] {$D$};
+  \draw[very thick, pelAccent] (0,1) -- (8.8,4.52) node[right, lbl] {private};
+  \draw[very thick, pelDanger] (0,2.2) -- (8.8,5.72) node[right, lbl] {social};
+  \draw[guide] (5.56,0) node[below right, lbl] {market} -- (5.56,4.42);
+  \draw[guide] (4.22,0) node[below left, lbl] {optimum} -- (4.22,3.89);
+  \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, pelText] (1.0,1.4) -- (1.0,2.6) node[midway, left, lbl] {damage};
+  \node[lbl] at (6.4,3.6) {loss};
+\end{tikzpicture}
+\pelTableNote{Our illustration of the logic in KOM (ch.\ 12) and IEO (Box 3): costs are private and social marginal costs.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Local or global? It matters for policy}
+\scriptsize
+``Different forms of pollution have very different geographical reach'' (KOM)
+\vspace{0.1cm}
+
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{L{3.0cm}L{4.6cm}L{5.0cm}}
+\toprule
+ & \textbf{Local pollution} & \textbf{Global pollution} \\
+\midrule
+Examples & Air pollution in Mexico City; toxic waste from shipbreaking in Alang (India) & Carbon dioxide and other greenhouse gases \\
+Who bears the cost & The country itself & \textbf{All} countries: ``an international externality'' \\
+Who should act & National governments & Countries \textbf{together}: ``the subject of international negotiation'' \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\raggedright
+\bi
+  \item The IMF draws the same line: \textbf{no country alone} can stop climate change, but insufficient action by the large emitters affects everyone (IEO, Box 2)
+  \item Our reading: global pollution is Lecture 13's \textbf{prisoner's dilemma} again. Each country gains by letting others cut emissions: every country is tempted to \textbf{free ride}
+\ei
+\pelTableNote{KOM, chapter 12, ``The problem of pollution havens''; IEO, Box 2. The prisoner's dilemma link is ours.}
+\end{frame}
+
+%=============================================================================
+\section{Trade and the environment}
+%=============================================================================
+
+\begin{frame}{Does growth hurt the environment?}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\scriptsize
+\bi
+  \item Other things equal, growth means more production and consumption, so \textbf{more} damage
+  \item But richer countries shift to \textbf{services}, which use less energy per unit of GDP, and their citizens \textbf{demand} cleaner air and water
+  \item Grossman and Krueger (early 1990s): an \textbf{inverted U} between income per capita and pollutants such as sulphur dioxide
+  \item China is moving from A to B; richer countries, for local air pollution, from C to D (catalytic converters, limits on sulphur dioxide from power plants)
+  \item So whether trade-led growth helps or harms ``depends which side of the environmental Kuznets curve an economy is on'' (KOM)
+\ei
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[x=0.7cm,y=0.75cm]
+  \draw[ax] (0,0) -- (8,0) node[below left, lbl] {income per capita};
+  \draw[ax] (0,0) -- (0,5.4) node[right, lbl] {environmental damage};
+  \draw[very thick, pelAccent] plot[smooth, domain=0.3:7.6, samples=40] (\x,{4.6*exp(-((\x-4)^2)/5.5)});
+  \foreach \x/\n in {1.6/A,3.0/B,5.0/C,6.6/D}
+    \fill[pelSlate] (\x,{4.6*exp(-((\x-4)^2)/5.5)}) circle (2.4pt) node[above=2pt, lbl] {\n};
+  \draw[-{Stealth[length=1.6mm]}, pelSlate, thick] (1.9,{4.6*exp(-((1.9-4)^2)/5.5)-0.35}) -- (2.8,{4.6*exp(-((2.8-4)^2)/5.5)-0.35});
+  \draw[-{Stealth[length=1.6mm]}, pelSlate, thick] (5.2,{4.6*exp(-((5.2-4)^2)/5.5)-0.35}) -- (6.3,{4.6*exp(-((6.3-4)^2)/5.5)-0.35});
+\end{tikzpicture}
+\pelTableNote{The environmental Kuznets curve: our redrawing of KOM, Figure 12-3.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Globalization and climate change}
+\scriptsize
+\bi
+  \item KOM: ``the single biggest environmental issue is surely climate change''
+  \item China, arguably the biggest beneficiary of globalization, went from ``a minor factor'' in global warming in 1980 to the world's \textbf{leading emitter} of carbon dioxide by 2008, by a substantial margin
+  \item So at the world level, ``it's fairly easy to make the argument'' that globalization has harmed the environment, at least so far
+\ei
+\vspace{0.1cm}
+\textbf{But}
+\bi
+  \item The problem is not globalization itself, but China's \textbf{growth}, partly due to globalization
+  \item That growth lifted hundreds of millions of people out of poverty: ``it's difficult to argue that China's growth ... is a bad thing''
+  \item Many of the fastest-growing economies are still on the ``wrong'' side of the curve
+\ei
+\vspace{0.05cm}
+\begin{block}{}
+A policy dilemma, not a technical one: development today against damage tomorrow, and poor countries against rich ones
+\end{block}
+\pelTableNote{KOM, chapter 12 and Figure 12-4 (CO$_2$ emissions of the US, Europe and China, 1980--2008).}
+\end{frame}
+
+\begin{frame}{Pollution havens: do dirty industries move?}
+\scriptsize
+\begin{block}{Case: shipbreaking in Alang, India}
+Old ships are taken apart to recover metal. In Baltimore or Rotterdam, under strict environmental rules; today mostly on the beach at Alang, where men with blowtorches leave a lot of pollution behind
+\end{block}
+\vspace{0.1cm}
+\bi
+  \item A \textbf{pollution haven}: thanks to trade, an activity strictly regulated in some countries moves to countries with looser rules
+  \item Two questions
+  \bi
+    \item Is it important? Most research finds the effect \textbf{relatively small}: little evidence that dirty industries move because of lax rules. Even in Alang, \textbf{low wages} seem to matter more
+    \item Is it other countries' business? Only if the pollution crosses borders: Alang's pollution is mainly India's problem
+  \ei
+  \item KOM's warning: this ``may change dramatically'' if only \textbf{some} major economies adopt strong climate policies
+\ei
+\pelTableNote{KOM, chapter 12; evidence: Ederington, Levinson and Minier (2004), NBER WP 10585.}
+\end{frame}
+
+\begin{frame}{Carbon leakage and carbon tariffs}
+\scriptsize
+\textbf{The problem}: if one country puts a high price on carbon and others don't
+\bi
+  \item The effect on \textbf{global} emissions is limited (the US is not even the largest emitter)
+  \item Emissions-intensive industries may relocate to countries without climate policies: \textbf{carbon leakage}
+\ei
+\textbf{A proposed answer}: the \textbf{carbon tariff}. Importers pay an amount proportional to the CO$_2$ emitted to produce the goods, at the price of emission licences at home. In 2009 the US House passed a \textbf{cap-and-trade} bill with carbon tariffs; the Senate never passed it
+\vspace{0.05cm}
+
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{6.3cm}L{6.3cm}}
+\toprule
+\textbf{For} & \textbf{Against} \\
+\midrule
+A \textbf{level playing field}: domestic and foreign producers both pay for their emissions & \textbf{Protectionism} under a green label (Lecture 13: who gains?) \\
+Gives foreign producers, and governments, an incentive to cut emissions & May break \textbf{WTO rules} against discrimination between domestic and foreign goods \\
+\bottomrule
+\end{tabular}
+\vspace{0.05cm}
+
+\raggedright
+\bi
+  \item The WTO precedent: the US gasoline rule was struck down because it treated imported gasoline \textbf{differently} from domestic gasoline, not because it protected the environment
+  \item KOM (2012) called carbon tariffs ``hypothetical, since no major economy has yet placed a significant price'' on emissions. Not accurate even then: the EU emissions trading system started in \textbf{2005}
+\ei
+\pelTableNote{KOM, chapter 12 (``The carbon tariff dispute''; ``The WTO and national independence''). The comment on the EU system is ours.}
+\end{frame}
+
+%=============================================================================
+\section{A price on carbon}
+%=============================================================================
+
+\begin{frame}{The standard prescription: put a price on carbon}
+\footnotesize
+The IMF's view since 2008: climate change is an \textbf{externality} problem, so charge a price for greenhouse gas emissions \textbf{equal to their social cost}
+\vspace{0.1cm}
+
+\centering
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{L{3.4cm}L{9.6cm}}
+\toprule
+\textbf{Carbon tax} & The government sets the \textbf{price}; the quantity of emissions adjusts \\
+\textbf{Emissions trading} (cap and trade) & The government sets the \textbf{quantity}: a limited number of licences, which firms buy and sell; the price adjusts \\
+\textbf{Hybrid} & A mix of the two \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\raggedright
+\textbf{Why the IMF prefers carbon taxes}: they
+\be
+  \item encourage efficient energy use
+  \item give incentives to invest in green energy
+  \item raise \textbf{fiscal revenue}
+  \item are the least costly to administer
+\ee
+\pelTableNote{IEO, Box 3 ``The IMF's advice on carbon pricing''; cap and trade as defined in KOM, chapter 12. The price/quantity contrast mirrors Lecture 13: a tariff fixes the price wedge, a quota the quantity.}
+\end{frame}
+
+\begin{frame}{The critics, and the trilemma}
+\scriptsize
+\textbf{Critics of the IMF's stance}
+\bi
+  \item The IMF treats carbon pricing as a \textbf{necessary} part of every country's policy mix
+  \item Carbon pricing can be \textbf{regressive}, and its effect ``depends heavily on how it is designed and how revenues are used''
+  \item Too much burden on \textbf{low emitters}; poorer countries need financing and technology
+\ei
+\textbf{The IMF's own research}
+\bi
+  \item The effect on households ranges from \textbf{moderately regressive to moderately progressive}, depending on the country
+  \item Using the revenue to cut other taxes, invest, or reduce deficits lowers the cost of cutting emissions
+  \item For low-income countries the priority is growth and \textbf{adaptation}
+\ei
+\vspace{0.05cm}
+\begin{block}{The trilemma}
+Policy makers must balance (1) \textbf{climate goals}, (2) \textbf{fiscal sustainability}, (3) \textbf{political feasibility}. Should advice adapt to what is politically feasible? (Lecture 11: policy makers face political constraints)
+\end{block}
+\pelTableNote{IEO, Box 3. The link to Lecture 11 is ours.}
+\end{frame}
+
+%=============================================================================
+\section{Evaluating a policy: the IMF and climate change}
+%=============================================================================
+
+\begin{frame}{What the IMF did, and how it was evaluated}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{The policy}
+\bi
+  \item \textbf{July 2021}: a Strategy to help members address climate-related policy challenges
+  \item \textbf{April 2022}: the Resilience and Sustainability Trust and its lending facility, the \textbf{RSF}, for long-term structural challenges, including climate change
+  \item Climate in country surveillance when ``macrocritical'': 60 climate-vulnerable countries for adaptation; coverage of the 20 largest emitters ``strongly encouraged and expected''
+\ei
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{The evaluation} (IEO, 2026)
+\bi
+  \item By the IMF's \textbf{Independent} Evaluation Office, covering 2021 to mid-2025
+  \item \textbf{Mixed methods}: document reviews, text analysis of IMF reports (including large language models), interviews, surveys of authorities and staff, expert workshops
+  \item Framed with a \textbf{theory of change}
+  \item An \textbf{early-stage} evaluation: it ``does not assess its final outcomes''
+\ei
+\end{column}
+\end{columns}
+\vspace{0.1cm}
+\begin{block}{}
+Link to Part I: there is \textbf{no counterfactual} here. Without a comparison group, the evaluation can judge design and implementation, not the causal effect on emissions or growth
+\end{block}
+\pelTableNote{IEO, chapters 1 and 2, Box 2. The link to Part I is ours.}
+\end{frame}
+
+\begin{frame}{The RSF in numbers}
+\scriptsize
+\bi
+  \item Average access: \textbf{112\% of quota}, against an initial norm of 75\%; 14 arrangements reached the maximum (150\% of quota or SDR 1 billion)
+  \item Commitments to end-December 2025: \textbf{SDR 10.66 billion}, 48\% of the estimated demand for 2022--27
+  \item Yet small compared with the need: about \textbf{3\%} of the climate finance multilateral development banks provide to low and middle-income countries, and about \textbf{0.1\%} of global climate finance needs
+  \item So its role is meant to be \textbf{catalytic}: to support reforms and attract other financing. Evidence of an effect on private financing: ``limited and inconclusive''
+\ei
+\vspace{0.1cm}
+\textbf{Issues found}
+\bi
+  \item Arrangements too \textbf{short} for complex reforms
+  \item Reform measures favoured \textbf{mitigation} over \textbf{adaptation}, although many countries see adaptation as their main challenge
+  \item The required parallel standard IMF programme is contested: a safeguard for some, a deterrent and a stigma for others
+\ei
+\pelTableNote{IEO, chapters 4 and 6.}
+\end{frame}
+
+\begin{frame}{Main findings and recommendations}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Findings}
+\bi
+  \item \textbf{High value added}, especially for low-income countries
+  \item Implemented broadly as intended, with a learning curve: \textbf{overspending} at first, then more efficiency
+  \item Unclear communication raised expectations, and perceptions of \textbf{overreach}
+  \item Climate financing needs often treated as ``\textbf{aspirational}'' in country reports
+  \item Carbon pricing is the IMF's first-best; many countries want advice on alternatives they see as more \textbf{feasible}
+  \item Members with about \textbf{one third} of the votes (quota share) favour scaling back
+\ei
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Recommendations}
+\be
+  \item \textbf{Surveillance}: country reports should assess more explicitly when climate is macrocritical, and tailor coverage
+  \item \textbf{Lending}: strengthen the RSF (duration, design of reforms, partners, monitoring after the programme) and clarify climate in all lending
+  \item \textbf{Capacity development}: link technical assistance to surveillance and lending
+\ee
+\vspace{0.05cm}
+IMF management supports the three recommendations ``with some qualifications'' (Managing Director's statement, 5 June 2026)
+\vspace{0.05cm}
+
+\textbf{An evaluation of process}: useful, but it cannot tell us whether emissions fell
+\end{column}
+\end{columns}
+\pelTableNote{IEO, Executive Summary and chapters 6--7; IMF, Statement by the Managing Director on the IEO report (5 June 2026).}
+\end{frame}
+
+\begin{frame}{To remember}
+\footnotesize
+\bi
+  \item Pollution is a \textbf{negative externality}: a valid reason for intervention. Local pollution is a national problem; CO$_2$ is \textbf{international}, a free-rider problem
+  \item Growth first raises, then may lower, pollution (\textbf{environmental Kuznets curve}); trade helps or harms depending on where a country is
+  \item \textbf{Pollution havens} matter little so far; with unequal climate policies, \textbf{carbon leakage} and \textbf{carbon tariffs} become central trade issues
+  \item The standard prescription: a \textbf{price on carbon} (tax, emissions trading, or both), effective if well designed, but with distributional and political limits: the \textbf{trilemma}
+  \item The IMF's climate work: valued, but its effects cannot yet be measured. Evaluating design and implementation is not the same as evaluating impact
+\ei
+\vspace{0.1cm}
+\textbf{Readings}: KOM, chapter 12 (``Globalization and the environment''); IEO (2026), Executive Summary and Box 3
+\end{frame}
+
+\pelQuestions
+
+\end{document}
