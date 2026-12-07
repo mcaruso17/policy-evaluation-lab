@@ -173,10 +173,11 @@
       "week": 10,
       "dates": "7–11 Dec",
       "topic": "Part II: environmental policy; wrap-up",
-      "summary": "<strong>Monday</strong>: environmental policy. Pollution as an externality, local and global; growth, trade and the environment (the environmental Kuznets curve, pollution havens, carbon leakage and carbon tariffs); the case for a price on carbon and its critics; and a real policy evaluation: the IMF Independent Evaluation Office's 2026 report on the IMF and climate change (Krugman, Obstfeld and Melitz, chapter 12; IEO 2026). More sessions this week to be announced.",
+      "summary": "<strong>Monday</strong>: environmental policy. Pollution as an externality, local and global; growth, trade and the environment (the environmental Kuznets curve, pollution havens, carbon leakage and carbon tariffs); the case for a price on carbon and its critics (IMF); and a real carbon market, the EU Emissions Trading System: how it works, what went wrong at first, results and revenues, carbon leakage, the carbon border tax (CBAM) and ETS2 (Krugman, Obstfeld and Melitz, chapter 12; IMF IEO 2026, Box 3; European Commission). More sessions this week to be announced.",
       "items": [
         { "type": "slides", "label": "Lecture 14: Environmental policy", "file": "slides/pel-14-environment.pdf" },
-        { "type": "reading", "label": "Independent Evaluation Office of the IMF (2026), The IMF and Climate Change, Evaluation Report 2026: Executive Summary and Box 3 (carbon pricing)", "url": "https://ieo.imf.org/en/evaluations/completed/2026-0605-the-imf-and-climate-change" }
+        { "type": "reading", "label": "Independent Evaluation Office of the IMF (2026), The IMF and Climate Change: Box 3 (the IMF's advice on carbon pricing)", "url": "https://ieo.imf.org/en/evaluations/completed/2026-0605-the-imf-and-climate-change" },
+        { "type": "reading", "label": "European Commission: About the EU Emissions Trading System (official page)", "url": "https://climate.ec.europa.eu/eu-action/carbon-markets/about-eu-ets_en" }
       ]
     }
   ],

@@ -96,8 +96,9 @@ written outside Overleaf are kept here. They use the course preamble
   git history (commit e848c23); page snapshots in `sources/`.
 - `lecture-14-environment.tex`: Lecture 14 (Monday 7 December 2026),
   environmental policy. From Krugman, Obstfeld and Melitz, 9th ed., 2012,
-  chapter 12 ("Globalization and the environment"), and the IMF Independent
-  Evaluation Office report "The IMF and Climate Change" (2026), which is
-  marked "Not for Redistribution": cited and linked, not stored here. The
+  chapter 12 ("Globalization and the environment"), Box 3 of the IMF
+  Independent Evaluation Office report "The IMF and Climate Change" (2026;
+  "Not for Redistribution": cited and linked, not stored here), and, for the
+  EU ETS part, official European Commission pages and COM(2026) 596. The
   externality graph is our illustration; the Kuznets curve is our redrawing
   of KOM Figure 12-3. Checked facts are listed in the .tex header.
