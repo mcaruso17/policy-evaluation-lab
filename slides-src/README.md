@@ -102,3 +102,9 @@ written outside Overleaf are kept here. They use the course preamble
   EU ETS part, official European Commission pages and COM(2026) 596. The
   externality graph is our illustration; the Kuznets curve is our redrawing
   of KOM Figure 12-3. Checked facts are listed in the .tex header.
+- `lecture-15-climate-agreements.tex`: Lecture 15 (Thursday 10 December 2026),
+  climate cooperation from Kyoto to the European Green Deal. Adapted from our
+  Sapienza lectures (October 2025) and updated with UN treaty records and
+  official European Commission pages; charts from Our World in Data (Jones et
+  al. 2024 data, CC BY). Checked facts and corrections are listed in the .tex
+  header.

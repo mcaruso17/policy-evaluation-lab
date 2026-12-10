@@ -1,0 +1,382 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Policy Evaluation Lab -- Lecture 15: Climate cooperation, from Kyoto to the
+%  European Green Deal. Thursday 10 December 2026, week 10.
+%  Based on the course leader's Sapienza lectures (16 and 23 October 2025,
+%  "Imprese, management e sostenibilita'"), translated, shortened and updated
+%  with official sources. Corrections to the 2025 slides: "13 bn t of CO2"
+%  for China is all GHG incl. land use (CO2-eq); "CBAM postponed" -> CBAM
+%  simplified (Reg. 2025/2083) and definitive since 1 Jan 2026; 2040 target
+%  "66.25-72.5%" -> 90% adopted (Reg. 2026/667); "EUR 1 trillion Recovery
+%  Fund" and the GND "80-90 trillion" estimate dropped; US Green New Deal
+%  dropped; EUDR and Green Claims not used (not verified).
+%  Data: Our World in Data, Jones et al. (2024), National contributions to
+%  climate change 2024.2, downloaded 5 Oct 2025 (course leader's Dropbox):
+%  total GHG incl. land use, CO2-eq (GWP100, AR6). Our calculations:
+%  2023 totals (Gt): China 13.97, US 5.89, India 4.20, EU-27 3.11, World
+%  53.82; shares 26.0/11.0/7.8/5.8%; per capita 2023 (t): US 17.16, China
+%  9.82, EU 6.89, World 6.65, India 2.92, Qatar 68.5; cumulative 1850-2023
+%  shares: US 18.2, China 12.4, EU-27 11.9, Russia 7.2, India 4.9, Brazil 4.6.
+%  UN sources (checked): treaties.un.org depositary records: UNFCCC adopted
+%  New York 9 May 1992, opened for signature at Rio (June 1992), in force 21
+%  March 1994, 198 Parties; Kyoto adopted 11 Dec 1997, in force 16 Feb 2005,
+%  192 Parties; Doha Amendment adopted 8 Dec 2012, in force 31 Dec 2020;
+%  Paris adopted 12 Dec 2015, in force 4 Nov 2016 (55 Parties / 55% of
+%  emissions), 194 Parties; US withdrawal from Paris notified 27 Jan 2025,
+%  effective 27 Jan 2026 (earlier: 2019-2020, rejoined 2021); US withdrawal
+%  from the UNFCCC notified 27 Feb 2026, effective 27 Feb 2027. Kyoto text
+%  (unfccc.int kpeng.pdf, Art. 3.1): "at least 5 per cent below 1990 levels in
+%  the commitment period 2008 to 2012". Paris Art. 2.1(a) goals: un.org and
+%  UN Office of Legal Affairs pages. COP30 reaffirmed 1.5C (UNFCCC).
+%  EU sources (checked): climate.ec.europa.eu Kyoto page (EU -8% 2008-12,
+%  achieved -11.7%; joint -20% 2013-20; Kyoto covered about 18% of global
+%  emissions); European Climate Law page (in force 29 July 2021; net zero
+%  2050; at least -55% by 2030); 2040 target page (proposal July 2025;
+%  provisional agreement Dec 2025; adopted March 2026; in force April 2026;
+%  -90%, domestic -85%, up to 5% international credits); Climate Action
+%  Progress Report 2026 (9 Nov 2026): 2025 net GHG -39% vs 1990, GDP +74%,
+%  -1.6% on 2024; gap to 2030 "largely unchanged"; 153 MtCO2-eq a year
+%  needed 2026-30; effort-sharing -38.5% vs 40% target; Competitiveness
+%  Compass 29 Jan 2025; Clean Industrial Deal and Omnibus I 26 Feb 2025;
+%  Directive 2025/794 (April 2025) and 2026/470 (Feb 2026), EUR 4.5bn a year
+%  savings estimated; CBAM simplification Reg. 2025/2083 (Oct 2025, removes
+%  obligations for about 182,000 importers, 90%); Automotive Package 16 Dec
+%  2025, proposal COM(2025)995: from 2035 -90% tailpipe, 10% compensated.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\input{preamble-pel}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  ax/.style={-{Stealth[length=2mm]}, thick, pelText},
+  lbl/.style={font=\scriptsize},
+  guide/.style={densely dotted, pelMuted},
+}
+
+\title[Policy Evaluation Lab]{Policy Evaluation Lab}
+\subtitle[Lecture 15]{Lecture 15: Climate cooperation, from Kyoto to the European Green Deal}
+\date[\pelYear]{December, 2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{From Monday to today}
+\footnotesize
+\textbf{Monday}: carbon dioxide is an \textbf{international externality}. Each country bears only part of the damage it causes, so each is tempted to \textbf{free ride} on the others: Lecture 13's prisoner's dilemma again
+\vspace{0.1cm}
+
+\textbf{Today}: how the world, and the EU, have tried to solve it
+\be
+  \item Who emits? Three ways to measure responsibility
+  \item International agreements: from the UN Convention (1992) to Kyoto (1997) and Paris (2015)
+  \item The European Green Deal: targets, results, and the 2025--26 revisions
+  \item Reading it with the course: free riding, credibility, interest groups
+\ee
+\vspace{0.1cm}
+\textbf{Two ways to act} on climate change: \textbf{mitigation} (cutting emissions: renewables, efficiency, green technologies) and \textbf{adaptation} (reducing vulnerability: new farming practices, coastal protection)
+\pelTableNote{Sources: UN treaty records; European Commission; Our World in Data. Adapted from our lectures at Sapienza University of Rome (October 2025), updated.}
+\end{frame}
+
+%=============================================================================
+\section{Who emits?}
+%=============================================================================
+
+\begin{frame}{Who emits? Total greenhouse gas emissions}
+\begin{columns}[c]
+\begin{column}{0.62\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[pel chart, width=8.6cm, height=4.9cm, xmin=1990, xmax=2023, ymin=0, ymax=15,
+  xtick={1990,2000,2010,2020}, xticklabel style={/pgf/number format/1000 sep=}, ylabel={Gt CO$_2$-eq per year},
+  legend style={at={(0.5,-0.22)}, anchor=north, font=\scriptsize, draw=none, fill=none, legend columns=4, /tikz/every even column/.append style={column sep=6pt}}, legend cell align=left]
+\addplot[very thick, pelDanger] coordinates {(1990,4.21) (1991,4.31) (1992,4.44) (1993,4.60) (1994,4.90) (1995,5.17) (1996,5.35) (1997,5.31) (1998,5.18) (1999,5.33) (2000,5.31) (2001,5.32) (2002,5.66) (2003,6.46) (2004,6.94) (2005,7.67) (2006,8.35) (2007,8.86) (2008,9.41) (2009,9.83) (2010,10.57) (2011,11.59) (2012,11.79) (2013,11.98) (2014,12.00) (2015,11.93) (2016,11.69) (2017,11.94) (2018,12.28) (2019,12.61) (2020,12.84) (2021,13.43) (2022,13.40) (2023,13.97)};
+\addlegendentry{China}
+\addplot[very thick, pelSlate] coordinates {(1990,6.21) (1991,6.14) (1992,6.25) (1993,6.35) (1994,6.49) (1995,6.46) (1996,6.65) (1997,6.73) (1998,6.78) (1999,6.89) (2000,7.07) (2001,6.85) (2002,6.85) (2003,6.97) (2004,7.01) (2005,7.09) (2006,6.95) (2007,7.03) (2008,6.87) (2009,6.33) (2010,6.56) (2011,6.37) (2012,6.23) (2013,6.30) (2014,6.44) (2015,6.25) (2016,6.15) (2017,6.16) (2018,6.31) (2019,6.22) (2020,5.65) (2021,6.01) (2022,6.07) (2023,5.89)};
+\addlegendentry{United States}
+\addplot[very thick, pelAccent] coordinates {(1990,1.53) (1991,1.57) (1992,1.64) (1993,1.65) (1994,1.69) (1995,1.73) (1996,1.82) (1997,1.85) (1998,1.87) (1999,1.96) (2000,2.02) (2001,2.02) (2002,2.02) (2003,2.09) (2004,2.16) (2005,2.24) (2006,2.36) (2007,2.52) (2008,2.66) (2009,2.77) (2010,2.87) (2011,2.97) (2012,3.15) (2013,3.14) (2014,3.25) (2015,3.33) (2016,3.42) (2017,3.49) (2018,3.68) (2019,3.69) (2020,3.52) (2021,3.78) (2022,3.95) (2023,4.20)};
+\addlegendentry{India}
+\addplot[very thick, pelMuted, dashed] coordinates {(1990,4.88) (1991,4.81) (1992,4.62) (1993,4.50) (1994,4.46) (1995,4.50) (1996,4.58) (1997,4.49) (1998,4.45) (1999,4.36) (2000,4.31) (2001,4.34) (2002,4.34) (2003,4.43) (2004,4.44) (2005,4.41) (2006,4.40) (2007,4.40) (2008,4.29) (2009,3.98) (2010,4.08) (2011,3.98) (2012,3.91) (2013,3.82) (2014,3.68) (2015,3.74) (2016,3.73) (2017,3.77) (2018,3.71) (2019,3.54) (2020,3.24) (2021,3.42) (2022,3.34) (2023,3.11)};
+\addlegendentry{EU-27}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.36\textwidth}
+\footnotesize
+Share of world emissions in 2023:
+\bi
+  \item China \textbf{26\%}
+  \item United States 11\%
+  \item India 8\%
+  \item EU-27 6\%
+\ei
+\vspace{0.1cm}
+China's emissions more than \textbf{tripled} since 1990; the EU's fell by more than a third
+\end{column}
+\end{columns}
+\pelTableNote{Our charts from Our World in Data, based on Jones et al.\ (2024), \textit{National contributions to climate change}: all greenhouse gases, including land use, in CO$_2$ equivalents.}
+\end{frame}
+
+\begin{frame}{Who emits? Per person}
+\begin{columns}[c]
+\begin{column}{0.62\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[pel chart, width=8.0cm, height=4.9cm, xmin=1990, xmax=2023, ymin=0, ymax=27,
+  xtick={1990,2000,2010,2020}, xticklabel style={/pgf/number format/1000 sep=}, ylabel={tonnes CO$_2$-eq per person},
+  legend style={at={(0.5,-0.22)}, anchor=north, font=\scriptsize, draw=none, fill=none, legend columns=5, /tikz/every even column/.append style={column sep=2pt}}, legend cell align=left]
+\addplot[very thick, pelSlate] coordinates {(1990,24.50) (1992,24.07) (1994,24.44) (1996,24.55) (1998,24.57) (2000,25.11) (2002,23.85) (2004,23.96) (2006,23.27) (2008,22.52) (2009,20.54) (2010,21.10) (2012,19.63) (2014,19.93) (2016,18.67) (2018,18.82) (2020,16.65) (2021,17.67) (2022,17.76) (2023,17.16)};
+\addlegendentry{United States}
+\addplot[very thick, pelDanger] coordinates {(1990,3.65) (1992,3.75) (1994,4.05) (1996,4.35) (1998,4.14) (2000,4.18) (2002,4.40) (2004,5.33) (2006,6.34) (2008,7.05) (2010,7.82) (2012,8.61) (2014,8.65) (2016,8.33) (2018,8.65) (2020,9.00) (2021,9.41) (2022,9.41) (2023,9.82)};
+\addlegendentry{China}
+\addplot[very thick, pelMuted, dashed] coordinates {(1990,11.61) (1992,10.91) (1994,10.48) (1996,10.75) (1998,10.43) (2000,10.09) (2002,10.09) (2004,10.26) (2006,10.11) (2008,9.77) (2009,9.04) (2010,9.25) (2012,8.85) (2014,8.30) (2016,8.39) (2018,8.31) (2020,7.24) (2021,7.64) (2022,7.44) (2023,6.89)};
+\addlegendentry{EU-27}
+\addplot[thick, pelText, dotted] coordinates {(1990,7.01) (1995,6.74) (2000,6.60) (2005,6.83) (2010,7.09) (2015,7.02) (2020,6.44) (2023,6.65)};
+\addlegendentry{World}
+\addplot[very thick, pelAccent] coordinates {(1990,1.77) (1994,1.79) (1998,1.84) (2002,1.84) (2006,2.01) (2010,2.31) (2014,2.47) (2018,2.68) (2020,2.51) (2023,2.92)};
+\addlegendentry{India}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.36\textwidth}
+\footnotesize
+In 2023, per person:
+\bi
+  \item United States \textbf{17.2} t
+  \item China 9.8 t (above the EU since about 2010)
+  \item EU-27 6.9 t
+  \item World 6.7 t
+  \item India \textbf{2.9} t
+\ei
+\vspace{0.1cm}
+Highest per person: small oil and gas producers, e.g.\ Qatar, 68.5 t
+\end{column}
+\end{columns}
+\pelTableNote{Our charts from Our World in Data, based on Jones et al.\ (2024), and population data. All greenhouse gases, including land use.}
+\end{frame}
+
+\begin{frame}{Who is responsible? Emissions since 1850}
+\begin{columns}[c]
+\begin{column}{0.56\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[pel chart, xbar, bar width=8pt, width=7.6cm, height=5.4cm, xmin=0, xmax=22,
+  symbolic y coords={Brazil,India,Russia,EU-27,China,United States}, ytick=data, y tick label style={font=\scriptsize},
+  xlabel={\% of world cumulative emissions, 1850--2023}, nodes near coords, nodes near coords style={font=\scriptsize}, enlarge y limits=0.12]
+\addplot[fill=pelAccent, draw=none] coordinates {(4.6,Brazil) (4.9,India) (7.2,Russia) (11.9,EU-27) (12.4,China) (18.2,United States)};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.42\textwidth}
+\footnotesize
+\textbf{Three ways to measure responsibility}
+\be
+  \item Emissions \textbf{today}: China first
+  \item Emissions \textbf{per person}: the US and the Gulf states first; India far below the world average
+  \item Emissions \textbf{since 1850}: the US first, the EU close to China
+\ee
+\vspace{0.1cm}
+\begin{block}{}
+\scriptsize For discussion: who should cut, and by how much? Each answer favours different countries: this is why agreements are hard
+\end{block}
+\end{column}
+\end{columns}
+\pelTableNote{Our calculation from Our World in Data, based on Jones et al.\ (2024): all greenhouse gases including land use (which explains Brazil).}
+\end{frame}
+
+%=============================================================================
+\section{International agreements}
+%=============================================================================
+
+\begin{frame}{The framework: the UN Climate Convention (1992)}
+\scriptsize
+\bi
+  \item The \textbf{UN Framework Convention on Climate Change} (UNFCCC): adopted in New York in May 1992, opened for signature at the \textbf{Rio} Earth Summit in June 1992, in force since 1994. Today \textbf{198} Parties
+  \item It sets the rules of the game, not the cuts: Parties meet every year at the \textbf{Conference of the Parties} (COP)
+  \item A key principle: \textbf{common but differentiated responsibilities}. All countries share the problem, but rich countries, which emitted first and most, should lead
+\ei
+\vspace{0.1cm}
+\textbf{Who provides the evidence?} The \textbf{IPCC} (Intergovernmental Panel on Climate Change), created by the World Meteorological Organization and the UN Environment Programme, assesses the science for policy makers in periodic reports. It informs policy; it does not make it
+\vspace{0.1cm}
+\begin{block}{}
+The principle of differentiated responsibilities is the previous slide's question: who should cut? It shaped every agreement that followed
+\end{block}
+\pelTableNote{UN Treaty Collection, record of the UNFCCC (status as at December 2026); UNFCCC (1992), Art.\ 3; our Sapienza lecture (16 October 2025).}
+\end{frame}
+
+\begin{frame}{Kyoto (1997): binding targets, but for few}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{The design}
+\bi
+  \item Adopted in December 1997, in force only in \textbf{2005}
+  \item \textbf{Binding} targets for industrialised countries only: cut emissions ``by at least 5 per cent below 1990 levels'' in \textbf{2008--2012}
+  \item The EU took \textbf{$-$8\%}, and achieved $-$11.7\%
+  \item Second period (2013--20), the Doha Amendment: the EU and Iceland took a joint $-$20\%. The amendment entered into force on \textbf{31 December 2020}, the last day of the period
+  \item Flexibility: emissions trading between countries and credits for projects abroad
+\ei
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{The limits}
+\bi
+  \item The \textbf{United States} never ratified it; \textbf{Canada} left during the first period
+  \item \textbf{China and India} had no targets
+  \item So Kyoto covered only about \textbf{18\%} of global emissions (European Commission)
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+\scriptsize Deep but \textbf{narrow}: binding cuts for a minority of emitters, while the fastest-growing emitters were outside. Monday's carbon leakage problem, on a world scale
+\end{block}
+\end{column}
+\end{columns}
+\pelTableNote{Kyoto Protocol, Art.\ 3.1; UN Treaty Collection (Kyoto, Doha Amendment); European Commission, ``Kyoto Protocol''. The interpretation is ours.}
+\end{frame}
+
+\begin{frame}{Paris (2015): everyone in, but each sets its own target}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{The design}
+\bi
+  \item Adopted on 12 December 2015 (COP21), in force on 4 November 2016; \textbf{194} Parties
+  \item Goal: hold warming ``well below 2°C'' and pursue efforts to limit it to \textbf{1.5°C} above pre-industrial levels
+  \item Each country sets its own \textbf{Nationally Determined Contribution} (NDC), updated every five years and meant to become more ambitious
+  \item Binding \textbf{procedures} (submit, report, review), but the targets themselves are \textbf{not enforced}
+\ei
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{The limits}
+\bi
+  \item The UN: the pledges do not put the world on a path to well below 2°C, ``much less 1.5°C''
+  \item The \textbf{United States} left: withdrawal notified in January 2025, effective \textbf{27 January 2026}. In February 2026 it also notified its withdrawal from the \textbf{UN Convention} itself, effective February 2027
+  \item Still, at COP30 (2025) the Parties reaffirmed 1.5°C as the agreed goal
+\ei
+\end{column}
+\end{columns}
+\pelTableNote{UN Treaty Collection (Paris Agreement; UNFCCC); United Nations and UN Office of Legal Affairs, ``The Paris Agreement''; UNFCCC (COP30).}
+\end{frame}
+
+\begin{frame}{Kyoto and Paris: two designs for the same dilemma}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{3.2cm}L{4.8cm}L{4.8cm}}
+\toprule
+ & \textbf{Kyoto (1997)} & \textbf{Paris (2015)} \\
+\midrule
+Who has targets & Industrialised countries only & \textbf{All} countries \\
+Who sets them & Negotiated together (top-down) & Each country (bottom-up) \\
+Are they binding? & \textbf{Yes} & No: only the procedures \\
+Coverage & About 18\% of emissions & Nearly universal \\
+Main weakness & Too \textbf{narrow}: big emitters outside & Too \textbf{shallow}: pledges not enough, no sanctions \\
+\bottomrule
+\end{tabular}
+\vspace{0.2cm}
+
+\raggedright
+\bi
+  \item The trade-off: a deep agreement keeps countries out; a broad one keeps the commitments weak
+  \item Compare the WTO (Lecture 13): binding tariff cuts and \textbf{dispute settlement} with authorised retaliation. Climate agreements have no equivalent enforcement
+\ei
+\pelTableNote{Our comparison, from the previous slides and Lecture 13.}
+\end{frame}
+
+%=============================================================================
+\section{The European Green Deal}
+%=============================================================================
+
+\begin{frame}{The European Green Deal: from strategy to law}
+\footnotesize
+\bi
+  \item \textbf{2019}: launched by the von der Leyen Commission: Europe to become ``the first climate-neutral continent'' by 2050
+  \item \textbf{2021}: the \textbf{European Climate Law} makes it binding: net zero emissions by 2050, and at least \textbf{$-$55\%} by 2030, compared with 1990
+  \item The tools: a stronger EU ETS, the new ETS2 and CBAM (Monday), national targets for the other sectors, CO$_2$ standards for cars
+  \item \textbf{2040}: proposed in July 2025, agreed in December 2025, adopted in March 2026, in force since \textbf{April 2026}: \textbf{$-$90\%} compared with 1990, of which at least 85\% at home and up to 5\% through international carbon credits
+\ei
+\vspace{0.1cm}
+\centering
+\begin{tikzpicture}[x=0.45cm,y=0.5cm]
+  \draw[thick, pelSlate, -{Stealth[length=2mm]}] (-0.5,0) -- (27.5,0);
+  \foreach \x/\y/\t in {0/2019/{Green Deal},4/2021/{Climate Law},9.5/2026/{2040 target in law},14/2030/{$-$55\%},20/2040/{$-$90\%},26.5/2050/{net zero}}
+    { \fill[pelAccent] (\x,0) circle (2.5pt); \node[lbl, above] at (\x,0.15) {\t}; \node[lbl, below] at (\x,-0.1) {\y}; }
+\end{tikzpicture}
+\pelTableNote{European Commission: ``European Green Deal'', ``European Climate Law'', ``2040 climate target'' (climate.ec.europa.eu). Timeline not to scale.}
+\end{frame}
+
+\begin{frame}{Results: emissions down, growth up}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{The Commission's latest figures} (November 2026)
+\bi
+  \item In 2025, EU net emissions were \textbf{39\% below 1990}, while GDP was \textbf{74\% higher}: \textbf{decoupling}
+  \item 2025: $-$1.6\% on 2024 (after $-$8.5\% in 2023 and $-$2.5\% in 2024)
+  \item The gap to the 2030 target ($-$55\%) is ``largely unchanged'': the EU would need to cut about 153 million tonnes CO$_2$-eq a year in 2026--30
+  \item Sectors outside the ETS (buildings, transport, farming): projected $-$38.5\% by 2030 compared with 2005, below the 40\% target
+\ei
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{block}{An evaluation question}
+\scriptsize Emissions fell while GDP grew. How much of that is \textbf{caused by policy}, and how much by other factors: the 2008 and 2020 crises, energy prices after 2022, cheaper renewables, industry moving abroad (Monday: leakage)? What would the \textbf{counterfactual} be?
+\end{block}
+\end{column}
+\end{columns}
+\pelTableNote{European Commission, \textit{Climate Action Progress Report 2026} (9 November 2026), Summary and chapter 1. The evaluation question is ours.}
+\end{frame}
+
+\begin{frame}{2025--26: recalibration, or retreat?}
+\scriptsize
+After the 2024 European elections, the agenda shifted towards \textbf{competitiveness} and \textbf{simplification}, following the Draghi report (2024)
+\vspace{0.05cm}
+
+\centering
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{L{2.4cm}L{10.6cm}}
+\toprule
+\textbf{Jan 2025} & \textbf{Competitiveness Compass}: the Commission's new economic strategy \\
+\textbf{Feb 2025} & \textbf{Clean Industrial Deal}: decarbonisation ``as a driver of growth''. \textbf{Omnibus I}: lighter sustainability reporting for firms, adopted in 2025--26 (savings estimated at \texteuro 4.5 billion a year) \\
+\textbf{Oct 2025} & \textbf{CBAM simplified}: obligations removed for about 182,000 importers (90\%), while the definitive phase starts in 2026 \\
+\textbf{Dec 2025} & \textbf{Cars}: proposal that from 2035 new cars cut tailpipe emissions by 90\%, not 100\%, the rest compensated (EU low-carbon steel, e-fuels, biofuels). Not yet law \\
+\textbf{Mar--Apr 2026} & But the \textbf{2040 target} ($-$90\%) becomes law \\
+\bottomrule
+\end{tabular}
+\vspace{0.1cm}
+
+\raggedright
+\textbf{The pattern}: targets kept or raised, instruments made more flexible. Pragmatism, or the first step of a retreat?
+\pelTableNote{European Commission: Competitiveness Compass; Clean Industrial Deal; Simplification (Omnibus I; Directives 2025/794 and 2026/470; Regulation 2025/2083); Automotive Package (COM(2025)995); 2040 climate target.}
+\end{frame}
+
+\begin{frame}{Reading it with the course}
+\scriptsize
+\bi
+  \item \textbf{Free riding} (Lectures 13--14): every country gains if the others cut. Agreements without enforcement struggle; the US exit shows how fragile they are
+  \item \textbf{Interest groups} (Lecture 13): carmakers, energy-intensive industry and farmers are \textbf{few and organised}; the benefits of lower emissions are spread over everyone, and over future generations
+  \item \textbf{Credibility and time inconsistency} (Lecture 11): firms invest in clean technology only if they believe the targets. Binding laws (2040) help; repeated changes to the instruments hurt
+  \item \textbf{The trilemma} (Monday): climate goals, fiscal sustainability and \textbf{political feasibility}: the 2025--26 revisions are political feasibility at work
+  \item \textbf{Evaluation} (Part I): how much of the 39\% fall did the policies \textbf{cause}?
+\ei
+\vspace{0.1cm}
+\begin{block}{For discussion}
+\scriptsize If you advised the Commission: keep the 2035 car target at 100\%, or accept 90\%? Who gains, who loses, and what happens to credibility?
+\end{block}
+\pelTableNote{Our synthesis.}
+\end{frame}
+
+\begin{frame}{To remember}
+\footnotesize
+\bi
+  \item Responsibility depends on the measure: today (China), \textbf{per person} (the US, Gulf states), or \textbf{since 1850} (the US, then China and the EU)
+  \item The UN Convention (1992) set the framework and the principle of \textbf{differentiated responsibilities}
+  \item \textbf{Kyoto}: binding but \textbf{narrow}, about 18\% of emissions. \textbf{Paris}: universal but \textbf{shallow}, national targets without sanctions. The US left Paris in 2026
+  \item The \textbf{European Green Deal}: binding targets ($-$55\% by 2030, $-$90\% by 2040, net zero by 2050); emissions $-$39\% since 1990 with GDP +74\%
+  \item 2025--26: targets kept, instruments loosened: political economy at work
+  \item Whether policy \textbf{caused} the fall in emissions is an evaluation question
+\ei
+\vspace{0.1cm}
+\textbf{Readings}: European Commission, \textit{Climate Action Progress Report 2026}, Summary; United Nations, ``The Paris Agreement''
+\end{frame}
+
+\pelQuestions
+
+\end{document}
