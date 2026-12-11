@@ -24,7 +24,9 @@
 
 .pel-form input[type="text"],
 .pel-form input[type="email"],
-.pel-form input[type="password"] {
+.pel-form input[type="password"],
+.pel-form input[type="date"],
+.pel-form input[type="number"] {
   font: inherit;
   font-size: 0.95rem;
   padding: 0.55rem 0.8rem;
@@ -496,3 +498,21 @@ footer a:hover { color: var(--accent); }
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
 }
+
+/* -- Report presentations (exam.php) ------------------------------------------ */
+
+.pel-list-pres > div { justify-content: flex-start; gap: 1.25rem; }
+.pel-list-pres dd { text-align: left; line-height: 1.5; flex: 1; }
+.pel-list-pres dt { min-width: 1.5rem; }
+.pel-edit { margin-top: 0.5rem; }
+.pel-edit summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.pel-edit summary:hover { color: var(--text); }
+.pel-edit .pel-form { margin-top: 0.75rem; }
+.pel-edit .pel-actions { margin-top: 0.5rem; }
+.pel-edit-add { margin-top: 1.5rem; }
+.pel-edit-add summary { font-size: 0.85rem; color: var(--accent); }
+

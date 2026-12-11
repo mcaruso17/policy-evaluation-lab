@@ -91,6 +91,16 @@ function db(): PDO
         CREATE TABLE IF NOT EXISTS settings (
             key   TEXT PRIMARY KEY,
             value TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS presentations (
+            id         INTEGER PRIMARY KEY AUTOINCREMENT,
+            day        TEXT NOT NULL,
+            position   INTEGER NOT NULL DEFAULT 1,
+            presenters TEXT NOT NULL,
+            title      TEXT NOT NULL DEFAULT \'\',
+            duration   TEXT NOT NULL DEFAULT \'\',
+            notes      TEXT NOT NULL DEFAULT \'\',
+            updated_at TEXT NOT NULL
         );'
     );
     return $pdo;

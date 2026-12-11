@@ -208,9 +208,10 @@
       },
       {
         "title": "Report (optional, December)",
-        "description": "An evaluation of a policy of your choice, prepared in a group of <strong>1 to 4 people</strong> and presented in December, in the extra sessions at the end of the course (dates will be announced). It can be an empirical analysis in R with real-world data, or an argument based on explanation and evidence; the policy can be one you assess as successful or unsuccessful, but you must argue your thesis with solid evidence. It replaces the case study part of the oral exam."
+        "description": "An evaluation of a policy of your choice, prepared in a group of <strong>1 to 4 people</strong> and presented in December, in the extra sessions at the end of the course (dates will be announced). It can be an empirical analysis in R with real-world data, or an argument based on explanation and evidence; the policy can be one you assess as successful or unsuccessful, but you must argue your thesis with solid evidence. It replaces the case study part of the oral exam. Presentations start on <strong>Thursday 17 December</strong>: see the schedule below."
       }
     ],
+    "presentations_intro": "Each group presents its report in about <strong>15 to 20 minutes</strong>, followed by questions and discussion. Present the policy, your evaluation question, the evidence (data analysis or documented arguments) and your conclusion. The order below is the order of the day; to book a slot or change it, write to the teacher.",
     "sessions": [],
     "items": []
   },
