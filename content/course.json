@@ -189,12 +189,51 @@
 
   "exercises": [
     {
-      "title": "Problem sets",
-      "description": "One problem set per method, posted after the corresponding lab. Solutions are released one week later.",
-      "items": []
+      "title": "Part I: first steps in R",
+      "description": "Lab 1: R basics with the simulated grant data of Lecture 2. Script, data and solutions.",
+      "items": [
+        {"type": "slides", "label": "Lab 1 — First steps in R", "file": "slides/pel-lab-01-r-basics.pdf"},
+        {"type": "code", "label": "Lab 1 — R script", "file": "exercises/pel-lab-01.R"},
+        {"type": "dataset", "label": "firms_grant.csv — 1,500 manufacturing SMEs and an investment grant (simulated; Lecture 2 and Lab 1)", "file": "datasets/firms_grant.csv"},
+        {"type": "solution", "label": "Lab 1 — Solutions to the exercises", "file": "solutions/pel-lab-01-solutions.R", "available_from": "2026-10-19"}
+      ]
+    },
+    {
+      "title": "Part I: evaluating Italian policies",
+      "description": "Case studies in groups: you read the policy and Table 1, and discuss how to evaluate it. Each lab comes with its data in Excel and CSV.",
+      "items": [
+        {"type": "slides", "label": "Lab 2: A case study, the Carta del docente (Monday 2 November)", "file": "slides/pel-lab-02-carta-docente.pdf"},
+        {"type": "dataset", "label": "Lab 2: Table 1 in Excel (carta_docente.xlsx)", "file": "datasets/carta_docente.xlsx"},
+        {"type": "dataset", "label": "Lab 2: Table 1 as CSV, for R (carta_docente.csv)", "file": "datasets/carta_docente.csv"},
+        {"type": "slides", "label": "Lab 3: A case study, university scholarships (Thursday 5 November)", "file": "slides/pel-lab-03-borse-dsu.pdf"},
+        {"type": "dataset", "label": "Lab 3: Table 1 in Excel (borse_dsu.xlsx)", "file": "datasets/borse_dsu.xlsx"},
+        {"type": "dataset", "label": "Lab 3: Table 1 as CSV, for R (borse_dsu.csv)", "file": "datasets/borse_dsu.csv"},
+        {"type": "slides", "label": "Lab 4: A case study, the PNRR Parco agrisolare (Friday 6 November)", "file": "slides/pel-lab-04-parco-agrisolare.pdf"},
+        {"type": "dataset", "label": "Lab 4: Table 1 in Excel (parco_agrisolare.xlsx)", "file": "datasets/parco_agrisolare.xlsx"},
+        {"type": "dataset", "label": "Lab 4: Table 1 as CSV, for R (parco_agrisolare.csv)", "file": "datasets/parco_agrisolare.csv"}
+      ]
+    },
+    {
+      "title": "Part II: macroeconomic policy",
+      "description": "Case studies from Blanchard: an energy price shock, and the election and the economy. The version with the review is released after class.",
+      "items": [
+        {"type": "slides", "label": "Lab 5: A case study, an energy price shock (Friday 20 November)", "file": "slides/pel-lab-05-oil-shock.pdf"},
+        {"type": "slides", "label": "Lab 5, with the review we did together in class", "file": "slides/pel-lab-05-oil-shock-review.pdf", "available_from": "2026-11-20 18:15"},
+        {"type": "slides", "label": "Lab 6: A case study, the election and the economy (Friday 27 November)", "file": "slides/pel-lab-06-political-cycle.pdf"},
+        {"type": "slides", "label": "Lab 6, with the review we did together in class", "file": "slides/pel-lab-06-political-cycle-review.pdf", "available_from": "2026-11-27 18:15"}
+      ]
+    },
+    {
+      "title": "Part II: trade and the environment",
+      "description": "A tariff on imported beer, and clean air in a city: who gains, who loses, and the trilemma. The version with the review is released after class.",
+      "items": [
+        {"type": "slides", "label": "Lab 7: A case study, a tariff on Peroni (Friday 4 December)", "file": "slides/pel-lab-07-tariff.pdf"},
+        {"type": "slides", "label": "Lab 7, with the review we did together in class", "file": "slides/pel-lab-07-tariff-review.pdf", "available_from": "2026-12-04 18:15"},
+        {"type": "slides", "label": "Lab 8: A case study, clean air in Ardena (Friday 11 December)", "file": "slides/pel-lab-08-air-pollution.pdf"},
+        {"type": "slides", "label": "Lab 8, with the review we did together in class", "file": "slides/pel-lab-08-air-pollution-review.pdf", "available_from": "2026-12-11 18:15"}
+      ]
     }
   ],
-
   "exam": {
     "intro": "The exam is oral and has two parts: a question on the concepts and methods of the course, and a case study. If you present a report in December, you skip the case study and answer only the first part. If the number of students does not allow us to complete the orals on time, the exam will be written instead.",
     "parts": [

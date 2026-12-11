@@ -10,7 +10,7 @@ function page_header(string $title, string $active = ''): void
         $links = [
             'index.php'     => 'Home',
             'materials.php' => 'Lectures',
-            'exercises.php' => 'Exercises',
+            'exercises.php' => 'Lab Sessions',
             'exam.php'      => 'Exam',
             'resources.php' => 'Resources',
         ];

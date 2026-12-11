@@ -5,8 +5,8 @@ require __DIR__ . '/../app/layout.php';
 require_login();
 $sets = course()['exercises'];
 
-page_header('Exercises', 'exercises.php');
-page_head('Exercises', 'Problem sets and lab exercises. Solutions are released after each set is discussed in class.');
+page_header('Lab Sessions', 'exercises.php');
+page_head('Lab Sessions', 'All the lab sessions of the course in one place: the case, the data, and the version with the review, released after each session.');
 ?>
 
 <?php foreach ($sets as $set):
