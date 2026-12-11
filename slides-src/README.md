@@ -108,3 +108,9 @@ written outside Overleaf are kept here. They use the course preamble
   official European Commission pages; charts from Our World in Data (Jones et
   al. 2024 data, CC BY). Checked facts and corrections are listed in the .tex
   header.
+- `lab-08-air-pollution.tex`: Lab 8 (Friday 11 December 2026), group case
+  study on local air pollution and the trilemma (a charge, a ban or a
+  subsidy in an invented city, Ardena), discussed with the tools of Lectures
+  11, 13 and 14 and Part I. Students: `pdflatex lab-08-air-pollution.tex`;
+  with the review: `pdflatex -jobname=lab-08-air-pollution-full "\def\pelReview{}\input{lab-08-air-pollution.tex}"`
+  (published as `pel-lab-08-air-pollution-review.pdf`, released at 18:15).

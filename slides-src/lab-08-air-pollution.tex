@@ -1,0 +1,217 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Policy Evaluation Lab -- Lab 8: A case study, clean air in Ardena
+%  Friday 11 December 2026. Same format as Labs 2-7: the case, Table 1 and
+%  the questions; groups of 2-3 discuss; review together at the end.
+%  Local pollution and the trilemma (environmental goal, fiscal
+%  sustainability, political feasibility), at the course leader's request.
+%  Ardena and all its numbers are invented. No formulas.
+%  The review uses only course material: KOM ch. 12 (pollution as a negative
+%  externality; local pollution is a problem for the country/city itself,
+%  CO2 an international externality); IEO (2026) Box 3 (price on pollution;
+%  regressivity depends on how revenue is used; the trilemma "climate goals,
+%  fiscal sustainability, political feasibility"); Lecture 13 (price vs
+%  quantity instruments; collective action); Lecture 11 and Lab 6
+%  (elections, credibility); Part I (difference-in-differences). Marked as
+%  ours where it goes beyond them (additionality of subsidies, traffic
+%  displacement as a threat to the comparison group).
+%  Two PDFs are built from this file:
+%   - students:  pdflatex lab-08-air-pollution.tex           (case only)
+%   - full:      pdflatex -jobname=lab-08-air-pollution-full "\def\pelReview{}\input{lab-08-air-pollution.tex}"
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\input{preamble-pel}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\yes}{\textcolor{pelAccent}{\textbf{+}}}
+\newcommand{\no}{\textcolor{pelDanger}{\textbf{$-$}}}
+
+\title[Policy Evaluation Lab]{Policy Evaluation Lab}
+\subtitle[Lab 8]{Lab 8: A case study, clean air in Ardena}
+\date[\pelYear]{December, 2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{So, today we are going to evaluate a case study}
+\be
+  \item A city with polluted air, and a mayor who must choose a policy
+  \item Form groups of \textbf{2--3 people} at most
+  \item Study what the questions are asking: no calculations, use the tools of the course
+  \item Compare the options, and formulate the strategy you would recommend
+  \item Present your results; at the end we review the case together
+\ee
+\end{frame}
+
+\begin{frame}{Today's lab: a case study}
+\scriptsize
+\textbf{Ardena} is a city of 600,000 people. Its air is among the most polluted in the country: last year fine particles exceeded the legal daily limit on \textbf{70 days}, twice the maximum allowed. Doctors link the smog to respiratory illness, especially among children and the elderly. The main sources: \textbf{old diesel cars} and old heating systems.
+\vspace{0.1cm}
+
+About one car in four in Ardena is an old diesel. Most belong to \textbf{lower-income households} in the suburbs, who drive into the centre to work. The city is \textbf{highly indebted}: its investment budget is \texteuro 80 million a year. \textbf{Municipal elections are in twelve months}, and the mayor wants to be re-elected.
+\vspace{0.1cm}
+
+The mayor is considering three policies for the city centre:
+\bi
+  \item \textbf{A. A pollution charge}: old diesel cars pay \texteuro 6 a day to enter the centre
+  \item \textbf{B. A ban}: old diesel cars cannot enter the centre on weekdays
+  \item \textbf{C. A subsidy}: \texteuro 3,000 to scrap an old diesel car and buy a cleaner one, and grants for new boilers
+\ei
+\vspace{0.05cm}
+You are the mayor's adviser. Your task: compare the options and recommend a strategy that \textbf{cleans the air}, that the city can \textbf{afford}, and that can \textbf{survive the election}
+\pelTableNote{Ardena and all numbers are invented.}
+\end{frame}
+
+\begin{frame}{Table 1: compare the options}
+\centering\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{L{3.6cm}L{2.7cm}L{2.7cm}L{2.7cm}}
+\toprule
+ & \textbf{A. Charge} & \textbf{B. Ban} & \textbf{C. Subsidy} \\
+\midrule
+Effect on air quality & \ldots & \ldots & \ldots \\
+Effect on the city budget & \ldots & \ldots & \ldots \\
+Political support & \ldots & \ldots & \ldots \\
+Who pays? & \ldots & \ldots & \ldots \\
+How fast, how certain? & \ldots & \ldots & \ldots \\
+\bottomrule
+\end{tabular}
+\vspace{0.2cm}
+
+\raggedright\footnotesize
+Use +, $-$ or ? and a few words. Think of Monday's \textbf{trilemma}: the environmental goal, fiscal sustainability, political feasibility
+\end{frame}
+
+\begin{frame}{The questions (1/2)}
+\small
+\begin{block}{}
+(a) Why should the city intervene at all? Is local air pollution a problem of the same kind as climate change?
+\end{block}
+\vspace{0.05cm}
+\begin{block}{}
+(b) Fill in Table 1. Which option scores best on each goal? Is there an option that scores well on all three?
+\end{block}
+\vspace{0.05cm}
+\begin{block}{}
+(c) Who would oppose each option, and who would support it? Who is better organised?
+\end{block}
+\end{frame}
+
+\begin{frame}{The questions (2/2)}
+\small
+\begin{block}{}
+(d) Design your strategy. You can combine the options and decide what to do with any revenue and when to introduce each measure. Remember: elections in twelve months
+\end{block}
+\vspace{0.05cm}
+\begin{block}{}
+(e) The policy starts next year. How would you evaluate, two years later, whether it \textbf{caused} cleaner air?
+\end{block}
+\end{frame}
+
+\ifdefined\pelReview
+
+\section{Let's review it together}
+
+\begin{frame}{(a) Why intervene? A local externality}
+\footnotesize
+\bi
+  \item Drivers of old diesel cars do not pay for the damage their emissions cause to others' health: a \textbf{negative externality}, ``a valid reason for government intervention'' (Lecture 14)
+  \item Unlike CO$_2$, this pollution is \textbf{local}: the costs fall on Ardena, and the benefits of cleaning up stay in Ardena
+  \item So no free riding between countries, no need for a global agreement (Lecture 15): the city can act \textbf{alone}
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+The obstacle is not other countries: it is \textbf{inside} the city. Who pays, who gains, and who votes
+\end{block}
+\pelTableNote{Lecture 14 (Krugman, Obstfeld and Melitz, ch.\ 12: local versus international pollution); Lecture 15.}
+\end{frame}
+
+\begin{frame}{(b) No option wins on all three}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{2.6cm}L{3.4cm}L{3.4cm}L{3.4cm}}
+\toprule
+ & \textbf{A. Charge} & \textbf{B. Ban} & \textbf{C. Subsidy} \\
+\midrule
+Air quality & \yes\ a \textbf{price}: drivers choose; less certain how much & \yes\ a \textbf{quantity}: more certain & ? slower; some would have switched anyway \\
+City budget & \yes\ \textbf{revenue} & $\approx$ 0, only enforcement & \no\ costly: 20,000 cars cost \texteuro 60 m, most of the yearly budget \\
+Political support & \no\ visible cost & \no\no\ hits owners hard, no compensation & \yes\ popular \\
+Who pays? & Drivers of old cars, often low-income & Owners of old cars, who lose access & Taxpayers \\
+\bottomrule
+\end{tabular}
+\vspace{0.15cm}
+
+\raggedright\footnotesize
+\bi
+  \item The \textbf{trilemma} again: the charge is good for air and budget, the subsidy for politics, the ban for air only
+  \item Charge versus ban is Lecture 13's \textbf{price versus quantity} (tariff versus quota); the subsidy pays people who would have switched anyway (our point)
+\ei
+\pelTableNote{Our review, with the trilemma of Lecture 14 (IEO 2026, Box 3) and Lecture 13. The \texteuro 60 million is our example: 20,000 cars at \texteuro 3,000.}
+\end{frame}
+
+\begin{frame}{(c) Who opposes, who supports?}
+\footnotesize
+\bi
+  \item \textbf{Against the charge or the ban}: commuters with old cars, shops in the centre fearing fewer customers. Few, visible, and \textbf{organised}
+  \item \textbf{For}: residents who breathe the air, parents, doctors. Many, but the benefit for each is spread over years and is hard to see: a \textbf{collective action} problem (Lecture 13: the sugar quota)
+  \item \textbf{The distributional problem is real}: the owners of old cars are often lower-income. Without compensation, a charge or a ban is \textbf{regressive}
+\ei
+\vspace{0.1cm}
+\begin{block}{}
+As for carbon taxes (Lecture 14): whether the policy is regressive ``depends heavily on how it is designed and how revenues are used''
+\end{block}
+\pelTableNote{Lecture 13 (collective action); Lecture 14 (IEO 2026, Box 3).}
+\end{frame}
+
+\begin{frame}{(d) One possible strategy}
+\footnotesize
+\textbf{Combine the options, so that each covers another's weakness}
+\be
+  \item \textbf{Charge} old diesel cars to enter the centre: cleaner air, and revenue
+  \item \textbf{Use the revenue}: better public transport from the suburbs, and scrapping grants \textbf{targeted} at low-income owners: this makes the policy less regressive and more acceptable
+  \item \textbf{Announce a timetable now}: the charge starts after a transition period, then may become a ban. Households and firms can plan
+\ee
+\vspace{0.05cm}
+\textbf{The election problem} (Lecture 11 and Lab 6)
+\bi
+  \item The temptation: delay everything until after the vote. But a policy that can be postponed whenever it is unpopular is not \textbf{credible}, and nobody changes car
+  \item Ways to commit: approve the timetable in a council decision, earmark the revenue visibly, start with the popular part (transport, grants)
+\ei
+\pelTableNote{One possible answer, with the tools of Lectures 11, 13 and 14; other strategies are defensible.}
+\end{frame}
+
+\begin{frame}{(e) Did the policy cause cleaner air?}
+\footnotesize
+\textbf{A difference-in-differences, as in Part I}
+\bi
+  \item \textbf{Outcome}: pollution measured by the city's air monitors, before and after
+  \item \textbf{Treated}: monitors inside the centre. \textbf{Comparison}: monitors in a similar city without the policy, or areas far from the zone
+  \item Check that the two moved together \textbf{before} the policy (parallel trends); control for weather, which drives pollution from year to year
+\ei
+\textbf{Threats}
+\bi
+  \item Traffic may move to the \textbf{edge} of the zone: pollution there rises, and a comparison group just outside is contaminated (our point)
+  \item Other changes at the same time (a new metro line, an energy crisis)
+\ei
+\vspace{0.05cm}
+\textbf{Other outcomes}: hospital admissions for respiratory illness, traffic, sales of shops in the centre, the car fleet
+\pelTableNote{Part I methods. The displacement point is ours.}
+\end{frame}
+
+\begin{frame}{What we conclude}
+\begin{block}{}
+\bi
+  \item Local pollution is an externality the city can tackle \textbf{alone}: the obstacle is domestic politics, not free riding
+  \item No single instrument wins on the environment, the budget and politics: the \textbf{trilemma}
+  \item A charge raises revenue; \textbf{how the revenue is used} decides who pays and whether the policy survives
+  \item \textbf{Timing and credibility} matter: announce early, commit, and resist postponing before the vote
+  \item Evaluate with a comparison group, and watch for pollution moving to the edge of the zone
+\ei
+\end{block}
+\end{frame}
+
+\fi
+
+\pelQuestions
+
+\end{document}
